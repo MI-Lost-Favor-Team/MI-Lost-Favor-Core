@@ -1,6 +1,7 @@
 plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.147'
+    id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
 }
 
 version = mod_version
@@ -116,4 +117,31 @@ neoForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+// The platform stays unconfigured until its listing exists, so publishMods cannot upload to an empty id.
+def curseforgeProject = findProperty('curseforge_project')
+
+if (curseforgeProject) {
+    publishMods {
+        file = tasks.named('jar').flatMap { it.archiveFile }
+        version = project.version
+        changelog = providers.environmentVariable('CHANGELOG').orElse('See the GitHub release notes')
+        displayName = "${mod_name} ${project.version}"
+        type = me.modmuss50.mpp.ReleaseType.of(mod_version.contains('alpha') ? 'alpha' : mod_version.contains('beta') ? 'beta' : 'stable')
+        modLoaders.add('neoforge')
+        dryRun = providers.gradleProperty('publishDryRun').isPresent()
+
+        curseforge {
+            projectId = curseforgeProject
+            accessToken = providers.environmentVariable('CURSEFORGE_API_KEY')
+            javaVersions.add(JavaVersion.VERSION_21)
+            client = true
+            server = true
+            minecraftVersions.add(minecraft_version)
+            requires('ars-nouveau')
+            requires('embers-re-ignited')
+            requires('emi')
+        }
+    }
 }
