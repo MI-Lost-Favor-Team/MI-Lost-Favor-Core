@@ -94,6 +94,11 @@ dependencies {
 
     // Ars pulls Curios 9.3.1 transitively; Embers refuses anything below 9.5.1.
     localRuntime "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1"
+
+    implementation "curse.maven:horseman-1082085:8734097"
+    localRuntime "curse.maven:relics-mod-445274:9339150"
+    localRuntime "curse.maven:shatterbyte-lib-916747:9809320"
+    localRuntime "curse.maven:architectury-api-419699:9608861"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -128,7 +133,7 @@ if (curseforgeProject) {
     publishMods {
         file = tasks.named('jar').flatMap { it.archiveFile }
         version = project.version
-        changelog = providers.environmentVariable('CHANGELOG').orElse('See the GitHub release notes')
+        changelog = providers.environmentVariable('CHANGELOG').orElse('See the GitHub for changes')
         displayName = "${mod_name} ${project.version}"
         type = me.modmuss50.mpp.ReleaseType.of(mod_version.contains('alpha') ? 'alpha' : mod_version.contains('beta') ? 'beta' : 'stable')
         modLoaders.add('neoforge')

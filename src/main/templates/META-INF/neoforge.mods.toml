@@ -45,6 +45,13 @@ config="${mod_id}.mixins.json"
     side = "BOTH"
 
 [[dependencies."${mod_id}"]]
+    modId = "horseman"
+    type = "required"
+    versionRange = "[1.5.13,)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies."${mod_id}"]]
     modId = "emi"
     type = "required"
     versionRange = "[1.1.24,)"
