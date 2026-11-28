@@ -119,6 +119,8 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+// Publishing is local-only; the API key never goes into a GitHub secret:
+// CURSEFORGE_API_KEY=... ./gradlew publishCurseforge
 // The platform stays unconfigured until its listing exists, so publishMods cannot upload to an empty id.
 def curseforgeProject = findProperty('curseforge_project')
 
