@@ -1,0 +1,52 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+logoFile="assets/milfcore/icon.png"
+authors="White_Phant0m"
+
+description='''
+Core tweaks for the MI:Lost Favor pack.
+'''
+
+[[mixins]]
+config="${mod_id}.mixins.json"
+
+[[dependencies."${mod_id}"]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId = "ars_nouveau"
+    type = "required"
+    versionRange = "[5.13.5,)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId = "embers"
+    type = "required"
+    versionRange = "[1.21.1-1.5.9,)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId = "emi"
+    type = "required"
+    versionRange = "[1.1.24,)"
+    ordering = "AFTER"
+    side = "CLIENT"
