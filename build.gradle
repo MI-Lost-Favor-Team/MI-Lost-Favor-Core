@@ -149,6 +149,7 @@ if (curseforgeProject) {
             requires('ars-nouveau')
             requires('embers-re-ignited')
             requires('emi')
+            requires('horseman')
         }
     }
 }
