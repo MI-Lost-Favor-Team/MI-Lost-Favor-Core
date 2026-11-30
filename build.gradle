@@ -102,13 +102,17 @@ dependencies {
 
     implementation "curse.maven:embers-re-ignited-1579725:9130942"
 
-    // Ars pulls Curios 9.3.1 transitively; Embers refuses anything below 9.5.1.
-    localRuntime "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1"
+    implementation "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1"
 
     implementation "curse.maven:horseman-1082085:8734097"
     localRuntime "curse.maven:relics-mod-445274:9339150"
     localRuntime "curse.maven:shatterbyte-lib-916747:9809320"
     localRuntime "curse.maven:architectury-api-419699:9608861"
+
+    implementation "curse.maven:gag-694962:7261542"
+    implementation "curse.maven:placebo-283644:9153039"
+
+    localRuntime "mezz.jei:jei-1.21.1-neoforge:19.25.0.322"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -206,6 +210,8 @@ if (curseforgeProject) {
             requires('embers-re-ignited')
             requires('emi')
             requires('horseman')
+            requires('gag')
+            requires('curios')
         }
     }
 }

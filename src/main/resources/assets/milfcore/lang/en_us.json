@@ -1,3 +1,6 @@
 {
-  "tooltip.ars_nouveau.sorting_2" : "Creative Tab"
+  "tooltip.ars_nouveau.sorting_2" : "Creative Tab",
+  "key.categories.milfcore" : "MI: Lost Favor Core",
+  "key.milfcore.use_pouch" : "Use Temporal Pouch",
+  "key.milfcore.toggle_pouch_hud" : "Toggle Temporal Pouch HUD"
 }
