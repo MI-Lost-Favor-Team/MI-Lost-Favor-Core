@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "dev.wp.milfcore.mixin",
+  "plugin": "dev.wp.milfcore.mixin.MixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "client": [],
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

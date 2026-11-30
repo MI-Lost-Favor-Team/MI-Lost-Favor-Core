@@ -1,4 +1,4 @@
-package dev.wp.milfcore.mixins;
+package dev.wp.milfcore.mixin.client.ars_nouveau;
 
 import com.hollingsworth.arsnouveau.ArsNouveau;
 import com.hollingsworth.arsnouveau.api.documentation.DocAssets;
@@ -16,6 +16,8 @@ import dev.emi.emi.api.EmiApi;
 import dev.wp.milfcore.Config;
 import dev.wp.milfcore.client.lectern.CreativeTabComparator;
 import dev.wp.milfcore.client.lectern.LecternSortButton;
+import me.fallenbreath.conditionalmixin.api.annotation.Condition;
+import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -46,8 +48,14 @@ import java.util.List;
  * rows follows the screen height, so small GUI scales fall back to the stock layout instead of
  * clipping the panel. The scroll slider and the visible row counts follow the same split.
  */
+@Restriction(
+        require = {
+                @Condition("ars_nouveau"),
+                @Condition("emi")
+        }
+)
 @Mixin(CraftingTerminalScreen.class)
-public abstract class ArsCraftingTerminalScreenMixin extends AbstractContainerScreen<CraftingTerminalMenu> {
+public abstract class CraftingTerminalScreenMixin extends AbstractContainerScreen<CraftingTerminalMenu> {
     @Unique
     private static final int MILF_ROW_HEIGHT = 18;
     @Unique
@@ -104,7 +112,7 @@ public abstract class ArsCraftingTerminalScreenMixin extends AbstractContainerSc
     @Unique
     private LecternSortButton milf$sortButton;
 
-    public ArsCraftingTerminalScreenMixin(CraftingTerminalMenu menu, Inventory playerInventory, Component title) {
+    public CraftingTerminalScreenMixin(CraftingTerminalMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
     }
 

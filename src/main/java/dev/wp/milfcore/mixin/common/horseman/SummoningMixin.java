@@ -1,9 +1,11 @@
-package dev.wp.milfcore.mixins;
+package dev.wp.milfcore.mixin.common.horseman;
 
 import io.github.mortuusars.horseman.world.summoning.BoundData;
 import io.github.mortuusars.horseman.world.summoning.StoredBoundHorse;
 import io.github.mortuusars.horseman.world.summoning.SummonableHorse;
 import io.github.mortuusars.horseman.world.summoning.Summoning;
+import me.fallenbreath.conditionalmixin.api.annotation.Condition;
+import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
@@ -13,8 +15,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+@Restriction(require = @Condition("horseman"))
 @Mixin(value = Summoning.class, remap = false)
-public abstract class HorsemanSummoningMixin {
+public abstract class SummoningMixin {
     @Inject(method = "onHorseUnloaded", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$retireBindingOnDiscard(ServerLevel level, AbstractHorse horse, CallbackInfo ci) {
         Entity.RemovalReason reason = horse.getRemovalReason();
