@@ -4,6 +4,8 @@ import com.hollingsworth.arsnouveau.client.emi.EmiLecternRecipeHandler;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.handler.EmiCraftContext;
 import dev.emi.emi.api.recipe.handler.StandardRecipeHandler;
+import dev.emi.emi.api.stack.EmiIngredient;
+import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.registry.EmiRecipeFiller;
 import dev.wp.milfcore.networking.payloads.LecternCraftPayload;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
@@ -38,20 +40,48 @@ public abstract class EmiLecternRecipeHandlerMixin {
             return;
         }
         @SuppressWarnings({"rawtypes", "unchecked"})
-        List<ItemStack> selected = EmiRecipeFiller.getStacks((StandardRecipeHandler) (Object) this, recipe, context.getScreen(), context.getAmount());
+        List<ItemStack> selected = EmiRecipeFiller.getStacks((StandardRecipeHandler) (Object) this, recipe, context.getScreen(), 64);
         if (selected == null) {
             cir.setReturnValue(false);
             return;
         }
-        List<List<ItemStack>> inputs = new ArrayList<>(selected.size());
-        for (ItemStack stack : selected) {
-            inputs.add(stack.isEmpty() ? List.of() : List.of(stack));
-        }
+        List<List<ItemStack>> inputs = milf$candidates(recipe.getInputs(), selected);
         PacketDistributor.sendToServer(new LecternCraftPayload(
                 context.getScreenHandler().containerId,
                 destination,
-                context.getAmount() == Integer.MAX_VALUE,
+                context.getAmount(),
                 inputs));
         cir.setReturnValue(true);
+    }
+
+    private static List<List<ItemStack>> milf$candidates(List<EmiIngredient> ingredients, List<ItemStack> selected) {
+        List<List<ItemStack>> inputs = new ArrayList<>(selected.size());
+        for (int i = 0; i < selected.size(); i++) {
+            ItemStack chosen = selected.get(i);
+            if (chosen.isEmpty() || i >= ingredients.size()) {
+                inputs.add(List.of());
+                continue;
+            }
+            ItemStack head = chosen;
+            for (int j = 0; j < i; j++) {
+                if (!selected.get(j).isEmpty() && EmiIngredient.areEqual(ingredients.get(i), ingredients.get(j))) {
+                    head = selected.get(j);
+                    break;
+                }
+            }
+            List<ItemStack> candidates = new ArrayList<>();
+            candidates.add(head.copyWithCount(1));
+            if (!ItemStack.isSameItemSameComponents(chosen, head)) {
+                candidates.add(chosen.copyWithCount(1));
+            }
+            for (EmiStack stack : ingredients.get(i).getEmiStacks()) {
+                ItemStack item = stack.getItemStack();
+                if (!item.isEmpty()) {
+                    candidates.add(item.copyWithCount(1));
+                }
+            }
+            inputs.add(candidates);
+        }
+        return inputs;
     }
 }
