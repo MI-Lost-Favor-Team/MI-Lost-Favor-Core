@@ -115,6 +115,10 @@ dependencies {
     implementation "curse.maven:gag-694962:7261542"
     implementation "curse.maven:placebo-283644:9153039"
 
+    localRuntime compileOnly("curse.maven:enigmatic-legacy-plus-1391021:9141458")
+    localRuntime "curse.maven:patchouli-306770:7730942"
+    localRuntime "curse.maven:caelus-308989:5694215"
+
     localRuntime "mezz.jei:jei-1.21.1-neoforge:19.25.0.322"
 }
 
