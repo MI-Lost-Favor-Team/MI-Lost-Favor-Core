@@ -97,6 +97,9 @@ dependencies {
 
     localRuntime compileOnly("curse.maven:jade-324717:${project.jade_file_id}")
 
+    compileOnly "curse.maven:bank-storage-916710:9111450"
+    compileOnly "curse.maven:tank-storage-1032670:6966146"
+
     localRuntime compileOnly("com.hollingsworth.ars_nouveau:ars_nouveau-1.21.1:${ars_version}")
     compileOnly "com.hollingsworth.nuggets:nuggets-neoforge-1.21.1:${nuggets_version}"
 

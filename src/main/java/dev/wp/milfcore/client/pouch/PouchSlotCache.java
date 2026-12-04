@@ -10,19 +10,28 @@ public final class PouchSlotCache {
     private TemporalPouches.SlotLocation location;
 
     public ItemStack find(Player player) {
+        ItemStack stack = current(player);
+        if (!stack.isEmpty()) {
+            return stack;
+        }
+        location = TemporalPouches.locate(player);
+        return location == null ? ItemStack.EMPTY : TemporalPouches.stackAt(player, location);
+    }
+
+    public ItemStack current(Player player) {
         if (player != this.player) {
             this.player = player;
             this.location = null;
         }
-        if (location != null) {
-            ItemStack stack = TemporalPouches.stackAt(player, location);
-            if (stack.getItem() instanceof TemporalPouchItem) {
-                return stack;
-            }
-            location = null;
+        if (location == null) {
+            return ItemStack.EMPTY;
         }
-        location = TemporalPouches.locate(player);
-        return location == null ? ItemStack.EMPTY : TemporalPouches.stackAt(player, location);
+        ItemStack stack = TemporalPouches.stackAt(player, location);
+        if (stack.getItem() instanceof TemporalPouchItem) {
+            return stack;
+        }
+        location = null;
+        return ItemStack.EMPTY;
     }
 
     public void reset() {

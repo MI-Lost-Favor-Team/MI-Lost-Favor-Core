@@ -30,14 +30,14 @@ public final class TemporalPouchClient {
     public static final KeyMapping TOGGLE_HUD = new KeyMapping(
             "key.milfcore.toggle_pouch_hud", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "key.categories.milfcore");
 
-    private static final int HUD_REFRESH_TICKS = 20;
-    private static final int HUD_REFRESH_AFTER_USE_TICKS = 2;
+    private static final int HUD_RESCAN_TICKS = 20;
+    private static final int HUD_Y = 19;
+    private static final int HUD_Y_RAISED = 38;
     private static final PouchSlotCache POUCH_CACHE = new PouchSlotCache();
 
     private static ItemStack hudPouch = ItemStack.EMPTY;
     private static long hudSeconds;
     private static int hudAge;
-    private static int refreshAfterUse;
 
     private TemporalPouchClient() {
     }
@@ -51,13 +51,11 @@ public final class TemporalPouchClient {
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
-        boolean used = false;
         while (USE_POUCH.consumeClick()) {
             if (minecraft.screen == null
                     && minecraft.player != null
                     && minecraft.hitResult instanceof BlockHitResult hit) {
                 PacketDistributor.sendToServer(new PouchUsePayload(hit.getBlockPos()));
-                used = true;
             }
         }
         boolean toggled = false;
@@ -79,30 +77,35 @@ public final class TemporalPouchClient {
             refreshHud(minecraft.player);
             return;
         }
-        if (used) {
-            refreshAfterUse = HUD_REFRESH_AFTER_USE_TICKS;
-        }
-        if (refreshAfterUse > 0 && --refreshAfterUse == 0) {
-            refreshHud(minecraft.player);
+        if (hudPouch.isEmpty()) {
+            if (++hudAge >= HUD_RESCAN_TICKS) {
+                refreshHud(minecraft.player);
+            }
             return;
         }
-        if (++hudAge >= HUD_REFRESH_TICKS) {
-            refreshHud(minecraft.player);
+        updateHud(minecraft.player);
+    }
+
+    private static void updateHud(Player player) {
+        ItemStack pouch = POUCH_CACHE.current(player);
+        if (pouch.isEmpty()) {
+            refreshHud(player);
+            return;
         }
+        hudPouch = pouch;
+        hudSeconds = TemporalPouches.storedTimeSeconds(pouch);
     }
 
     private static void refreshHud(Player player) {
         hudPouch = POUCH_CACHE.find(player);
         hudSeconds = hudPouch.isEmpty() ? 0L : TemporalPouches.storedTimeSeconds(hudPouch);
         hudAge = 0;
-        refreshAfterUse = 0;
     }
 
     private static void clearHud() {
         hudPouch = ItemStack.EMPTY;
         hudSeconds = 0L;
         hudAge = 0;
-        refreshAfterUse = 0;
     }
 
     @SubscribeEvent
@@ -123,7 +126,7 @@ public final class TemporalPouchClient {
         if (x + width > screenWidth - 2) {
             x = screenWidth - 2 - width;
         }
-        int y = screenHeight - 19;
+        int y = screenHeight - (StorageHudOverlap.coversRightOfHotbar(minecraft.player) ? HUD_Y_RAISED : HUD_Y);
         graphics.renderItem(hudPouch, x, y);
         graphics.drawString(minecraft.font, time, x + 18, y + 3, 0xFFFFFFFF, true);
     }
