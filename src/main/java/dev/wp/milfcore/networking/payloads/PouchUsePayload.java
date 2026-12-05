@@ -44,12 +44,19 @@ public record PouchUsePayload(BlockPos pos) implements CustomPacketPayload {
             if (!player.canInteractWithBlock(pos, 1.0) || !level.mayInteract(player, pos)) {
                 return;
             }
-            ItemStack pouch = TemporalPouches.fullest(player);
-            if (pouch.isEmpty()) {
+            ItemStack accelerator = TemporalPouches.slotted(player);
+            if (accelerator.isEmpty()) {
                 return;
             }
             BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
-            InteractionResult result = pouch.useOn(new UseOnContext(level, player, InteractionHand.MAIN_HAND, pouch, hit));
+            boolean shifting = player.isShiftKeyDown();
+            InteractionResult result;
+            try {
+                player.setShiftKeyDown(true);
+                result = accelerator.useOn(new UseOnContext(level, player, InteractionHand.MAIN_HAND, accelerator, hit));
+            } finally {
+                player.setShiftKeyDown(shifting);
+            }
             if (result.shouldSwing()) {
                 player.swing(InteractionHand.MAIN_HAND, true);
             }

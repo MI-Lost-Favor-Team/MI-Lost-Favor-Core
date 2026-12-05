@@ -1,0 +1,9 @@
+{
+  "values": [
+    "gag:time_sand_pouch",
+    {
+      "id": "animusnv:sigil_temporal_dominance",
+      "required": false
+    }
+  ]
+}
