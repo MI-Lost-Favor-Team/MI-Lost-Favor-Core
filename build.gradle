@@ -47,6 +47,28 @@ repositories {
     }
 }
 
+// Pack-side mods are pinned by the pack's pakku lockfile: a sibling checkout (or -Ppakku_lock=<path>),
+// else the main branch on GitHub. Bumping a mod in the pack moves the dev environment with it.
+def pakkuLockFile = file(providers.gradleProperty('pakku_lock').getOrElse("${rootDir}/../../MI-Lost-Favor/src/pakku-lock.json"))
+def pakkuLockText = pakkuLockFile.isFile()
+        ? providers.fileContents(layout.projectDirectory.file(pakkuLockFile.absolutePath)).asText.get()
+        : new URL('https://raw.githubusercontent.com/MI-Lost-Favor-Team/MI-Lost-Favor/main/src/pakku-lock.json').text
+def pakkuPins = [:]
+new JsonSlurper().parseText(pakkuLockText).projects.each { project ->
+    var slug = project.slug?.curseforge
+    if (slug != null && project.files) {
+        pakkuPins[slug] = "curse.maven:${slug}-${project.id.curseforge}:${project.files[0].id}".toString()
+    }
+}
+
+def packMod = { String slug ->
+    var notation = pakkuPins[slug]
+    if (notation == null) {
+        throw new GradleException("Mod '${slug}' is not in the pack's pakku-lock.json")
+    }
+    return notation
+}
+
 base {
     archivesName = mod_id
 }
@@ -95,32 +117,32 @@ dependencies {
     compileOnly("dev.emi:emi-neoforge:${emi_version}")
     runtimeOnly("dev.emi:emi-neoforge:${emi_version}")
 
-    localRuntime compileOnly("curse.maven:jade-324717:${project.jade_file_id}")
+    localRuntime compileOnly(packMod("jade"))
 
-    compileOnly "curse.maven:bank-storage-916710:9111450"
-    compileOnly "curse.maven:tank-storage-1032670:6966146"
+    compileOnly packMod("bank-storage")
+    compileOnly packMod("tank-storage")
 
     localRuntime compileOnly("com.hollingsworth.ars_nouveau:ars_nouveau-1.21.1:${ars_version}")
     compileOnly "com.hollingsworth.nuggets:nuggets-neoforge-1.21.1:${nuggets_version}"
 
-    implementation "curse.maven:embers-re-ignited-1579725:9130942"
+    implementation packMod("embers-re-ignited")
 
     implementation "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1"
 
-    implementation "curse.maven:horseman-1082085:8734097"
+    implementation packMod("horseman")
 
-    implementation "curse.maven:embers-teams-and-claims-1816311:9698489"
-    implementation "curse.maven:astages-1120180:8846327"
-    localRuntime "curse.maven:relics-mod-445274:9339150"
-    localRuntime "curse.maven:shatterbyte-lib-916747:9809320"
-    localRuntime "curse.maven:architectury-api-419699:9608861"
+    implementation packMod("embers-teams-and-claims")
+    implementation packMod("astages")
+    localRuntime packMod("relics-mod")
+    localRuntime packMod("shatterbyte-lib")
+    localRuntime packMod("architectury-api")
 
-    implementation "curse.maven:gag-694962:7261542"
-    implementation "curse.maven:placebo-283644:9153039"
+    implementation packMod("gag")
+    implementation packMod("placebo")
 
-    localRuntime compileOnly("curse.maven:enigmatic-legacy-plus-1391021:9141458")
-    localRuntime "curse.maven:patchouli-306770:7730942"
-    localRuntime "curse.maven:caelus-308989:5694215"
+    localRuntime compileOnly(packMod("enigmatic-legacy-plus"))
+    localRuntime packMod("patchouli")
+    localRuntime packMod("caelus")
 
     localRuntime "mezz.jei:jei-1.21.1-neoforge:19.25.0.322"
 }
