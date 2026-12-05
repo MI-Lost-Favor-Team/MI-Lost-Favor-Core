@@ -110,6 +110,7 @@ dependencies {
     implementation "curse.maven:horseman-1082085:8734097"
 
     implementation "curse.maven:embers-teams-and-claims-1816311:9698489"
+    implementation "curse.maven:astages-1120180:8846327"
     localRuntime "curse.maven:relics-mod-445274:9339150"
     localRuntime "curse.maven:shatterbyte-lib-916747:9809320"
     localRuntime "curse.maven:architectury-api-419699:9608861"
@@ -222,6 +223,7 @@ if (curseforgeProject) {
             requires('gag')
             requires('curios')
             requires('embers-teams-and-claims')
+            requires('astages')
         }
     }
 }

@@ -78,3 +78,10 @@ config="${mod_id}.mixins.json"
     versionRange = "[1.0.0,)"
     ordering = "AFTER"
     side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId = "astages"
+    type = "required"
+    versionRange = "[2.5,)"
+    ordering = "AFTER"
+    side = "BOTH"

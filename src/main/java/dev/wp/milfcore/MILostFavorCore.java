@@ -3,6 +3,7 @@ package dev.wp.milfcore;
 import com.mojang.logging.LogUtils;
 import dev.wp.milfcore.client.ClientConfig;
 import dev.wp.milfcore.common.advancement.TeamAdvancements;
+import dev.wp.milfcore.common.stage.TeamStages;
 import dev.wp.milfcore.networking.MILFCorePackets;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
@@ -24,6 +25,9 @@ public class MILostFavorCore {
 
         if (ModList.get().isLoaded("embersclaims")) {
             TeamAdvancements.register();
+            if (ModList.get().isLoaded("astages")) {
+                TeamStages.register();
+            }
         }
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
