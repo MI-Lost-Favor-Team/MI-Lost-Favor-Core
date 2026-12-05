@@ -11,7 +11,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLEnvironment;
 import org.slf4j.Logger;
 
@@ -30,7 +29,6 @@ public class MILostFavorCore {
             }
         }
 
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ClientConfig.register(modContainer);
         }

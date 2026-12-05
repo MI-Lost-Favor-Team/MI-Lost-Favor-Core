@@ -5,15 +5,14 @@ import com.hollingsworth.arsnouveau.api.documentation.DocAssets;
 import com.hollingsworth.arsnouveau.api.documentation.DocClientUtils;
 import com.hollingsworth.arsnouveau.client.container.CraftingTerminalMenu;
 import com.hollingsworth.arsnouveau.client.container.CraftingTerminalScreen;
-import com.hollingsworth.arsnouveau.client.container.IAutoFillTerminal;
 import com.hollingsworth.arsnouveau.client.container.SlotStorage;
 import com.hollingsworth.arsnouveau.client.container.SortSettings;
 import com.hollingsworth.arsnouveau.client.container.StoredItemStack;
 import com.hollingsworth.arsnouveau.client.gui.NoShadowTextField;
 import com.hollingsworth.arsnouveau.client.gui.TerminalScrollSlider;
 import com.hollingsworth.arsnouveau.client.gui.buttons.StateButton;
-import dev.emi.emi.api.EmiApi;
-import dev.wp.milfcore.Config;
+import com.mojang.blaze3d.platform.InputConstants;
+import dev.wp.milfcore.client.ClientConfig;
 import dev.wp.milfcore.client.lectern.CreativeTabComparator;
 import dev.wp.milfcore.client.lectern.LecternSortButton;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
@@ -23,7 +22,6 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
-import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -33,7 +31,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -48,12 +45,7 @@ import java.util.List;
  * rows follows the screen height, so small GUI scales fall back to the stock layout instead of
  * clipping the panel. The scroll slider and the visible row counts follow the same split.
  */
-@Restriction(
-        require = {
-                @Condition("ars_nouveau"),
-                @Condition("emi")
-        }
-)
+@Restriction(require = @Condition("ars_nouveau"))
 @Mixin(CraftingTerminalScreen.class)
 public abstract class CraftingTerminalScreenMixin extends AbstractContainerScreen<CraftingTerminalMenu> {
     @Unique
@@ -62,6 +54,8 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
     private static final int MILF_HEADER_HEIGHT = 21;
     @Unique
     private static final int MILF_MAX_EXTRA_ROWS = 3;
+    @Unique
+    private static final int MILF_STOCK_SLIDER_HEIGHT = 3 * 18;
     @Unique
     private static final int MILF_PLAIN_ROW_V = 93;
     @Unique
@@ -92,8 +86,6 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
     @Shadow
     protected int searchType;
     @Shadow
-    private String searchLast;
-    @Shadow
     private StoredItemStack.IStoredItemStackComparator comparator;
     @Shadow
     private boolean refreshItemList;
@@ -105,10 +97,6 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
 
     @Unique
     private int milf$extraRows;
-    @Unique
-    private boolean milf$pulledFromViewer;
-    @Unique
-    private boolean milf$storedSearchPending;
     @Unique
     private LecternSortButton milf$sortButton;
 
@@ -135,7 +123,7 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
         this.searchField.setY(this.topPos - this.milf$extraRows * MILF_ROW_HEIGHT + 6);
         this.milf$applyGridLayout();
         this.milf$layoutSlider();
-        if (Config.ARS_LECTERN_DISABLE_SEARCH_AUTOFOCUS.get()) {
+        if (ClientConfig.ARS_LECTERN_DISABLE_SEARCH_AUTOFOCUS.get()) {
             this.setFocused(null);
         }
     }
@@ -196,6 +184,7 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
     @Unique
     private void milf$layoutSlider() {
         if (this.milf$extraRows <= 0) {
+            this.scrollSlider.setHeight(MILF_STOCK_SLIDER_HEIGHT);
             return;
         }
         int firstRowY = MILF_HEADER_HEIGHT - this.milf$extraRows * MILF_ROW_HEIGHT;
@@ -279,67 +268,12 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
         }
     }
 
-    @Inject(method = "containerTick", at = @At("HEAD"))
-    private void milf$pullEmiSearch(CallbackInfo ci) {
-        if (this.searchType != 1) {
-            return;
-        }
-        String viewer = EmiApi.getSearchText();
-        String current = this.searchField.getValue().trim();
-        if (!this.milf$storedSearchPending && !this.searchLast.equals(current)) {
-            return;
-        }
-        this.milf$storedSearchPending = false;
-        if (viewer.trim().equals(current)) {
-            return;
-        }
-        this.searchField.setValue(viewer);
-        this.milf$pulledFromViewer = true;
-    }
-
-    @Redirect(
-            method = "updateSearch",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lcom/hollingsworth/arsnouveau/client/container/IAutoFillTerminal;sync(Ljava/lang/String;)V"
-            )
-    )
-    private void milf$skipViewerEcho(String searchString) {
-        if (!this.milf$pulledFromViewer) {
-            IAutoFillTerminal.sync(searchString);
-            return;
-        }
-        for (IAutoFillTerminal.ISearchHandler handler : IAutoFillTerminal.updateSearch) {
-            String viewer = handler.getSearch();
-            if (viewer == null || !viewer.trim().equals(searchString)) {
-                handler.setSearch(searchString);
-            }
-        }
-    }
-
-    @Inject(method = "updateSearch", at = @At("TAIL"))
-    private void milf$clearPullFlag(CallbackInfo ci) {
-        this.milf$pulledFromViewer = false;
-    }
-
-    @Inject(
-            method = "onPacket",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lcom/hollingsworth/arsnouveau/client/gui/NoShadowTextField;setValue(Ljava/lang/String;)V",
-                    shift = At.Shift.AFTER
-            )
-    )
-    private void milf$noteStoredSearch(CallbackInfo ci) {
-        this.milf$storedSearchPending = true;
-    }
-
     @ModifyArg(
             method = "onPacket",
             at = @At(value = "INVOKE", target = "Lcom/hollingsworth/arsnouveau/client/gui/NoShadowTextField;setFocused(Z)V")
     )
     private boolean milf$respectAutofocusConfig(boolean focused) {
-        return !Config.ARS_LECTERN_DISABLE_SEARCH_AUTOFOCUS.get() && focused;
+        return !ClientConfig.ARS_LECTERN_DISABLE_SEARCH_AUTOFOCUS.get() && focused;
     }
 
     @Inject(
@@ -352,14 +286,15 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
             cancellable = true
     )
     private void milf$keepKeysOutOfSearch(int keyCode, int scanCode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
-        if (!Config.ARS_LECTERN_DISABLE_SEARCH_AUTOFOCUS.get() || this.searchField.isFocused()) {
+        if (this.searchField.isFocused()) {
             return;
         }
-        if (Config.ARS_LECTERN_CLOSE_ON_E.get() && keyCode == GLFW.GLFW_KEY_E) {
+        boolean inventoryKey = this.minecraft.options.keyInventory.isActiveAndMatches(InputConstants.getKey(keyCode, scanCode));
+        if (inventoryKey && ClientConfig.ARS_LECTERN_CLOSE_ON_INVENTORY_KEY.get()) {
             this.onClose();
             cir.setReturnValue(true);
-        } else {
-            cir.setReturnValue(false);
+        } else if (ClientConfig.ARS_LECTERN_DISABLE_SEARCH_AUTOFOCUS.get()) {
+            cir.setReturnValue(!inventoryKey && super.keyPressed(keyCode, scanCode, modifiers));
         }
     }
 
@@ -369,7 +304,7 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
             cancellable = true
     )
     private void milf$keepTypingOutOfSearch(char codePoint, int modifiers, CallbackInfoReturnable<Boolean> cir) {
-        if (Config.ARS_LECTERN_DISABLE_SEARCH_AUTOFOCUS.get() && !this.searchField.isFocused()) {
+        if (ClientConfig.ARS_LECTERN_DISABLE_SEARCH_AUTOFOCUS.get() && !this.searchField.isFocused()) {
             cir.setReturnValue(false);
         }
     }

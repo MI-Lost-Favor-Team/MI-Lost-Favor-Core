@@ -11,6 +11,14 @@ public final class ClientConfig {
             .comment("Show the stored-time HUD for the fullest Temporal Pouch.")
             .define("temporalPouchHud", true);
 
+    public static final ModConfigSpec.BooleanValue ARS_LECTERN_DISABLE_SEARCH_AUTOFOCUS = BUILDER
+            .comment("Open the Ars Nouveau storage lectern without focusing its search box.")
+            .define("arsLecternDisableSearchAutofocus", true);
+
+    public static final ModConfigSpec.BooleanValue ARS_LECTERN_CLOSE_ON_INVENTORY_KEY = BUILDER
+            .comment("Close the Ars Nouveau storage lectern with the inventory key while its search box is not focused.")
+            .define("arsLecternCloseOnInventoryKey", true);
+
     private static final ModConfigSpec SPEC = BUILDER.build();
 
     private ClientConfig() {

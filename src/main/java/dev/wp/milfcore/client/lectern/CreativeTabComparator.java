@@ -1,22 +1,23 @@
 package dev.wp.milfcore.client.lectern;
 
 import com.hollingsworth.arsnouveau.client.container.StoredItemStack;
-import net.minecraft.core.component.DataComponentMap;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenCustomHashMap;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.SessionSearchTrees;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackLinkedSet;
+import net.neoforged.neoforge.client.CreativeModeTabSearchRegistry;
 
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
-/**
- * Creative tab order: the first position of an item in the creative search tab, variants (potions,
- * books) at their own position when the tab lists them separately, and a name tie break. Reads the
- * tab once per instance, so the order is current whenever a sort is selected or the screen opens.
- */
 public final class CreativeTabComparator implements StoredItemStack.IStoredItemStackComparator {
     public static final int TYPE = 2;
 
@@ -52,51 +53,50 @@ public final class CreativeTabComparator implements StoredItemStack.IStoredItemS
         return TYPE;
     }
 
-    private record Variant(ItemStack stack, int position) {
-    }
-
-    private static final class Order {
-        private final Map<Item, Integer> firstPositions;
-        private final Map<Item, List<Variant>> variants;
-
-        private Order(Map<Item, Integer> firstPositions, Map<Item, List<Variant>> variants) {
-            this.firstPositions = firstPositions;
-            this.variants = variants;
-        }
-
+    private record Order(Object2IntMap<Item> itemPositions, Object2IntMap<ItemStack> stackPositions) {
         private static Order build() {
+            buildTabs();
             Collection<ItemStack> displayed = CreativeModeTabs.searchTab().getDisplayItems();
-            Map<Item, Integer> firstPositions = new HashMap<>(displayed.size());
-            Map<Item, List<Variant>> variants = new HashMap<>();
-            Map<Item, DataComponentMap> firstSeen = new HashMap<>(displayed.size());
+            Object2IntMap<Item> itemPositions = new Object2IntOpenHashMap<>(displayed.size());
+            itemPositions.defaultReturnValue(Integer.MAX_VALUE);
+            Object2IntMap<ItemStack> stackPositions = new Object2IntOpenCustomHashMap<>(displayed.size(), ItemStackLinkedSet.TYPE_AND_TAG);
+            stackPositions.defaultReturnValue(-1);
             int position = 0;
             for (ItemStack stack : displayed) {
                 if (stack.isEmpty()) {
                     continue;
                 }
-                Item item = stack.getItem();
-                DataComponentMap components = stack.getComponents();
-                if (firstSeen.putIfAbsent(item, components) == null) {
-                    firstPositions.put(item, position);
-                } else if (!components.equals(firstSeen.get(item))) {
-                    variants.computeIfAbsent(item, key -> new ArrayList<>(2)).add(new Variant(stack.copy(), position));
-                }
+                itemPositions.putIfAbsent(stack.getItem(), position);
+                stackPositions.putIfAbsent(stack, position);
                 position++;
             }
-            return new Order(firstPositions, variants);
+            return new Order(itemPositions, stackPositions);
+        }
+
+        private static void buildTabs() {
+            Minecraft minecraft = Minecraft.getInstance();
+            LocalPlayer player = minecraft.player;
+            if (player == null || !CreativeModeTabs.searchTab().getDisplayItems().isEmpty()) {
+                return;
+            }
+            HolderLookup.Provider registries = player.level().registryAccess();
+            boolean permissions = player.canUseGameMasterBlocks() && minecraft.options.operatorItemsTab().get();
+            if (!CreativeModeTabs.tryRebuildTabContents(player.connection.enabledFeatures(), permissions, registries)) {
+                return;
+            }
+            SessionSearchTrees searchTrees = player.connection.searchTrees();
+            for (CreativeModeTab tab : CreativeModeTabs.allTabs()) {
+                if (tab.hasSearchBar()) {
+                    List<ItemStack> items = List.copyOf(tab.getDisplayItems());
+                    searchTrees.updateCreativeTooltips(registries, items, CreativeModeTabSearchRegistry.getNameSearchKey(tab));
+                    searchTrees.updateCreativeTags(items, CreativeModeTabSearchRegistry.getTagSearchKey(tab));
+                }
+            }
         }
 
         private int position(ItemStack stack) {
-            List<Variant> itemVariants = this.variants.get(stack.getItem());
-            if (itemVariants != null) {
-                for (Variant variant : itemVariants) {
-                    if (ItemStack.isSameItemSameComponents(variant.stack(), stack)) {
-                        return variant.position();
-                    }
-                }
-            }
-            Integer position = this.firstPositions.get(stack.getItem());
-            return position != null ? position : Integer.MAX_VALUE;
+            int position = this.stackPositions.getInt(stack);
+            return position >= 0 ? position : this.itemPositions.getInt(stack.getItem());
         }
     }
 }
