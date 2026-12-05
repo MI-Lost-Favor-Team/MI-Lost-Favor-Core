@@ -117,10 +117,10 @@ dependencies {
     compileOnly("dev.emi:emi-neoforge:${emi_version}")
     runtimeOnly("dev.emi:emi-neoforge:${emi_version}")
 
-    localRuntime compileOnly(packMod("jade"))
+    localRuntime compileOnly (packMod("jade"))
 
-    compileOnly packMod("bank-storage")
-    compileOnly packMod("tank-storage")
+    localRuntime compileOnly (packMod("bank-storage"))
+    localRuntime compileOnly (packMod("tank-storage"))
 
     localRuntime compileOnly("com.hollingsworth.ars_nouveau:ars_nouveau-1.21.1:${ars_version}")
     compileOnly "com.hollingsworth.nuggets:nuggets-neoforge-1.21.1:${nuggets_version}"
@@ -140,7 +140,7 @@ dependencies {
     implementation packMod("gag")
     implementation packMod("placebo")
 
-    localRuntime compileOnly(packMod("enigmatic-legacy-plus"))
+    localRuntime compileOnly (packMod("enigmatic-legacy-plus"))
     localRuntime packMod("patchouli")
     localRuntime packMod("caelus")
 
@@ -148,6 +148,8 @@ dependencies {
 
     localRuntime packMod('neovitae')
     localRuntime packMod('animus')
+    localRuntime packMod('modonomicon')
+    localRuntime packMod('geckolib')
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
