@@ -164,6 +164,9 @@ dependencies {
 
     localRuntime "mezz.jei:jei-1.21.1-neoforge:19.70.0.469"
 
+    localRuntime compileOnly(packMod("apothic-enchanting"))
+    localRuntime packMod("apothic-attributes")
+
     localRuntime packMod('neovitae')
     localRuntime packMod('animus')
     localRuntime packMod('modonomicon')
