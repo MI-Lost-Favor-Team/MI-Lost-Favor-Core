@@ -85,3 +85,24 @@ config="${mod_id}.mixins.json"
     versionRange = "[2.5,)"
     ordering = "AFTER"
     side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId = "sfm"
+    type = "optional"
+    versionRange = "[4.34.0,)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId = "sophisticatedstorage"
+    type = "optional"
+    versionRange = "[1.6.24,)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId = "sophisticatedcore"
+    type = "optional"
+    versionRange = "[1.5.44,)"
+    ordering = "AFTER"
+    side = "BOTH"

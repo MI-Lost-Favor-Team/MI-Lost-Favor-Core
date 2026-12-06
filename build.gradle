@@ -155,8 +155,14 @@ dependencies {
     localRuntime packMod("patchouli")
     localRuntime packMod("caelus")
 
-    localRuntime "mezz.jei:jei-1.21.1-neoforge:19.25.0.322"
+    localRuntime compileOnly(packMod("sophisticated-core"))
+    localRuntime compileOnly(packMod("sophisticated-storage"))
+    localRuntime compileOnly(packMod("super-factory-manager"))
+    localRuntime compileOnly(packMod("modern-industrialization"))
     localRuntime compileOnly(packMod("elysium-api"))
+    localRuntime packMod("guideme")
+
+    localRuntime "mezz.jei:jei-1.21.1-neoforge:19.70.0.469"
 
     localRuntime packMod('neovitae')
     localRuntime packMod('animus')

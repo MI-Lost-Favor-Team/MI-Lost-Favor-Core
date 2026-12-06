@@ -1,0 +1,82 @@
+package dev.wp.milfcore.mixin.common.sophisticatedcore;
+
+import dev.wp.milfcore.common.sfm.ManagerTickScope;
+import me.fallenbreath.conditionalmixin.api.annotation.Condition;
+import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
+import net.p3pp3rf1y.sophisticatedcore.controller.ControllerBlockEntityBase;
+import net.p3pp3rf1y.sophisticatedcore.controller.ControllerStorageKey;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.lang.ref.WeakReference;
+import java.util.List;
+
+@Restriction(require = {@Condition("sophisticatedcore"), @Condition("sfm")})
+@Mixin(value = ControllerBlockEntityBase.class, remap = false)
+public abstract class ControllerBlockEntityBaseMixin {
+    @Shadow
+    @Final
+    private List<ControllerStorageKey> storageKeys;
+
+    @Shadow
+    private List<Integer> baseIndexes;
+
+    @Shadow
+    private WeakReference<IItemHandlerModifiable>[] cachedHandlers;
+
+    @Shadow
+    private boolean runtimeUnloaded;
+
+    @Unique
+    private long[] milf$verifiedEpoch = new long[0];
+
+    @Inject(method = "getIndexForSlot", at = @At("HEAD"), cancellable = true, remap = false)
+    private void milf$binarySearchIndex(int slot, CallbackInfoReturnable<Integer> cir) {
+        if (slot < 0) {
+            cir.setReturnValue(-1);
+            return;
+        }
+        int low = 0;
+        int high = baseIndexes.size();
+        while (low < high) {
+            int mid = (low + high) >>> 1;
+            if (slot - baseIndexes.get(mid) < 0) {
+                high = mid;
+            } else {
+                low = mid + 1;
+            }
+        }
+        cir.setReturnValue(low < baseIndexes.size() ? low : -1);
+    }
+
+    @Inject(method = "getHandlerFromIndex", at = @At("HEAD"), cancellable = true, remap = false)
+    private void milf$reuseVerifiedHandler(int index, CallbackInfoReturnable<IItemHandlerModifiable> cir) {
+        if (runtimeUnloaded || index < 0 || index >= milf$verifiedEpoch.length || index >= cachedHandlers.length
+                || !ManagerTickScope.active() || milf$verifiedEpoch[index] != ManagerTickScope.epoch()) {
+            return;
+        }
+        WeakReference<IItemHandlerModifiable> ref = cachedHandlers[index];
+        IItemHandlerModifiable handler = ref == null ? null : ref.get();
+        if (handler != null) {
+            cir.setReturnValue(handler);
+        }
+    }
+
+    @Inject(method = "getHandlerFromIndex", at = @At("RETURN"), remap = false)
+    private void milf$markHandlerVerified(int index, CallbackInfoReturnable<IItemHandlerModifiable> cir) {
+        if (!ManagerTickScope.active() || index < 0 || index >= storageKeys.size() || cir.getReturnValue() == EmptyItemHandler.INSTANCE) {
+            return;
+        }
+        if (milf$verifiedEpoch.length < storageKeys.size()) {
+            milf$verifiedEpoch = new long[storageKeys.size()];
+        }
+        milf$verifiedEpoch[index] = ManagerTickScope.epoch();
+    }
+}
