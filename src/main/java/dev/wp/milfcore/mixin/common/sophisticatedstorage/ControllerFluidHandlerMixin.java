@@ -1,8 +1,8 @@
 package dev.wp.milfcore.mixin.common.sophisticatedstorage;
 
 import dev.wp.milfcore.common.sfm.ControllerTankLayout;
-import dev.wp.milfcore.common.sfm.ManagerTickMemo;
-import dev.wp.milfcore.common.sfm.ManagerTickScope;
+import dev.wp.milfcore.common.tick.TickMemo;
+import dev.wp.milfcore.common.tick.TickScope;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.List;
 import java.util.function.Supplier;
 
-@Restriction(require = {@Condition("sophisticatedstorage"), @Condition("sfm")})
+@Restriction(require = @Condition("sophisticatedstorage"))
 @Mixin(value = ControllerFluidHandler.class, remap = false)
 public abstract class ControllerFluidHandlerMixin {
     @Shadow
@@ -30,32 +30,26 @@ public abstract class ControllerFluidHandlerMixin {
     private Supplier<List<IFluidHandler>> delegates;
 
     @Unique
-    private ControllerTankLayout milf$layout;
-
-    @Unique
-    private List<IFluidHandler> milf$layoutSource;
-
-    @Unique
-    private long milf$layoutEpoch = -1;
+    private volatile ControllerTankLayout milf$layout;
 
     @Inject(method = "<init>", at = @At("RETURN"), remap = false)
     private void milf$memoizeDelegates(Supplier<List<IFluidHandler>> delegates, CallbackInfo ci) {
-        this.delegates = new ManagerTickMemo<>(delegates);
+        this.delegates = new TickMemo<>(delegates);
     }
 
     @Unique
     private ControllerTankLayout milf$layout() {
-        if (!ManagerTickScope.active()) {
+        if (!TickScope.active()) {
             return null;
         }
         List<IFluidHandler> list = delegates.get();
-        long epoch = ManagerTickScope.epoch();
-        if (milf$layout == null || milf$layoutSource != list || milf$layoutEpoch != epoch) {
-            milf$layout = new ControllerTankLayout(list);
-            milf$layoutSource = list;
-            milf$layoutEpoch = epoch;
+        long epoch = TickScope.epoch();
+        ControllerTankLayout layout = milf$layout;
+        if (layout == null || !layout.matches(list, epoch)) {
+            layout = new ControllerTankLayout(list, epoch);
+            milf$layout = layout;
         }
-        return milf$layout;
+        return layout;
     }
 
     @Inject(method = "getTanks", at = @At("HEAD"), cancellable = true, remap = false)

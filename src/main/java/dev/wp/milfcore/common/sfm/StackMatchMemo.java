@@ -1,14 +1,10 @@
 package dev.wp.milfcore.common.sfm;
 
+import dev.wp.milfcore.common.tick.TickScope;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 public final class StackMatchMemo {
-    private static Object pairTracker;
-    private static Object pairStack;
-    private static int pairFlag;
-    private static boolean pairResult;
-
     private Object stack;
     private int flag;
     private boolean result;
@@ -23,25 +19,25 @@ public final class StackMatchMemo {
         return 0;
     }
 
-    public static void resetShared() {
-        pairTracker = null;
-        pairStack = null;
-    }
-
     public static int sharedLookup(Object tracker, Object stack) {
-        if (pairTracker == tracker && pairStack == stack && pairFlag == flag(stack) && pairFlag != 0 && ManagerTickScope.active()) {
-            return pairResult ? 1 : 0;
+        TickScope.State state = TickScope.state();
+        if (state.epoch() == 0) {
+            return -1;
+        }
+        if (state.pairTracker == tracker && state.pairStack == stack && state.pairFlag != 0 && state.pairFlag == flag(stack)) {
+            return state.pairResult ? 1 : 0;
         }
         return -1;
     }
 
     public static void sharedStore(Object tracker, Object stack, boolean value) {
         int flag = flag(stack);
-        if (flag != 0 && ManagerTickScope.active()) {
-            pairTracker = tracker;
-            pairStack = stack;
-            pairFlag = flag;
-            pairResult = value;
+        TickScope.State state = TickScope.state();
+        if (flag != 0 && state.epoch() != 0) {
+            state.pairTracker = tracker;
+            state.pairStack = stack;
+            state.pairFlag = flag;
+            state.pairResult = value;
         }
     }
 

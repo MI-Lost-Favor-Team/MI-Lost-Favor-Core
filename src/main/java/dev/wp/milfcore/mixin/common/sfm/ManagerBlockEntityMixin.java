@@ -4,7 +4,7 @@ import ca.teamdman.sfm.common.blockentity.ManagerBlockEntity;
 import ca.teamdman.sfml.ast.Program;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import dev.wp.milfcore.common.sfm.ManagerTickScope;
+import dev.wp.milfcore.common.tick.TickScope;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,11 +22,11 @@ public abstract class ManagerBlockEntityMixin {
             )
     )
     private static boolean milf$scopeProgramTick(Program program, ManagerBlockEntity manager, Operation<Boolean> original) {
-        ManagerTickScope.enter();
+        TickScope.enter();
         try {
             return original.call(program, manager);
         } finally {
-            ManagerTickScope.exit();
+            TickScope.exit();
         }
     }
 }

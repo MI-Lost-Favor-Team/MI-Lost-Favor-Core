@@ -8,8 +8,12 @@ public final class ControllerTankLayout {
     private final IFluidHandler[] handlers;
     private final int[] starts;
     private final int total;
+    private final List<IFluidHandler> source;
+    private final long epoch;
 
-    public ControllerTankLayout(List<IFluidHandler> delegates) {
+    public ControllerTankLayout(List<IFluidHandler> delegates, long epoch) {
+        this.source = delegates;
+        this.epoch = epoch;
         int size = delegates.size();
         handlers = delegates.toArray(new IFluidHandler[0]);
         starts = new int[size];
@@ -19,6 +23,10 @@ public final class ControllerTankLayout {
             running += handlers[i].getTanks();
         }
         total = running;
+    }
+
+    public boolean matches(List<IFluidHandler> list, long currentEpoch) {
+        return source == list && epoch == currentEpoch;
     }
 
     public int total() {

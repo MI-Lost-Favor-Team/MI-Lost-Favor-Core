@@ -1,6 +1,6 @@
 package dev.wp.milfcore.mixin.common.sophisticatedcore;
 
-import dev.wp.milfcore.common.sfm.ManagerTickScope;
+import dev.wp.milfcore.common.tick.TickScope;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.lang.ref.WeakReference;
 import java.util.List;
 
-@Restriction(require = {@Condition("sophisticatedcore"), @Condition("sfm")})
+@Restriction(require = @Condition("sophisticatedcore"))
 @Mixin(value = ControllerBlockEntityBase.class, remap = false)
 public abstract class ControllerBlockEntityBaseMixin {
     @Shadow
@@ -59,7 +59,7 @@ public abstract class ControllerBlockEntityBaseMixin {
     @Inject(method = "getHandlerFromIndex", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$reuseVerifiedHandler(int index, CallbackInfoReturnable<IItemHandlerModifiable> cir) {
         if (runtimeUnloaded || index < 0 || index >= milf$verifiedEpoch.length || index >= cachedHandlers.length
-                || !ManagerTickScope.active() || milf$verifiedEpoch[index] != ManagerTickScope.epoch()) {
+                || !TickScope.active() || milf$verifiedEpoch[index] != TickScope.epoch()) {
             return;
         }
         WeakReference<IItemHandlerModifiable> ref = cachedHandlers[index];
@@ -71,12 +71,12 @@ public abstract class ControllerBlockEntityBaseMixin {
 
     @Inject(method = "getHandlerFromIndex", at = @At("RETURN"), remap = false)
     private void milf$markHandlerVerified(int index, CallbackInfoReturnable<IItemHandlerModifiable> cir) {
-        if (!ManagerTickScope.active() || index < 0 || index >= storageKeys.size() || cir.getReturnValue() == EmptyItemHandler.INSTANCE) {
+        if (!TickScope.active() || index < 0 || index >= storageKeys.size() || cir.getReturnValue() == EmptyItemHandler.INSTANCE) {
             return;
         }
         if (milf$verifiedEpoch.length < storageKeys.size()) {
             milf$verifiedEpoch = new long[storageKeys.size()];
         }
-        milf$verifiedEpoch[index] = ManagerTickScope.epoch();
+        milf$verifiedEpoch[index] = TickScope.epoch();
     }
 }
