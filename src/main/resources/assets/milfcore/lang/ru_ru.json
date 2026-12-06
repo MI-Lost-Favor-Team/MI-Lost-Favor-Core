@@ -1,0 +1,15 @@
+{
+  "tooltip.ars_nouveau.sorting_2" : "Творческая вкладка",
+  "message.milfcore.team_advancement.members" : "Участники команды:",
+  "key.categories.milfcore" : "MI:Lost Favor Core",
+  "key.milfcore.use_pouch" : "Использовать ускоритель времени из слота",
+  "key.milfcore.toggle_pouch_hud" : "Вкл/выкл HUD ускорителя времени",
+  "curios.identifier.time_sand_pouch" : "Ускоритель времени",
+  "tooltip.milfcore.ode_to_living_animals" : "§5- Ваши атаки не наносят урона §6защищённым§5 животным.",
+  "tooltip.milfcore.ode_to_living_revoke" : "§5Атакуйте этим предметом, чтобы снять защиту",
+  "tooltip.milfcore.ode_to_living_kind" : "§5с этого вида животных.",
+  "tooltip.milfcore.ode_to_living_use" : "§dИспользуйте, чтобы усмирить животных и дать им защитные эффекты.",
+  "tooltip.milfcore.ode_to_living_reset" : "§8Используйте крадучись, чтобы очистить список защищённых.",
+  "message.milfcore.ode_to_living.reset_done" : "Чёрный список сброшен.",
+  "message.milfcore.ode_to_living.reset_warning" : "ВНИМАНИЕ: нажмите ПКМ крадучись ещё %1$s раз(а), чтобы сбросить чёрный список (%2$s/%3$s)"
+}

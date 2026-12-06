@@ -1,7 +1,7 @@
 {
   "tooltip.ars_nouveau.sorting_2" : "Creative Tab",
   "message.milfcore.team_advancement.members" : "Team members:",
-  "key.categories.milfcore" : "MI: Lost Favor Core",
+  "key.categories.milfcore" : "MI:Lost Favor Core",
   "key.milfcore.use_pouch" : "Use Slotted Time Accelerator",
   "key.milfcore.toggle_pouch_hud" : "Toggle Time Accelerator HUD",
   "curios.identifier.time_sand_pouch" : "Time Accelerator",
@@ -9,5 +9,7 @@
   "tooltip.milfcore.ode_to_living_revoke" : "§5Attack with this item to revoke protection",
   "tooltip.milfcore.ode_to_living_kind" : "§5from this kind of animal.",
   "tooltip.milfcore.ode_to_living_use" : "§dUse to appease animals and grant protective effects.",
-  "tooltip.milfcore.ode_to_living_reset" : "§8Sneak-use to clear the protected list."
+  "tooltip.milfcore.ode_to_living_reset" : "§8Sneak-use to clear the protected list.",
+  "message.milfcore.ode_to_living.reset_done" : "Blacklist reset.",
+  "message.milfcore.ode_to_living.reset_warning" : "WARNING: sneak + right click %1$s more time(s) to reset the blacklist (%2$s/%3$s)"
 }

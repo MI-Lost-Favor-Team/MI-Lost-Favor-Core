@@ -82,11 +82,11 @@ public abstract class LivingOdeMixin {
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8F, 1.2F);
             player.displayClientMessage(
-                    Component.literal("Blacklist reset.").withStyle(ChatFormatting.GREEN), true);
+                    Component.translatable("message.milfcore.ode_to_living.reset_done").withStyle(ChatFormatting.GREEN), true);
         } else {
             player.displayClientMessage(
-                    Component.literal("WARNING: sneak + right click " + (MILF$CLICKS_REQUIRED - p[0])
-                                    + " more time(s) to reset the blacklist (" + p[0] + "/" + MILF$CLICKS_REQUIRED + ")")
+                    Component.translatable("message.milfcore.ode_to_living.reset_warning",
+                                    MILF$CLICKS_REQUIRED - p[0], p[0], MILF$CLICKS_REQUIRED)
                             .withStyle(ChatFormatting.RED), true);
         }
         return InteractionResultHolder.success(stack);
