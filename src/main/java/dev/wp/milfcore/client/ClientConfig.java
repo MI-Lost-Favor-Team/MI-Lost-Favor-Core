@@ -19,6 +19,10 @@ public final class ClientConfig {
             .comment("Close the Ars Nouveau storage lectern with the inventory key while its search box is not focused.")
             .define("arsLecternCloseOnInventoryKey", true);
 
+    public static final ModConfigSpec.BooleanValue APOTHIC_SEARCH_DISABLE_AUTOFOCUS = BUILDER
+            .comment("Open the Apotheosis gem case and the Apothic Enchanting library without focusing their search box. The inventory key closes them while the box is not focused.")
+            .define("apothicSearchDisableAutofocus", true);
+
     private static final ModConfigSpec SPEC = BUILDER.build();
 
     private ClientConfig() {
