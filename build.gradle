@@ -179,7 +179,7 @@ dependencies {
 
     localRuntime compileOnly(packMod("lodestone"))
     localRuntime compileOnly(packMod("immediatelyfast"))
-    localRuntime packMod("malum")
+    localRuntime compileOnly(packMod("malum"))
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
