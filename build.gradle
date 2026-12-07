@@ -146,7 +146,7 @@ dependencies {
     implementation packMod("astages")
     localRuntime packMod("relics-mod")
     localRuntime packMod("shatterbyte-lib")
-    localRuntime packMod("architectury-api")
+    localRuntime compileOnly(packMod("architectury-api"))
 
     implementation packMod("gag")
     implementation packMod("placebo")
@@ -172,6 +172,8 @@ dependencies {
     localRuntime packMod('animus')
     localRuntime packMod('modonomicon')
     localRuntime packMod('geckolib')
+
+    localRuntime compileOnly(packMod("findme"))
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
