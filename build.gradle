@@ -176,6 +176,10 @@ dependencies {
     localRuntime packMod('geckolib')
 
     localRuntime compileOnly(packMod("findme"))
+
+    localRuntime compileOnly(packMod("lodestone"))
+    localRuntime compileOnly(packMod("immediatelyfast"))
+    localRuntime packMod("malum")
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
