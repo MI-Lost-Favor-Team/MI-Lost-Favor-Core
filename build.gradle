@@ -170,8 +170,8 @@ dependencies {
     localRuntime compileOnly(packMod("apotheosis"))
     localRuntime packMod("apothic-attributes")
 
-    localRuntime packMod('neovitae')
-    localRuntime packMod('animus')
+    localRuntime compileOnly(packMod('neovitae'))
+    localRuntime compileOnly(packMod('animus'))
     localRuntime packMod('modonomicon')
     localRuntime packMod('geckolib')
 
