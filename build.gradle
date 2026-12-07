@@ -152,6 +152,8 @@ dependencies {
     implementation packMod("placebo")
 
     localRuntime compileOnly (packMod("enigmatic-legacy-plus"))
+    localRuntime compileOnly(packMod("youre-in-grave-danger"))
+    localRuntime packMod("cloth-config")
     localRuntime packMod("patchouli")
     localRuntime packMod("caelus")
 
