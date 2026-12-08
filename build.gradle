@@ -182,6 +182,8 @@ dependencies {
     localRuntime compileOnly(packMod("malum"))
 
     localRuntime compileOnly(packMod("immersive-engineering"))
+    localRuntime packMod("oritech")
+    localRuntime packMod("athena")
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
