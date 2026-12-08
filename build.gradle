@@ -180,6 +180,8 @@ dependencies {
     localRuntime compileOnly(packMod("lodestone"))
     localRuntime compileOnly(packMod("immediatelyfast"))
     localRuntime compileOnly(packMod("malum"))
+
+    localRuntime compileOnly(packMod("immersive-engineering"))
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
