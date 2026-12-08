@@ -23,7 +23,11 @@ public record ArcFurnaceElectrodeHandler(IItemHandlerModifiable inventory) imple
         if (!isItemValid(slot, stack)) {
             return stack;
         }
-        return inventory.insertItem(ArcFurnaceLogic.FIRST_ELECTRODE_SLOT + slot, stack, simulate);
+        if (!getStackInSlot(slot).isEmpty()) {
+            return stack;
+        }
+        ItemStack rest = inventory.insertItem(ArcFurnaceLogic.FIRST_ELECTRODE_SLOT + slot, stack.copyWithCount(1), simulate);
+        return rest.isEmpty() ? stack.copyWithCount(stack.getCount() - 1) : stack;
     }
 
     @Override
@@ -33,7 +37,7 @@ public record ArcFurnaceElectrodeHandler(IItemHandlerModifiable inventory) imple
 
     @Override
     public int getSlotLimit(int slot) {
-        return inventory.getSlotLimit(ArcFurnaceLogic.FIRST_ELECTRODE_SLOT + slot);
+        return 1;
     }
 
     @Override
