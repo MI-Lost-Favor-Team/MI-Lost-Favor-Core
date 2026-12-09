@@ -51,3 +51,19 @@ jobs:
 
       - name: Attach jar to GitHub release
         run: gh release upload "$TAG" "build/libs/*-$TAG.jar" --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Upload to CurseForge
+        env:
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: |
+          if [ -z "$CURSEFORGE_API_KEY" ]; then
+            echo "::error::CURSEFORGE_API_KEY secret is not set"
+            exit 1
+          fi
+          if ! grep -qE '^curseforge_project=.+' gradle.properties; then
+            echo "::error::curseforge_project is not set in gradle.properties"
+            exit 1
+          fi
+          CHANGELOG=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body)
+          export CHANGELOG
+          ./gradlew publishCurseforge
