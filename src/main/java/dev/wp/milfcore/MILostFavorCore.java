@@ -22,7 +22,7 @@ public class MILostFavorCore {
     public MILostFavorCore(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(MILFCorePackets::register);
 
-        if (ModList.get().isLoaded("embersclaims")) {
+        if (ModList.get().isLoaded("embersteamsandclaims")) {
             TeamAdvancements.register();
             if (ModList.get().isLoaded("astages")) {
                 TeamStages.register();

@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Restriction(require = @Condition("embersclaims"))
+@Restriction(require = @Condition("embersteamsandclaims"))
 @Mixin(PlayerAdvancements.class)
 public abstract class PlayerAdvancementsMixin {
     @Shadow

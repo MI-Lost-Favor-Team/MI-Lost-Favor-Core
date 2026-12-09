@@ -1,9 +1,9 @@
 package dev.wp.milfcore.common.advancement;
 
-import dev.tysontheember.embersclaims.server.ServerTeams;
-import dev.tysontheember.embersclaims.team.Team;
-import dev.tysontheember.embersclaims.team.TeamListener;
-import dev.tysontheember.embersclaims.team.Teams;
+import dev.tysontheember.embersteamsandclaims.server.ServerTeams;
+import dev.tysontheember.embersteamsandclaims.team.Team;
+import dev.tysontheember.embersteamsandclaims.team.TeamListener;
+import dev.tysontheember.embersteamsandclaims.team.Teams;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.network.chat.Component;

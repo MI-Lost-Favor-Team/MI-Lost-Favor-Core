@@ -143,6 +143,7 @@ dependencies {
     implementation packMod("horseman")
 
     implementation packMod("embers-teams-and-claims")
+    localRuntime packMod("embers-restriction-lib")
     implementation packMod("astages")
     localRuntime packMod("relics-mod")
     localRuntime packMod("shatterbyte-lib")
