@@ -62,7 +62,9 @@ def pakkuLockText = pakkuLockFile.isFile()
         ? providers.fileContents(layout.projectDirectory.file(pakkuLockFile.absolutePath)).asText.get()
         : new URL('https://raw.githubusercontent.com/MI-Lost-Favor-Team/MI-Lost-Favor/main/src/pakku-lock.json').text
 def pakkuPins = [:]
-new JsonSlurper().parseText(pakkuLockText).projects.each { project ->
+def pakkuLock = new JsonSlurper().parseText(pakkuLockText)
+def neo_version = pakkuLock.loaders.neoforge
+pakkuLock.projects.each { project ->
     var slug = project.slug?.curseforge
     if (slug != null && project.files) {
         pakkuPins[slug] = "curse.maven:${slug}-${project.id.curseforge}:${project.files[0].id}".toString()
@@ -84,7 +86,7 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
-    version = project.neo_version
+    version = neo_version
 
     parchment {
         mappingsVersion = project.parchment_mappings_version
@@ -138,14 +140,14 @@ dependencies {
 
     implementation packMod("embers-re-ignited")
 
-    implementation "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1"
+    implementation "top.theillusivec4.curios:curios-neoforge:9.6.1+1.21.1"
 
     implementation packMod("horseman")
 
     implementation packMod("embers-teams-and-claims")
     localRuntime packMod("embers-restriction-lib")
     implementation packMod("astages")
-    localRuntime packMod("relics-mod")
+    localRuntime compileOnly(packMod("relics-mod"))
     localRuntime packMod("shatterbyte-lib")
     localRuntime compileOnly(packMod("architectury-api"))
 
@@ -185,6 +187,29 @@ dependencies {
     localRuntime compileOnly(packMod("immersive-engineering"))
     localRuntime packMod("oritech")
     localRuntime packMod("athena")
+
+    localRuntime compileOnly(packMod("golem-overhaul"))
+    localRuntime compileOnly(packMod("apothic-spawners"))
+    localRuntime compileOnly(packMod("iskanderts-library"))
+    localRuntime compileOnly(packMod("spectrum"))
+    localRuntime packMod("revelationary")
+    localRuntime compileOnly(packMod("artifacts"))
+    localRuntime compileOnly(packMod("mowzies-mobs"))
+    localRuntime compileOnly(packMod("thaumaturge"))
+    localRuntime compileOnly(packMod("eidolon-repraised"))
+    localRuntime compileOnly(packMod("simply-swords"))
+    localRuntime compileOnly(packMod("royal-variations"))
+    localRuntime compileOnly(packMod("jadens-nether-expansion"))
+    localRuntime compileOnly(packMod("sophisticated-backpacks"))
+    localRuntime compileOnly(packMod("reliquified-artifacts"))
+    localRuntime compileOnly(packMod("ars-elemental"))
+    localRuntime packMod("fzzy-config")
+    localRuntime packMod("simply-tooltips")
+    localRuntime packMod("resourceful-lib")
+    localRuntime packMod("resourceful-config")
+    localRuntime packMod("kotlin-for-forge")
+    localRuntime packMod("another-config-manager")
+    localRuntime packMod("lithostitched")
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
