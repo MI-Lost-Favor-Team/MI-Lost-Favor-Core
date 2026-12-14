@@ -1,6 +1,7 @@
 package dev.wp.milfcore.mixin.common.clavis;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import dev.wp.milfcore.common.CommonConfig;
 import dev.shadowsoffire.apotheosis.affix.AffixHelper;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import dev.shadowsoffire.apotheosis.socket.gem.GemItem;
@@ -25,26 +26,13 @@ public abstract class ItemValuesApotheosisMixin {
         if (rarity == null || !rarity.isBound()) {
             return value;
         }
-        return value * switch (rarity.getId().getPath()) {
-            case "uncommon" -> 1.5;
-            case "rare" -> 2.5;
-            case "epic" -> 4.0;
-            case "mythic" -> 6.0;
-            default -> 1.0;
-        };
+        return value * CommonConfig.rarityMultiplier(rarity.getId().getPath());
     }
 
     private static double milf$purityFactor(Purity purity) {
         if (purity == null) {
             return 1.0;
         }
-        return switch (purity.getSerializedName()) {
-            case "chipped" -> 1.5;
-            case "flawed" -> 2.0;
-            case "normal" -> 3.0;
-            case "flawless" -> 4.5;
-            case "perfect" -> 6.0;
-            default -> 1.0;
-        };
+        return CommonConfig.purityMultiplier(purity.getSerializedName());
     }
 }

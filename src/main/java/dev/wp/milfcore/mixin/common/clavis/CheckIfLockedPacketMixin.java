@@ -2,7 +2,9 @@ package dev.wp.milfcore.mixin.common.clavis;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import dev.wp.milfcore.common.clavis.StagedLockDifficulty;
+import dev.wp.milfcore.common.clavis.LockpickSessions;
+import dev.wp.milfcore.common.clavis.LockDifficulty;
+import it.hurts.shatterbyte.clavis.common.data.Lock;
 import it.hurts.shatterbyte.clavis.common.network.packet.CheckIfLockedPacket;
 import it.hurts.shatterbyte.clavis.common.network.packet.OpenLockpickingPacket;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
@@ -24,7 +26,9 @@ public abstract class CheckIfLockedPacketMixin {
         if (payload instanceof OpenLockpickingPacket packet) {
             OpenLockpickingPacketAccessor accessor = (OpenLockpickingPacketAccessor) packet;
             BlockPos pos = accessor.milf$blockPos();
-            payload = new OpenLockpickingPacket(pos, StagedLockDifficulty.personalize(player, pos, accessor.milf$lock()));
+            Lock lock = LockDifficulty.personalize(player, pos, accessor.milf$lock());
+            LockpickSessions.open(player, pos, lock);
+            payload = new OpenLockpickingPacket(pos, lock);
         }
         original.call(player, payload);
     }

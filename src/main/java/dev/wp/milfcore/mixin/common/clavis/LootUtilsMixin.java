@@ -2,7 +2,7 @@ package dev.wp.milfcore.mixin.common.clavis;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import dev.wp.milfcore.common.clavis.StagedLockDifficulty;
+import dev.wp.milfcore.common.clavis.LockDifficulty;
 import it.hurts.shatterbyte.clavis.common.data.LootUtils;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
@@ -21,7 +21,7 @@ public abstract class LootUtilsMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/storage/loot/LootParams$Builder;withLuck(F)Lnet/minecraft/world/level/storage/loot/LootParams$Builder;")
     )
     private static LootParams.Builder milf$rateForViewer(LootParams.Builder builder, float luck, Operation<LootParams.Builder> original) {
-        ServerPlayer viewer = StagedLockDifficulty.viewer();
+        ServerPlayer viewer = LockDifficulty.viewer();
         if (viewer == null) {
             return original.call(builder, luck);
         }
@@ -33,6 +33,6 @@ public abstract class LootUtilsMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/RandomizableContainer;getLootTableSeed()J")
     )
     private static long milf$viewerSeed(RandomizableContainer container, Operation<Long> original) {
-        return StagedLockDifficulty.seed(original.call(container));
+        return LockDifficulty.seed(original.call(container));
     }
 }

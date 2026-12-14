@@ -6,14 +6,18 @@ import it.hurts.shatterbyte.clavis.common.LootrCompat;
 import it.hurts.shatterbyte.clavis.common.data.Lock;
 import it.hurts.shatterbyte.clavis.common.data.LootUtils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
-public final class StagedLockDifficulty {
+
+import java.util.Set;
+
+public final class LockDifficulty {
     private static final ThreadLocal<Viewer> VIEWER = new ThreadLocal<>();
 
-    private StagedLockDifficulty() {
+    private LockDifficulty() {
     }
 
     public static ServerPlayer viewer() {
@@ -37,11 +41,14 @@ public final class StagedLockDifficulty {
                 : container.getLootTableSeed();
 
         float difficulty;
+        CompoundTag persistent = player.getPersistentData();
+        CompoundTag snapshot = persistent.copy();
         VIEWER.set(new Viewer(player, seed));
         try {
             difficulty = (float) LootUtils.calculateDifficulty(level, pos, container, 0, false, null);
         } finally {
             VIEWER.remove();
+            restore(persistent, snapshot);
         }
 
         if (difficulty <= 0.0F || difficulty == lock.getDifficulty()) {
@@ -50,9 +57,19 @@ public final class StagedLockDifficulty {
         return new Lock(lock.getUuid(), lock.getBox(), difficulty, lock.getSeed(), lock.isPerPlayer(),
                 lock.getRules(), ((LockAccessor) lock).milf$type());
     }
-    public static Lock stored(ServerLevel level, ServerPlayer player, BlockPos pos, Lock echoed) {
+
+    private static void restore(CompoundTag target, CompoundTag snapshot) {
+        for (String key : Set.copyOf(target.getAllKeys())) {
+            target.remove(key);
+        }
+        for (String key : snapshot.getAllKeys()) {
+            target.put(key, snapshot.get(key));
+        }
+    }
+
+    public static Lock stored(ServerLevel level, ServerPlayer player, BlockPos pos, Lock clientLock) {
         for (Lock lock : LockManager.getLocksAt(level, player, pos)) {
-            if (lock.getUuid().equals(echoed.getUuid())) {
+            if (lock.getUuid().equals(clientLock.getUuid())) {
                 return lock;
             }
         }

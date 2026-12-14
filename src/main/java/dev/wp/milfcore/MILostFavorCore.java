@@ -2,6 +2,7 @@ package dev.wp.milfcore;
 
 import com.mojang.logging.LogUtils;
 import dev.wp.milfcore.client.ClientConfig;
+import dev.wp.milfcore.common.CommonConfig;
 import dev.wp.milfcore.common.advancement.TeamAdvancements;
 import dev.wp.milfcore.common.simplyswords.SwarmBeeIndex;
 import dev.wp.milfcore.common.stage.TeamStages;
@@ -22,6 +23,7 @@ public class MILostFavorCore {
 
     public MILostFavorCore(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(MILFCorePackets::register);
+        CommonConfig.register(modContainer);
 
         if (ModList.get().isLoaded("embersteamsandclaims")) {
             TeamAdvancements.register();
