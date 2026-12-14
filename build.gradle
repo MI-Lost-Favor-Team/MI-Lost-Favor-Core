@@ -188,9 +188,7 @@ dependencies {
     localRuntime packMod("oritech")
     localRuntime packMod("athena")
 
-    localRuntime compileOnly(packMod("golem-overhaul"))
     localRuntime compileOnly(packMod("apothic-spawners"))
-    localRuntime compileOnly(packMod("iskanderts-library"))
     localRuntime compileOnly(packMod("spectrum"))
     localRuntime packMod("revelationary")
     localRuntime compileOnly(packMod("artifacts"))
@@ -208,7 +206,6 @@ dependencies {
     localRuntime packMod("resourceful-lib")
     localRuntime packMod("resourceful-config")
     localRuntime packMod("kotlin-for-forge")
-    localRuntime packMod("another-config-manager")
     localRuntime packMod("lithostitched")
 }
 
