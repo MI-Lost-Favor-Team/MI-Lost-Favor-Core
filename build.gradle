@@ -148,8 +148,9 @@ dependencies {
     localRuntime packMod("embers-restriction-lib")
     implementation packMod("astages")
     localRuntime compileOnly(packMod("relics-mod"))
-    localRuntime packMod("shatterbyte-lib")
+    localRuntime compileOnly(packMod("shatterbyte-lib"))
     localRuntime compileOnly(packMod("architectury-api"))
+    localRuntime compileOnly(packMod("clavis"))
 
     implementation packMod("gag")
     implementation packMod("placebo")
