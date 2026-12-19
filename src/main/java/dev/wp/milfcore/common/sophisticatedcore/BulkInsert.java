@@ -9,8 +9,23 @@ import net.p3pp3rf1y.sophisticatedcore.inventory.IItemHandlerSimpleInserter;
 import net.p3pp3rf1y.sophisticatedcore.inventory.ITrackedContentsItemHandler;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Map;
+
 public final class BulkInsert {
+    private static final Object NONE = new Object();
+
     private BulkInsert() {
+    }
+
+    @Nullable
+    public static IItemHandlerSimpleInserter cachedTarget(Map<Object, Object> cache, Object handler) {
+        Object target = cache.get(handler);
+        if (target == null) {
+            IItemHandlerSimpleInserter found = handler instanceof IItemHandler itemHandler ? target(itemHandler) : null;
+            target = found == null ? NONE : found;
+            cache.put(handler, target);
+        }
+        return target == NONE ? null : (IItemHandlerSimpleInserter) target;
     }
 
     @Nullable
