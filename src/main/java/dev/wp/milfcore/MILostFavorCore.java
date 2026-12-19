@@ -4,7 +4,7 @@ import com.mojang.logging.LogUtils;
 import dev.wp.milfcore.client.ClientConfig;
 import dev.wp.milfcore.common.CommonConfig;
 import dev.wp.milfcore.common.feature.advancement.TeamAdvancements;
-import dev.wp.milfcore.common.feature.artifact.ArtifactIdentificationRecipe;
+import dev.wp.milfcore.common.items.artifact.ArtifactIdentificationRecipe;
 import dev.wp.milfcore.common.compat.simplyswords.SwarmBeeIndex;
 import dev.wp.milfcore.common.feature.stage.TeamStages;
 import dev.wp.milfcore.networking.MILFCorePackets;

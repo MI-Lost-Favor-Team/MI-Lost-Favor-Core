@@ -1,8 +1,8 @@
 package dev.wp.milfcore.client.feature.artifact;
 
 import dev.wp.milfcore.MILostFavorCore;
-import dev.wp.milfcore.common.feature.artifact.ArtifactIdentificationRecipe;
-import dev.wp.milfcore.common.feature.artifact.UnknownArtifacts;
+import dev.wp.milfcore.common.items.artifact.ArtifactIdentificationRecipe;
+import dev.wp.milfcore.common.items.artifact.UnknownArtifacts;
 import dev.wp.milfcore.networking.payloads.ArtifactFeedPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;

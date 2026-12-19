@@ -1,7 +1,7 @@
 package dev.wp.milfcore.networking.payloads;
 
 import dev.wp.milfcore.MILostFavorCore;
-import dev.wp.milfcore.common.feature.artifact.ArtifactIdentification;
+import dev.wp.milfcore.common.items.artifact.ArtifactIdentification;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;

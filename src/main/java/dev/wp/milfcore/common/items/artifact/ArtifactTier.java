@@ -1,4 +1,4 @@
-package dev.wp.milfcore.common.feature.artifact;
+package dev.wp.milfcore.common.items.artifact;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;

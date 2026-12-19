@@ -1,4 +1,4 @@
-package dev.wp.milfcore.common.feature.artifact;
+package dev.wp.milfcore.common.items.artifact;
 
 import dev.wp.milfcore.registries.MILFItems;
 import net.minecraft.core.component.DataComponents;
