@@ -12,5 +12,6 @@
   "tooltip.milfcore.ode_to_living_reset" : "§8Sneak-use to clear the protected list.",
   "message.milfcore.ode_to_living.reset_done" : "Blacklist reset.",
   "message.milfcore.ode_to_living.reset_warning" : "WARNING: sneak + right click %1$s more time(s) to reset the blacklist (%2$s/%3$s)",
-  "milfcore.artifact.wants" : "The sphere hungers:"
+  "milfcore.artifact.wants" : "The sphere hungers:",
+  "block.milf.phantom_plush" : "White_Phant0m Plushie"
 }

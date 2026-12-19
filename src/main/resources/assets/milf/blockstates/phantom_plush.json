@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "milf:block/phantom_plush",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "milf:block/phantom_plush"
+    },
+    "facing=south": {
+      "model": "milf:block/phantom_plush",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "milf:block/phantom_plush",
+      "y": 270
+    }
+  }
+}
