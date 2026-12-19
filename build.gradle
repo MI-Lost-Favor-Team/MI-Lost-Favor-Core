@@ -216,6 +216,7 @@ dependencies {
     localRuntime compileOnly(packMod("sophisticated-backpacks"))
     localRuntime compileOnly(packMod("reliquified-artifacts"))
     localRuntime compileOnly(packMod("ars-elemental"))
+    localRuntime compileOnly(packMod("ars-additions"))
     localRuntime packMod("fzzy-config")
     localRuntime packMod("simply-tooltips")
     localRuntime packMod("resourceful-lib")
