@@ -11,5 +11,6 @@
   "tooltip.milfcore.ode_to_living_use" : "§dИспользуйте, чтобы усмирить животных и дать им защитные эффекты.",
   "tooltip.milfcore.ode_to_living_reset" : "§8Используйте крадучись, чтобы очистить список защищённых.",
   "message.milfcore.ode_to_living.reset_done" : "Чёрный список сброшен.",
-  "message.milfcore.ode_to_living.reset_warning" : "ВНИМАНИЕ: нажмите ПКМ крадучись ещё %1$s раз(а), чтобы сбросить чёрный список (%2$s/%3$s)"
+  "message.milfcore.ode_to_living.reset_warning" : "ВНИМАНИЕ: нажмите ПКМ крадучись ещё %1$s раз(а), чтобы сбросить чёрный список (%2$s/%3$s)",
+  "milfcore.artifact.wants" : "Сфера жаждет:"
 }

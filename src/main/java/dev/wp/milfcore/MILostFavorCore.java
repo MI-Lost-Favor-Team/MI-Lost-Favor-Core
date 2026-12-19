@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import dev.wp.milfcore.client.ClientConfig;
 import dev.wp.milfcore.common.CommonConfig;
 import dev.wp.milfcore.common.advancement.TeamAdvancements;
+import dev.wp.milfcore.common.artifact.ArtifactIdentificationRecipe;
 import dev.wp.milfcore.common.simplyswords.SwarmBeeIndex;
 import dev.wp.milfcore.common.stage.TeamStages;
 import dev.wp.milfcore.networking.MILFCorePackets;
@@ -23,6 +24,7 @@ public class MILostFavorCore {
 
     public MILostFavorCore(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(MILFCorePackets::register);
+        ArtifactIdentificationRecipe.register(modEventBus);
         CommonConfig.register(modContainer);
 
         if (ModList.get().isLoaded("embersteamsandclaims")) {
