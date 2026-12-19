@@ -170,7 +170,7 @@ dependencies {
     localRuntime compileOnly (packMod("enigmatic-legacy-plus"))
     localRuntime compileOnly(packMod("youre-in-grave-danger"))
     localRuntime packMod("cloth-config")
-    localRuntime packMod("patchouli")
+    localRuntime compileOnly(packMod("patchouli"))
     localRuntime packMod("caelus")
 
     localRuntime compileOnly(packMod("sophisticated-core"))
@@ -189,9 +189,10 @@ dependencies {
 
     localRuntime compileOnly(packMod('neovitae'))
     localRuntime compileOnly(packMod('animus'))
-    localRuntime packMod('modonomicon')
+    localRuntime compileOnly(packMod('modonomicon'))
     localRuntime packMod('geckolib')
 
+    localRuntime compileOnly(packMod("eccentric-tome-updated"))
     localRuntime compileOnly(packMod("findme"))
 
     localRuntime compileOnly(packMod("lodestone"))
