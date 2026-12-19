@@ -85,6 +85,11 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    exclude '.cache/**'
+}
+
 neoForge {
     version = neo_version
 
@@ -102,6 +107,11 @@ neoForge {
         server {
             server()
             programArgument '--nogui'
+        }
+
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
 
         configureEach {
@@ -174,6 +184,7 @@ dependencies {
 
     localRuntime compileOnly(packMod("apothic-enchanting"))
     localRuntime compileOnly(packMod("apotheosis"))
+    localRuntime packMod("gateways-to-eternity")
     localRuntime packMod("apothic-attributes")
 
     localRuntime compileOnly(packMod('neovitae'))

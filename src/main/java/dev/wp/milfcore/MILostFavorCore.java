@@ -8,6 +8,7 @@ import dev.wp.milfcore.common.artifact.ArtifactIdentificationRecipe;
 import dev.wp.milfcore.common.simplyswords.SwarmBeeIndex;
 import dev.wp.milfcore.common.stage.TeamStages;
 import dev.wp.milfcore.networking.MILFCorePackets;
+import dev.wp.milfcore.registries.MILFItems;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -24,6 +25,7 @@ public class MILostFavorCore {
 
     public MILostFavorCore(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(MILFCorePackets::register);
+        MILFItems.register(modEventBus);
         ArtifactIdentificationRecipe.register(modEventBus);
         CommonConfig.register(modContainer);
 

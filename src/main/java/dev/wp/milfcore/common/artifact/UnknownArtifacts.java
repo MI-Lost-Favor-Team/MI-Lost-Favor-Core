@@ -1,7 +1,7 @@
 package dev.wp.milfcore.common.artifact;
 
+import dev.wp.milfcore.registries.MILFItems;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -9,8 +9,6 @@ import net.minecraft.world.item.component.CustomData;
 import org.jetbrains.annotations.Nullable;
 
 public final class UnknownArtifacts {
-    private static final ResourceLocation ITEM_ID = ResourceLocation.fromNamespaceAndPath("milf", "unknown_artifact");
-
     private static final String RELIC = "relic";
     private static final String TIER = "tier";
     private static final String PROGRESS = "progress";
@@ -19,7 +17,7 @@ public final class UnknownArtifacts {
     }
 
     public static boolean is(ItemStack stack) {
-        return !stack.isEmpty() && BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(ITEM_ID);
+        return stack.is(MILFItems.UNKNOWN_ARTIFACT);
     }
 
     @Nullable
