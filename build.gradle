@@ -221,6 +221,7 @@ dependencies {
     localRuntime packMod("resourceful-config")
     localRuntime packMod("kotlin-for-forge")
     localRuntime packMod("lithostitched")
+    localRuntime packMod("modernfix")
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
