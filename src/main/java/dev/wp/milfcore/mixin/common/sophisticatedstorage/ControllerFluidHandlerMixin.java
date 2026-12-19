@@ -1,8 +1,8 @@
 package dev.wp.milfcore.mixin.common.sophisticatedstorage;
 
-import dev.wp.milfcore.common.sfm.ControllerTankLayout;
-import dev.wp.milfcore.common.tick.TickMemo;
-import dev.wp.milfcore.common.tick.TickScope;
+import dev.wp.milfcore.common.compat.sfm.ControllerTankLayout;
+import dev.wp.milfcore.common.util.TickMemo;
+import dev.wp.milfcore.common.util.TickScope;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.neoforged.neoforge.fluids.FluidStack;

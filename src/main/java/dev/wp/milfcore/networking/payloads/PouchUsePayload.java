@@ -1,7 +1,7 @@
 package dev.wp.milfcore.networking.payloads;
 
 import dev.wp.milfcore.MILostFavorCore;
-import dev.wp.milfcore.common.pouch.TemporalPouches;
+import dev.wp.milfcore.common.feature.pouch.TemporalPouches;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;

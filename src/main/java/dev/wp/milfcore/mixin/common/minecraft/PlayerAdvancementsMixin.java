@@ -2,7 +2,7 @@ package dev.wp.milfcore.mixin.common.minecraft;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import dev.wp.milfcore.common.advancement.TeamAdvancements;
+import dev.wp.milfcore.common.feature.advancement.TeamAdvancements;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.network.chat.Component;

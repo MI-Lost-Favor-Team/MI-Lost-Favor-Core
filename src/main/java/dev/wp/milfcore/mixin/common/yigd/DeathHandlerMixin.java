@@ -8,7 +8,7 @@ import com.b1n_ry.yigd.components.InventoryComponent;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import dev.wp.milfcore.common.enigmaticgraves.EnigmaticGraves;
+import dev.wp.milfcore.common.compat.enigmaticgraves.EnigmaticGraves;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.network.chat.Component;

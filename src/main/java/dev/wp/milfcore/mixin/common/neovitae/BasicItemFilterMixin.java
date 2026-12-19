@@ -5,7 +5,7 @@ import com.breakinblocks.neovitae.common.routing.BasicItemFilter;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import dev.wp.milfcore.common.neovitae.RoutingScanMemo;
+import dev.wp.milfcore.common.compat.neovitae.RoutingScanMemo;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.world.item.ItemStack;

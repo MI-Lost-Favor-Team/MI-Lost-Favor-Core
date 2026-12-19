@@ -2,7 +2,7 @@ package dev.wp.milfcore.mixin.common.immersiveengineering;
 
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.IMultiblockComponent.CapabilityRegistrar;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.arcfurnace.ArcFurnaceLogic;
-import dev.wp.milfcore.common.immersiveengineering.ArcFurnaceElectrodeHandler;
+import dev.wp.milfcore.common.compat.immersiveengineering.ArcFurnaceElectrodeHandler;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.core.BlockPos;

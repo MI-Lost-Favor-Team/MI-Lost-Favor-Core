@@ -1,6 +1,6 @@
 package dev.wp.milfcore.mixin.common.sophisticatedcore;
 
-import dev.wp.milfcore.common.tick.TickScope;
+import dev.wp.milfcore.common.util.TickScope;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;

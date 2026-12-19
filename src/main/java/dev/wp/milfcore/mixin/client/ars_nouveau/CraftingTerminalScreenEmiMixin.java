@@ -4,7 +4,7 @@ import com.hollingsworth.arsnouveau.client.container.CraftingTerminalScreen;
 import com.hollingsworth.arsnouveau.client.container.IAutoFillTerminal;
 import com.hollingsworth.arsnouveau.client.gui.NoShadowTextField;
 import dev.emi.emi.api.EmiApi;
-import dev.wp.milfcore.client.lectern.LecternSearchTranslation;
+import dev.wp.milfcore.client.compat.ars_nouveau.LecternSearchTranslation;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import org.spongepowered.asm.mixin.Mixin;

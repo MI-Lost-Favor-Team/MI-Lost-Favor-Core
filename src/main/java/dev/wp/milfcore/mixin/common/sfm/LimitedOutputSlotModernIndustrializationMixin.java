@@ -3,7 +3,7 @@ package dev.wp.milfcore.mixin.common.sfm;
 import aztech.modern_industrialization.inventory.ConfigurableItemStack;
 import aztech.modern_industrialization.inventory.MIItemStorage;
 import ca.teamdman.sfm.common.program.LimitedOutputSlot;
-import dev.wp.milfcore.common.sfm.OutputSlotFilter;
+import dev.wp.milfcore.common.compat.sfm.OutputSlotFilter;
 import dev.wp.milfcore.mixin.common.modern_industrialization.AbstractConfigurableStackAccessor;
 import dev.wp.milfcore.mixin.common.modern_industrialization.MIItemHandlerAccessor;
 import dev.wp.milfcore.mixin.common.modern_industrialization.MIStorageAccessor;

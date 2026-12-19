@@ -1,6 +1,6 @@
 package dev.wp.milfcore.mixin.common.curios;
 
-import dev.wp.milfcore.common.curios.CurioKeys;
+import dev.wp.milfcore.common.compat.curios.CurioKeys;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.world.item.Item;

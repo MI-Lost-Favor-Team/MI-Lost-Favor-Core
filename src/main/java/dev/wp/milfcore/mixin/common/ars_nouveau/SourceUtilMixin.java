@@ -2,7 +2,7 @@ package dev.wp.milfcore.mixin.common.ars_nouveau;
 
 import com.hollingsworth.arsnouveau.api.source.ISpecialSourceProvider;
 import com.hollingsworth.arsnouveau.api.util.SourceUtil;
-import dev.wp.milfcore.common.ars_nouveau.SourceContainerScanner;
+import dev.wp.milfcore.common.compat.ars_nouveau.SourceContainerScanner;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.core.BlockPos;

@@ -1,7 +1,7 @@
 package dev.wp.milfcore.mixin.common.neovitae;
 
 import com.breakinblocks.neovitae.util.Utils;
-import dev.wp.milfcore.common.sophisticatedcore.BulkInsert;
+import dev.wp.milfcore.common.compat.sophisticatedcore.BulkInsert;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.world.item.ItemStack;

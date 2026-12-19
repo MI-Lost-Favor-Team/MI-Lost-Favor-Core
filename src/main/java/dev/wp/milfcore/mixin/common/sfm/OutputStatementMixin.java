@@ -8,7 +8,7 @@ import ca.teamdman.sfml.ast.OutputStatement;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import dev.wp.milfcore.common.sfm.StackMatchMemo;
+import dev.wp.milfcore.common.compat.sfm.StackMatchMemo;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.world.item.ItemStack;

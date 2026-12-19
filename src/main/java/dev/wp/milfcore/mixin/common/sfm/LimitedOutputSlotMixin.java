@@ -2,8 +2,8 @@ package dev.wp.milfcore.mixin.common.sfm;
 
 import ca.teamdman.sfm.common.program.IOutputResourceTracker;
 import ca.teamdman.sfm.common.program.LimitedOutputSlot;
-import dev.wp.milfcore.common.sfm.OutputSlotFilter;
-import dev.wp.milfcore.common.sfm.StackMatchMemo;
+import dev.wp.milfcore.common.compat.sfm.OutputSlotFilter;
+import dev.wp.milfcore.common.compat.sfm.StackMatchMemo;
 import ca.teamdman.sfm.common.resourcetype.ResourceType;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

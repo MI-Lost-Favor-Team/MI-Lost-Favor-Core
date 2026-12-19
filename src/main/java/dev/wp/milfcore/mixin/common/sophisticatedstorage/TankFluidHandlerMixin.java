@@ -1,6 +1,6 @@
 package dev.wp.milfcore.mixin.common.sophisticatedstorage;
 
-import dev.wp.milfcore.common.sophisticatedstorage.RememberedFluid;
+import dev.wp.milfcore.common.compat.sophisticatedstorage.RememberedFluid;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.core.HolderLookup;

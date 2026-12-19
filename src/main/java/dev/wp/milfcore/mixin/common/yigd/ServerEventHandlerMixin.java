@@ -1,7 +1,7 @@
 package dev.wp.milfcore.mixin.common.yigd;
 
 import com.b1n_ry.yigd.events.ServerEventHandler;
-import dev.wp.milfcore.common.enigmaticgraves.EnigmaticGraves;
+import dev.wp.milfcore.common.compat.enigmaticgraves.EnigmaticGraves;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;

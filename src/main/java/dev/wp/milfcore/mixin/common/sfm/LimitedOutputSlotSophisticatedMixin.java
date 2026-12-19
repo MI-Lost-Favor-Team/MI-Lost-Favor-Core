@@ -1,8 +1,8 @@
 package dev.wp.milfcore.mixin.common.sfm;
 
 import ca.teamdman.sfm.common.program.LimitedOutputSlot;
-import dev.wp.milfcore.common.sfm.BulkOutputSlot;
-import dev.wp.milfcore.common.sophisticatedcore.BulkTarget;
+import dev.wp.milfcore.common.compat.sfm.BulkOutputSlot;
+import dev.wp.milfcore.common.compat.sophisticatedcore.BulkTarget;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.world.item.ItemStack;

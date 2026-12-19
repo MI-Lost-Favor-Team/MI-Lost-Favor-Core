@@ -2,7 +2,7 @@ package dev.wp.milfcore.mixin.common.clavis;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import dev.wp.milfcore.common.clavis.LockDifficulty;
+import dev.wp.milfcore.common.compat.clavis.LockDifficulty;
 import it.hurts.shatterbyte.clavis.common.data.LootUtils;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;

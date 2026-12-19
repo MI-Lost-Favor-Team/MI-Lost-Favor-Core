@@ -1,6 +1,6 @@
 package dev.wp.milfcore.mixin.common.simplyswords;
 
-import dev.wp.milfcore.common.simplyswords.SwarmBeeIndex;
+import dev.wp.milfcore.common.compat.simplyswords.SwarmBeeIndex;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.server.level.ServerLevel;
