@@ -17,10 +17,6 @@
       "required": false
     },
     {
-      "id": "animusnv:guide_book",
-      "required": false
-    },
-    {
       "id": "ars_nouveau:worn_notebook",
       "required": false
     },
@@ -37,23 +33,7 @@
       "required": false
     },
     {
-      "id": "eidolon_repraised:codex",
-      "required": false
-    },
-    {
-      "id": "embers:ancient_codex",
-      "required": false
-    },
-    {
-      "id": "embersquesting:quest_book",
-      "required": false
-    },
-    {
       "id": "enigmaticlegacy:the_acknowledgment",
-      "required": false
-    },
-    {
-      "id": "enigmaticlegacyplus:the_acknowledgment",
       "required": false
     },
     {
@@ -69,22 +49,6 @@
       "required": false
     },
     {
-      "id": "fdbosses:qliphothic_codex",
-      "required": false
-    },
-    {
-      "id": "gaze:encyclopedia_unveiled",
-      "required": false
-    },
-    {
-      "id": "guideme:guide",
-      "required": false
-    },
-    {
-      "id": "hexerei:book_of_shadows",
-      "required": false
-    },
-    {
       "id": "iceandfire:bestiary",
       "required": false
     },
@@ -97,14 +61,6 @@
       "required": false
     },
     {
-      "id": "malum:encyclopedia_arcana",
-      "required": false
-    },
-    {
-      "id": "malum:encyclopedia_esoterica",
-      "required": false
-    },
-    {
       "id": "merrymaking:merrymanual",
       "required": false
     },
@@ -113,15 +69,7 @@
       "required": false
     },
     {
-      "id": "modopedia:book",
-      "required": false
-    },
-    {
       "id": "nautec:nautec_guide",
-      "required": false
-    },
-    {
-      "id": "neovitae:guide_book",
       "required": false
     },
     {
@@ -141,10 +89,6 @@
       "required": false
     },
     {
-      "id": "risus:researchers_notes",
-      "required": false
-    },
-    {
       "id": "rootsclassic:runic_tablet",
       "required": false
     },
@@ -153,19 +97,7 @@
       "required": false
     },
     {
-      "id": "solcarrot:food_book",
-      "required": false
-    },
-    {
       "id": "solonion:food_book",
-      "required": false
-    },
-    {
-      "id": "spectrum:guidebook",
-      "required": false
-    },
-    {
-      "id": "starcatcher:starcatcher_guide",
       "required": false
     },
     {
@@ -189,15 +121,7 @@
       "required": false
     },
     {
-      "id": "tempad:knowledge_projector",
-      "required": false
-    },
-    {
       "id": "theoneprobe:probenote",
-      "required": false
-    },
-    {
-      "id": "yet_another_industrialization:guidebook",
       "required": false
     }
   ]
