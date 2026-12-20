@@ -2,6 +2,8 @@ package dev.wp.milfcore.datagen.tags;
 
 import dev.wp.milfcore.MILostFavorCore;
 import dev.wp.milfcore.common.compat.eccentrictome.TomeBooks;
+import dev.wp.milfcore.common.compat.simplybows.BowLootPools;
+import dev.wp.milfcore.common.compat.simplyswords.SwordLootPools;
 import dev.wp.milfcore.common.feature.pouch.TemporalPouches;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -29,5 +31,10 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
         tag(TemporalPouches.SLOT_ITEMS)
                 .add(ResourceKey.create(Registries.ITEM, ResourceLocation.parse("gag:time_sand_pouch")))
                 .addOptional(ResourceLocation.parse("animusnv:sigil_temporal_dominance"));
+
+        SwordLootPools.STANDARD.stream().sorted().forEach(tag(SwordLootPools.STANDARD_TAG)::addOptional);
+        SwordLootPools.RARE.stream().sorted().forEach(tag(SwordLootPools.RARE_TAG)::addOptional);
+        BowLootPools.UNIQUE_BOWS.stream().sorted().forEach(tag(BowLootPools.UNIQUE_BOWS_TAG)::addOptional);
+        BowLootPools.RUNE_ETCHINGS.stream().sorted().forEach(tag(BowLootPools.RUNE_ETCHINGS_TAG)::addOptional);
     }
 }

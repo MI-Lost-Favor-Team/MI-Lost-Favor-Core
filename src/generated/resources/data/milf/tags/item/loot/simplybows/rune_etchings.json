@@ -1,0 +1,20 @@
+{
+    "values": [
+        {
+            "id": "simplybows:upgrades/rune_etching_bounty",
+            "required": false
+        },
+        {
+            "id": "simplybows:upgrades/rune_etching_chaos",
+            "required": false
+        },
+        {
+            "id": "simplybows:upgrades/rune_etching_grace",
+            "required": false
+        },
+        {
+            "id": "simplybows:upgrades/rune_etching_pain",
+            "required": false
+        }
+    ]
+}
