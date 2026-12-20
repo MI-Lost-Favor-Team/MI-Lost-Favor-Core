@@ -13,5 +13,6 @@
   "message.milfcore.ode_to_living.reset_done" : "Blacklist reset.",
   "message.milfcore.ode_to_living.reset_warning" : "WARNING: sneak + right click %1$s more time(s) to reset the blacklist (%2$s/%3$s)",
   "milfcore.artifact.wants" : "The sphere hungers:",
+  "itemGroup.milf.main" : "MI:Lost Favor Core",
   "block.milf.phantom_plush" : "White_Phant0m Plushie"
 }
