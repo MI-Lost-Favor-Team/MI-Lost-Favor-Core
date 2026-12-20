@@ -198,6 +198,7 @@ dependencies {
     localRuntime compileOnly(packMod("lodestone"))
     localRuntime compileOnly(packMod("immediatelyfast"))
     localRuntime compileOnly(packMod("malum"))
+    localRuntime compileOnly(packMod("small-ships"))
 
     localRuntime compileOnly(packMod("immersive-engineering"))
     localRuntime packMod("oritech")
