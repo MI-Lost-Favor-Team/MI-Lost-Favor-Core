@@ -88,6 +88,11 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 sourceSets.main.resources {
     srcDir 'src/generated/resources'
     exclude '.cache/**'
+    exclude '**/*.bbmodel'
+}
+
+tasks.named('jar') {
+    exclude 'dev/wp/milfcore/datagen/**'
 }
 
 neoForge {

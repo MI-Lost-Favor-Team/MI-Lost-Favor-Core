@@ -14,5 +14,6 @@ public class MILFItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         basicItem(MILFItems.UNKNOWN_ARTIFACT.get());
+        withExistingParent("phantom_plush", modLoc("block/phantom_plush"));
     }
 }

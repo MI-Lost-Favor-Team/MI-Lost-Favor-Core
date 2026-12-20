@@ -1,0 +1,18 @@
+{
+    "block.milf.phantom_plush": "White_Phant0m Plushie",
+    "curios.identifier.time_sand_pouch": "Time Accelerator",
+    "itemGroup.milf.main": "MI:Lost Favor",
+    "key.categories.milf": "MI:Lost Favor",
+    "key.milf.toggle_pouch_hud": "Toggle Time Accelerator HUD",
+    "key.milf.use_pouch": "Use Slotted Time Accelerator",
+    "message.milf.ode_to_living.reset_done": "Blacklist reset.",
+    "message.milf.ode_to_living.reset_warning": "WARNING: sneak + right click %1$s more time(s) to reset the blacklist (%2$s/%3$s)",
+    "message.milf.team_advancement.members": "Team members:",
+    "milf.artifact.wants": "The sphere hungers:",
+    "tooltip.ars_nouveau.sorting_2": "Creative Tab",
+    "tooltip.milf.ode_to_living_animals": "§5- Your attacks can't deal damage to §6protected§5 animals.",
+    "tooltip.milf.ode_to_living_kind": "§5from this kind of animal.",
+    "tooltip.milf.ode_to_living_reset": "§8Sneak-use to clear the protected list.",
+    "tooltip.milf.ode_to_living_revoke": "§5Attack with this item to revoke protection",
+    "tooltip.milf.ode_to_living_use": "§dUse to appease animals and grant protective effects."
+}

@@ -1,0 +1,128 @@
+{
+    "values": [
+        {
+            "id": "actuallyadditions:booklet",
+            "required": false
+        },
+        {
+            "id": "ad_astra:astrodux",
+            "required": false
+        },
+        {
+            "id": "ae2:guide",
+            "required": false
+        },
+        {
+            "id": "alexsmobs:animal_dictionary",
+            "required": false
+        },
+        {
+            "id": "ars_nouveau:worn_notebook",
+            "required": false
+        },
+        {
+            "id": "compactmachines:personal_shrinking_device",
+            "required": false
+        },
+        {
+            "id": "cookingforblockheads:no_filter_edition",
+            "required": false
+        },
+        {
+            "id": "draconicevolution:info_tablet",
+            "required": false
+        },
+        {
+            "id": "enigmaticlegacy:the_acknowledgment",
+            "required": false
+        },
+        {
+            "id": "eternal_starlight:book",
+            "required": false
+        },
+        {
+            "id": "evilcraft:origins_of_darkness",
+            "required": false
+        },
+        {
+            "id": "iceandfire:bestiary",
+            "required": false
+        },
+        {
+            "id": "immersiveengineering:manual",
+            "required": false
+        },
+        {
+            "id": "integrateddynamics:on_the_dynamics_of_integration",
+            "required": false
+        },
+        {
+            "id": "merrymaking:merrymanual",
+            "required": false
+        },
+        {
+            "id": "nautec:nautec_guide",
+            "required": false
+        },
+        {
+            "id": "occultism:dictionary_of_spirits",
+            "required": false
+        },
+        {
+            "id": "paganbless:pagan_guide",
+            "required": false
+        },
+        {
+            "id": "powah:book",
+            "required": false
+        },
+        {
+            "id": "rootsclassic:runic_tablet",
+            "required": false
+        },
+        {
+            "id": "securitycraft:sc_manual",
+            "required": false
+        },
+        {
+            "id": "tconstruct:fantastic_foundry",
+            "required": false
+        },
+        {
+            "id": "tconstruct:materials_and_you",
+            "required": false
+        },
+        {
+            "id": "tconstruct:mighty_smelting",
+            "required": false
+        },
+        {
+            "id": "tconstruct:puny_smelting",
+            "required": false
+        },
+        {
+            "id": "tconstruct:tinkers_gadgetry",
+            "required": false
+        },
+        {
+            "id": "theoneprobe:probenote",
+            "required": false
+        },
+        {
+            "id": "fargostalismans:guide_book",
+            "required": false
+        },
+        {
+            "id": "solonion:food_book",
+            "required": false
+        },
+        {
+            "id": "rftoolsbase:manual",
+            "required": false
+        },
+        {
+            "id": "modern_industrialization:guidebook",
+            "required": false
+        }
+    ]
+}
