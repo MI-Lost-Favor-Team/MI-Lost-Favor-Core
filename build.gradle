@@ -203,6 +203,9 @@ dependencies {
     localRuntime compileOnly(packMod("lodestone"))
     localRuntime compileOnly(packMod("immediatelyfast"))
     localRuntime compileOnly(packMod("malum"))
+    localRuntime compileOnly(packMod("dreadful-curses"))
+    localRuntime packMod("tesseract-api-neoforge")
+    localRuntime compileOnly(packMod("gaze-a-malum-addon"))
     localRuntime compileOnly(packMod("small-ships"))
 
     localRuntime compileOnly(packMod("immersive-engineering"))

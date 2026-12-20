@@ -23,6 +23,10 @@ public final class ClientConfig {
             .comment("Open the Apotheosis gem case and the Apothic Enchanting library without focusing their search box. The inventory key closes them while the box is not focused.")
             .define("apothicSearchDisableAutofocus", true);
 
+    public static final ModConfigSpec.BooleanValue MALUM_CODEX_FILL_SCREEN = BUILDER
+            .comment("Expand the Malum Encyclopedia Arcana progression map to fill the window.")
+            .define("malumCodexFillScreen", true);
+
     private static final ModConfigSpec SPEC = BUILDER.build();
 
     private ClientConfig() {
