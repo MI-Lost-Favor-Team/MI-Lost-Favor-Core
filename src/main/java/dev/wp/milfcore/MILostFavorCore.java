@@ -18,6 +18,8 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import org.slf4j.Logger;
 
 @Mod(MILostFavorCore.MOD_ID)
@@ -47,6 +49,7 @@ public class MILostFavorCore {
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ClientConfig.register(modContainer);
+            modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         }
     }
 

@@ -28,5 +28,38 @@ public class MILFEnglishProvider extends LanguageProvider {
         add("milf.artifact.wants", "The sphere hungers:");
         add("itemGroup.milf.main", "MI:Lost Favor");
         addBlock(MILFBlocks.PHANTOM_PLUSH, "White_Phant0m Plushie");
+        addConfigTranslations();
+    }
+
+    private void addConfigTranslations() {
+        add("milfcore.configuration.title", "%s Configuration");
+        add("milfcore.configuration.section.milfcore.client.toml", "Client Settings");
+        add("milfcore.configuration.section.milfcore.client.toml.title", "%s Client Settings");
+        add("milfcore.configuration.section.milfcore.common.toml", "Common Settings");
+        add("milfcore.configuration.section.milfcore.common.toml.title", "%s Common Settings");
+
+        addConfig("temporalPouchHud", "Temporal Pouch HUD", "Show the stored-time HUD for the fullest Temporal Pouch.");
+        addConfig("arsLecternDisableSearchAutofocus", "No Lectern Search Focus", "Open the Ars Nouveau storage lectern without focusing its search box.");
+        addConfig("arsLecternCloseOnInventoryKey", "Lectern Inventory Close", "Close the Ars Nouveau storage lectern with the inventory key while its search box is not focused.");
+        addConfig("apothicSearchDisableAutofocus", "No Apothic Search Focus", "Open the Apotheosis gem case and the Apothic Enchanting library without focusing their search box. The inventory key closes them while the box is not focused.");
+        addConfig("malumCodexFillScreen", "Malum Codex Fill Screen", "Expand the Malum Encyclopedia Arcana progression map (and the Gaze and Dreadful Curses maps) to fill the window.");
+
+        addConfig("clavis_apotheosis", "Apotheosis Locks", "Clavis lock difficulty multipliers for Apotheosis loot. The item value is multiplied by these numbers.");
+        addConfig("rarity", "Gear Rarity", "Affixed gear, by Apotheosis rarity.");
+        addConfig("uncommon", "Uncommon", "Lock difficulty multiplier for uncommon affixed gear.");
+        addConfig("rare", "Rare", "Lock difficulty multiplier for rare affixed gear.");
+        addConfig("epic", "Epic", "Lock difficulty multiplier for epic affixed gear.");
+        addConfig("mythic", "Mythic", "Lock difficulty multiplier for mythic affixed gear.");
+        addConfig("purity", "Gem Purity", "Gems, by purity.");
+        addConfig("chipped", "Chipped", "Lock difficulty multiplier for chipped gems.");
+        addConfig("flawed", "Flawed", "Lock difficulty multiplier for flawed gems.");
+        addConfig("normal", "Normal", "Lock difficulty multiplier for normal gems.");
+        addConfig("flawless", "Flawless", "Lock difficulty multiplier for flawless gems.");
+        addConfig("perfect", "Perfect", "Lock difficulty multiplier for perfect gems.");
+    }
+
+    private void addConfig(String key, String name, String tooltip) {
+        add("milfcore.configuration." + key, name);
+        add("milfcore.configuration." + key + ".tooltip", tooltip);
     }
 }
