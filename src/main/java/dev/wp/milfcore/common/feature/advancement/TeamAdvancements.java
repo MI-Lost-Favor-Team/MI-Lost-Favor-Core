@@ -78,7 +78,7 @@ public final class TeamAdvancements {
             names.add(name == null ? id.toString() : name);
         });
         names.sort(String.CASE_INSENSITIVE_ORDER);
-        MutableComponent members = Component.translatable("message.milfcore.team_advancement.members");
+        MutableComponent members = Component.translatable("message.milf.team_advancement.members");
         names.forEach(name -> members.append("\n").append(Component.literal(name)));
         return Component.literal(team.name()).withStyle(Style.EMPTY
                 .withColor(team.color() & 0xFFFFFF)

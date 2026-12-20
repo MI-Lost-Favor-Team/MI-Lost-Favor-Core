@@ -25,9 +25,9 @@ import java.util.Locale;
 public final class TemporalPouchClient {
 
     public static final KeyMapping USE_POUCH = new KeyMapping(
-            "key.milfcore.use_pouch", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, "key.categories.milfcore");
+            "key.milf.use_pouch", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, "key.categories.milf");
     public static final KeyMapping TOGGLE_HUD = new KeyMapping(
-            "key.milfcore.toggle_pouch_hud", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "key.categories.milfcore");
+            "key.milf.toggle_pouch_hud", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "key.categories.milf");
 
     private static final int HUD_Y = 19;
     private static final int HUD_Y_RAISED = 38;

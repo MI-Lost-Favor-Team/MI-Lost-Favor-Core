@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 @Mod(MILostFavorCore.MOD_ID)
 public class MILostFavorCore {
     public static final String MOD_ID = "milfcore";
+    public static final String NAMESPACE = "milf";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public MILostFavorCore(IEventBus modEventBus, ModContainer modContainer) {
@@ -50,6 +51,6 @@ public class MILostFavorCore {
     }
 
     public static ResourceLocation locate(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+        return ResourceLocation.fromNamespaceAndPath(NAMESPACE, path);
     }
 }

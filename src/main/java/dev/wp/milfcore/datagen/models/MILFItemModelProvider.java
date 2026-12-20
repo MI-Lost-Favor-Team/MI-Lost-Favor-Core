@@ -1,5 +1,6 @@
 package dev.wp.milfcore.datagen.models;
 
+import dev.wp.milfcore.MILostFavorCore;
 import dev.wp.milfcore.registries.MILFItems;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
@@ -7,7 +8,7 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 public class MILFItemModelProvider extends ItemModelProvider {
     public MILFItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
-        super(output, "milf", existingFileHelper);
+        super(output, MILostFavorCore.NAMESPACE, existingFileHelper);
     }
 
     @Override

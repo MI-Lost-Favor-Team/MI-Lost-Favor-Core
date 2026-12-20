@@ -78,7 +78,7 @@ public final class ArtifactHandRenderer {
         }
         GuiGraphics graphics = event.getGuiGraphics();
         Font font = Minecraft.getInstance().font;
-        Component title = Component.translatable("milfcore.artifact.wants").withStyle(ChatFormatting.GRAY);
+        Component title = Component.translatable("milf.artifact.wants").withStyle(ChatFormatting.GRAY);
         RequiredItemTooltip row = new RequiredItemTooltip(item);
         int width = Math.max(font.width(title), row.getWidth(font));
         int height = 12 + row.getHeight();

@@ -1,5 +1,6 @@
 package dev.wp.milfcore.common.compat.eccentrictome;
 
+import dev.wp.milfcore.MILostFavorCore;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -8,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 
 public final class TomeBooks {
-    public static final TagKey<Item> TAG = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("milf", "eccentrictome_books"));
+    public static final TagKey<Item> TAG = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MILostFavorCore.NAMESPACE, "eccentrictome_books"));
 
     private static final boolean PATCHOULI = ModList.get().isLoaded("patchouli");
     private static final boolean MODONOMICON = ModList.get().isLoaded("modonomicon");

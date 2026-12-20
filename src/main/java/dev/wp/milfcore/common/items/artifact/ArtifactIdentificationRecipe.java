@@ -45,8 +45,8 @@ public record ArtifactIdentificationRecipe(Optional<ArtifactTier> tier, Optional
             ArtifactIdentificationRecipe::new
     );
 
-    private static final DeferredRegister<RecipeType<?>> TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, MILostFavorCore.MOD_ID);
-    private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, MILostFavorCore.MOD_ID);
+    private static final DeferredRegister<RecipeType<?>> TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, MILostFavorCore.NAMESPACE);
+    private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, MILostFavorCore.NAMESPACE);
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<ArtifactIdentificationRecipe>> TYPE =
             TYPES.register("artifact_identification", () -> RecipeType.simple(MILostFavorCore.locate("artifact_identification")));

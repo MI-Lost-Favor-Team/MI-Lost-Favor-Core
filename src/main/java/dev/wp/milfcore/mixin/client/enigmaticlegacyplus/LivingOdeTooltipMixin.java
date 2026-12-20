@@ -30,16 +30,16 @@ public abstract class LivingOdeTooltipMixin {
     )
     private void milf$rewriteProtectionTooltip(List<Component> lines, String key, Operation<Void> original) {
         original.call(lines, switch (key) {
-            case "tooltip.enigmaticlegacy.animalGuidebook1" -> "tooltip.milfcore.ode_to_living_animals";
-            case "tooltip.enigmaticlegacy.odeToLiving2" -> "tooltip.milfcore.ode_to_living_revoke";
-            case "tooltip.enigmaticlegacy.odeToLiving3" -> "tooltip.milfcore.ode_to_living_kind";
-            case "tooltip.enigmaticlegacy.odeToLiving4" -> "tooltip.milfcore.ode_to_living_use";
+            case "tooltip.enigmaticlegacy.animalGuidebook1" -> "tooltip.milf.ode_to_living_animals";
+            case "tooltip.enigmaticlegacy.odeToLiving2" -> "tooltip.milf.ode_to_living_revoke";
+            case "tooltip.enigmaticlegacy.odeToLiving3" -> "tooltip.milf.ode_to_living_kind";
+            case "tooltip.enigmaticlegacy.odeToLiving4" -> "tooltip.milf.ode_to_living_use";
             default -> key;
         });
     }
 
     @Inject(method = "appendHoverText", at = @At("TAIL"), remap = false)
     private void milf$appendResetHint(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag, CallbackInfo ci) {
-        TooltipHandler.line(lines, "tooltip.milfcore.ode_to_living_reset");
+        TooltipHandler.line(lines, "tooltip.milf.ode_to_living_reset");
     }
 }
