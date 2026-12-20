@@ -1,182 +1,357 @@
 {
+	"loader": "neoforge:composite",
 	"format_version": "1.9.0",
-	"credit": "Made by Saeta",
+	"credits": "Made by White_Phant0m",
 	"render_type": "minecraft:cutout",
 	"texture_size": [64, 64],
 	"textures": {
 		"0": "milf:block/phantom_plush",
 		"particle": "milf:block/phantom_plush"
 	},
-	"elements": [
-		{
-			"name": "Head",
-			"from": [6.04, 4.95, 6.04],
-			"to": [9.96, 8.87, 9.96],
-			"rotation": {"angle": 22.5, "axis": "x", "origin": [8, -6.81, 8]},
-			"faces": {
-				"north": {"uv": [2, 2, 4, 4], "texture": "#0"},
-				"east": {"uv": [0, 2, 2, 4], "texture": "#0"},
-				"south": {"uv": [6, 2, 8, 4], "texture": "#0"},
-				"west": {"uv": [4, 2, 6, 4], "texture": "#0"},
-				"up": {"uv": [4, 2, 2, 0], "texture": "#0"},
-				"down": {"uv": [6, 0, 4, 2], "texture": "#0"}
-			}
+	"children": {
+		"head": {
+			"render_type": "minecraft:cutout",
+			"textures": {"0": "milf:block/phantom_plush", "particle": "milf:block/phantom_plush"},
+			"transform": {"matrix": [[0.990268, -0.137264, -0.02297, 0.052376], [0.139173, 0.976687, 0.163441, -0.15967], [0, -0.165048, 0.986286, 0.048971]]},
+			"elements": [
+				{
+					"name": "Head",
+					"from": [6.321, 4.7725, 7.7056],
+					"to": [9.679, 8.1305, 11.0636],
+					"faces": {
+						"north": {"uv": [2, 2, 4, 4], "texture": "#0"},
+						"east": {"uv": [0, 2, 2, 4], "texture": "#0"},
+						"south": {"uv": [6, 2, 8, 4], "texture": "#0"},
+						"west": {"uv": [4, 2, 6, 4], "texture": "#0"},
+						"up": {"uv": [4, 2, 2, 0], "texture": "#0"},
+						"down": {"uv": [6, 0, 4, 2], "texture": "#0"}
+					}
+				},
+				{
+					"name": "Hat Layer",
+					"from": [6.0393, 4.4907, 7.4239],
+					"to": [9.9607, 8.4123, 11.3453],
+					"faces": {
+						"north": {"uv": [10, 2, 12, 4], "texture": "#0"},
+						"east": {"uv": [8, 2, 10, 4], "texture": "#0"},
+						"south": {"uv": [14, 2, 16, 4], "texture": "#0"},
+						"west": {"uv": [12, 2, 14, 4], "texture": "#0"},
+						"up": {"uv": [12, 2, 10, 0], "texture": "#0"},
+						"down": {"uv": [14, 0, 12, 2], "texture": "#0"}
+					}
+				}
+			]
 		},
-		{
-			"name": "Hat Layer",
-			"from": [5.795, 4.71, 5.795],
-			"to": [10.205, 9.12, 10.205],
-			"rotation": {"angle": 22.5, "axis": "x", "origin": [8, -6.56, 8]},
-			"faces": {
-				"north": {"uv": [10, 2, 12, 4], "texture": "#0"},
-				"east": {"uv": [8, 2, 10, 4], "texture": "#0"},
-				"south": {"uv": [14, 2, 16, 4], "texture": "#0"},
-				"west": {"uv": [12, 2, 14, 4], "texture": "#0"},
-				"up": {"uv": [12, 2, 10, 0], "texture": "#0"},
-				"down": {"uv": [14, 0, 12, 2], "texture": "#0"}
-			}
+		"body": {
+			"render_type": "minecraft:cutout",
+			"textures": {"0": "milf:block/phantom_plush", "particle": "milf:block/phantom_plush"},
+			"transform": {"matrix": [[1, 0, 0, 0], [0, 0.991445, -0.130526, 0.07785], [0, 0.130526, 0.991445, -0.014683]]},
+			"elements": [
+				{
+					"name": "Body",
+					"from": [6.39, 0, 8.5796],
+					"to": [9.61, 4.83, 10.1896],
+					"faces": {
+						"north": {"uv": [5, 5, 7, 8], "texture": "#0"},
+						"east": {"uv": [4, 5, 5, 8], "texture": "#0"},
+						"south": {"uv": [8, 5, 10, 8], "texture": "#0"},
+						"west": {"uv": [7, 5, 8, 8], "texture": "#0"},
+						"up": {"uv": [7, 5, 5, 4], "texture": "#0"},
+						"down": {"uv": [9, 4, 7, 5], "texture": "#0"}
+					}
+				},
+				{
+					"name": "Body Layer",
+					"from": [6.2894, -0.1006, 8.479],
+					"to": [9.7106, 4.9306, 10.2902],
+					"faces": {
+						"north": {"uv": [5, 9, 7, 12], "texture": "#0"},
+						"east": {"uv": [4, 9, 5, 12], "texture": "#0"},
+						"south": {"uv": [8, 9, 10, 12], "texture": "#0"},
+						"west": {"uv": [7, 9, 8, 12], "texture": "#0"},
+						"up": {"uv": [7, 9, 5, 8], "texture": "#0"},
+						"down": {"uv": [9, 8, 7, 9], "texture": "#0"}
+					}
+				}
+			]
 		},
-		{
-			"name": "Body",
-			"from": [6.6, 1.5, 8.3],
-			"to": [9.4, 5.7, 9.7],
-			"rotation": {"angle": 22.5, "axis": "x", "origin": [8, -2.7, 9]},
-			"faces": {
-				"north": {"uv": [5, 5, 7, 8], "texture": "#0"},
-				"east": {"uv": [4, 5, 5, 8], "texture": "#0"},
-				"south": {"uv": [8, 5, 10, 8], "texture": "#0"},
-				"west": {"uv": [7, 5, 8, 8], "texture": "#0"},
-				"up": {"uv": [7, 5, 5, 4], "texture": "#0"},
-				"down": {"uv": [9, 4, 7, 5], "texture": "#0"}
-			}
+		"right_arm": {
+			"render_type": "minecraft:cutout",
+			"textures": {"0": "milf:block/phantom_plush", "particle": "milf:block/phantom_plush"},
+			"transform": {"matrix": [[-0.013755, 0.554993, 0.831742, 0.012483], [0.862855, 0.426917, -0.270598, -0.238187], [-0.505265, 0.71395, -0.48475, 0.994497]]},
+			"elements": [
+				{
+					"name": "Right Upper Arm",
+					"from": [9.61, 2.185, 8.9246],
+					"to": [11.22, 4.6, 10.5346],
+					"rotation": {"angle": -22.5, "axis": "x", "origin": [10.415, 4.6, 11.1142]},
+					"faces": {
+						"north": {"uv": [11, 5, 12, 6.5], "texture": "#0"},
+						"east": {"uv": [10, 5, 11, 6.5], "texture": "#0"},
+						"south": {"uv": [13, 5, 14, 6.5], "texture": "#0"},
+						"west": {"uv": [12, 5, 13, 6.5], "texture": "#0"},
+						"up": {"uv": [12, 5, 11, 4], "texture": "#0"},
+						"down": {"uv": [11, 6.25, 12, 6.5], "texture": "#0"}
+					}
+				},
+				{
+					"name": "Right Upper Arm Layer",
+					"from": [9.5094, 2.0844, 8.824],
+					"to": [11.3206, 4.7006, 10.6352],
+					"rotation": {"angle": -22.5, "axis": "x", "origin": [10.415, 4.6, 11.1142]},
+					"faces": {
+						"north": {"uv": [11, 9, 12, 10.5], "texture": "#0"},
+						"east": {"uv": [10, 9, 11, 10.5], "texture": "#0"},
+						"south": {"uv": [13, 9, 14, 10.5], "texture": "#0"},
+						"west": {"uv": [12, 9, 13, 10.5], "texture": "#0"},
+						"up": {"uv": [12, 9, 11, 8], "texture": "#0"},
+						"down": {"uv": [11, 10.25, 12, 10.5], "texture": "#0"}
+					}
+				}
+			]
 		},
-		{
-			"name": "Body Layer",
-			"from": [6.5125, 1.4125, 8.2125],
-			"to": [9.4875, 5.7875, 9.7875],
-			"rotation": {"angle": 22.5, "axis": "x", "origin": [8, -2.7, 9]},
-			"faces": {
-				"north": {"uv": [5, 9, 7, 12], "texture": "#0"},
-				"east": {"uv": [4, 9, 5, 12], "texture": "#0"},
-				"south": {"uv": [8, 9, 10, 12], "texture": "#0"},
-				"west": {"uv": [7, 9, 8, 12], "texture": "#0"},
-				"up": {"uv": [7, 9, 5, 8], "texture": "#0"},
-				"down": {"uv": [9, 8, 7, 9], "texture": "#0"}
-			}
+		"right_arm_right_forearm": {
+			"render_type": "minecraft:cutout",
+			"textures": {"0": "milf:block/phantom_plush", "particle": "milf:block/phantom_plush"},
+			"transform": {"matrix": [[-0.013755, 0.638893, 0.769173, 0.048509], [0.862855, 0.396293, -0.313741, -0.207878], [-0.505265, 0.659369, -0.556723, 1.045276]]},
+			"elements": [
+				{
+					"name": "Right Forearm",
+					"from": [9.61, -1.4261, 9.7337],
+					"to": [11.22, 0.9889, 11.3437],
+					"rotation": {"angle": 45, "axis": "x", "origin": [10.415, 0.9889, 11.9233]},
+					"faces": {
+						"north": {"uv": [11, 6.5, 12, 8], "texture": "#0"},
+						"east": {"uv": [10, 6.5, 11, 8], "texture": "#0"},
+						"south": {"uv": [13, 6.5, 14, 8], "texture": "#0"},
+						"west": {"uv": [12, 6.5, 13, 8], "texture": "#0"},
+						"up": {"uv": [11, 6.5, 12, 6.75], "texture": "#0"},
+						"down": {"uv": [13, 4, 12, 5], "texture": "#0"}
+					}
+				},
+				{
+					"name": "Right Forearm Layer",
+					"from": [9.5094, -1.5267, 9.6331],
+					"to": [11.3206, 1.0895, 11.4444],
+					"rotation": {"angle": 45, "axis": "x", "origin": [10.415, 0.9889, 11.9233]},
+					"faces": {
+						"north": {"uv": [11, 10.5, 12, 12], "texture": "#0"},
+						"east": {"uv": [10, 10.5, 11, 12], "texture": "#0"},
+						"south": {"uv": [13, 10.5, 14, 12], "texture": "#0"},
+						"west": {"uv": [12, 10.5, 13, 12], "texture": "#0"},
+						"up": {"uv": [11, 10.5, 12, 10.75], "texture": "#0"},
+						"down": {"uv": [13, 8, 12, 9], "texture": "#0"}
+					}
+				}
+			]
 		},
-		{
-			"name": "Right Arm",
-			"from": [9.4, 0.55381, 14.03087],
-			"to": [10.8, 4.75381, 15.43087],
-			"rotation": {"angle": -22.5, "axis": "x", "origin": [8, -3.6, 14.75]},
-			"faces": {
-				"north": {"uv": [11, 5, 12, 8], "texture": "#0"},
-				"east": {"uv": [10, 5, 11, 8], "texture": "#0"},
-				"south": {"uv": [13, 5, 14, 8], "texture": "#0"},
-				"west": {"uv": [12, 5, 13, 8], "texture": "#0"},
-				"up": {"uv": [12, 5, 11, 4], "texture": "#0"},
-				"down": {"uv": [13, 4, 12, 5], "texture": "#0"}
-			}
+		"left_arm": {
+			"render_type": "minecraft:cutout",
+			"textures": {"0": "milf:block/phantom_plush", "particle": "milf:block/phantom_plush"},
+			"transform": {"matrix": [[-0.087439, -0.115144, -0.989493, 1.003362], [0.216102, 0.967451, -0.131675, 0.010306], [0.972448, -0.225345, -0.05971, 0.344771]]},
+			"elements": [
+				{
+					"name": "Left Upper Arm",
+					"from": [4.895, 2.53, 8.5796],
+					"to": [6.505, 4.945, 10.1896],
+					"rotation": {"angle": -22.5, "axis": "x", "origin": [5.7, 4.945, 10.7692]},
+					"faces": {
+						"north": {"uv": [12, 5, 11, 6.5], "texture": "#0"},
+						"east": {"uv": [13, 5, 12, 6.5], "texture": "#0"},
+						"south": {"uv": [14, 5, 13, 6.5], "texture": "#0"},
+						"west": {"uv": [11, 5, 10, 6.5], "texture": "#0"},
+						"up": {"uv": [11, 5, 12, 4], "texture": "#0"},
+						"down": {"uv": [12, 6.25, 11, 6.5], "texture": "#0"}
+					}
+				},
+				{
+					"name": "Left Upper Arm Layer",
+					"from": [4.7944, 2.4294, 8.479],
+					"to": [6.6056, 5.0456, 10.2902],
+					"rotation": {"angle": -22.5, "axis": "x", "origin": [5.7, 4.945, 10.7692]},
+					"faces": {
+						"north": {"uv": [12, 9, 11, 10.5], "texture": "#0"},
+						"east": {"uv": [13, 9, 12, 10.5], "texture": "#0"},
+						"south": {"uv": [14, 9, 13, 10.5], "texture": "#0"},
+						"west": {"uv": [11, 9, 10, 10.5], "texture": "#0"},
+						"up": {"uv": [11, 9, 12, 8], "texture": "#0"},
+						"down": {"uv": [12, 10.25, 11, 10.5], "texture": "#0"}
+					}
+				}
+			]
 		},
-		{
-			"name": "Right Arm Layer",
-			"from": [9.3125, 0.46631, 13.94337],
-			"to": [10.8875, 4.84131, 15.51837],
-			"rotation": {"angle": -22.5, "axis": "x", "origin": [8, -3.6, 14.75]},
-			"faces": {
-				"north": {"uv": [11, 9, 12, 12], "texture": "#0"},
-				"east": {"uv": [10, 9, 11, 12], "texture": "#0"},
-				"south": {"uv": [13, 9, 14, 12], "texture": "#0"},
-				"west": {"uv": [12, 9, 13, 12], "texture": "#0"},
-				"up": {"uv": [12, 9, 11, 8], "texture": "#0"},
-				"down": {"uv": [13, 8, 12, 9], "texture": "#0"}
-			}
+		"left_arm_left_forearm": {
+			"render_type": "minecraft:cutout",
+			"textures": {"0": "milf:block/phantom_plush", "particle": "milf:block/phantom_plush"},
+			"transform": {"matrix": [[-0.087439, 0.714922, -0.693715, 0.723156], [0.216102, 0.693412, 0.687372, -0.514163], [0.972448, -0.08981, -0.215128, 0.436126]]},
+			"elements": [
+				{
+					"name": "Left Forearm",
+					"from": [4.895, -0.8511, 9.9637],
+					"to": [6.505, 1.5639, 11.5737],
+					"rotation": {"angle": 45, "axis": "x", "origin": [5.7, 1.5639, 12.1533]},
+					"faces": {
+						"north": {"uv": [12, 6.5, 11, 8], "texture": "#0"},
+						"east": {"uv": [13, 6.5, 12, 8], "texture": "#0"},
+						"south": {"uv": [14, 6.5, 13, 8], "texture": "#0"},
+						"west": {"uv": [11, 6.5, 10, 8], "texture": "#0"},
+						"up": {"uv": [12, 6.5, 11, 6.75], "texture": "#0"},
+						"down": {"uv": [12, 4, 13, 5], "texture": "#0"}
+					}
+				},
+				{
+					"name": "Left Forearm Layer",
+					"from": [4.7944, -0.9517, 9.8631],
+					"to": [6.6056, 1.6645, 11.6744],
+					"rotation": {"angle": 45, "axis": "x", "origin": [5.7, 1.5639, 12.1533]},
+					"faces": {
+						"north": {"uv": [12, 10.5, 11, 12], "texture": "#0"},
+						"east": {"uv": [13, 10.5, 12, 12], "texture": "#0"},
+						"south": {"uv": [14, 10.5, 13, 12], "texture": "#0"},
+						"west": {"uv": [11, 10.5, 10, 12], "texture": "#0"},
+						"up": {"uv": [12, 10.5, 11, 10.75], "texture": "#0"},
+						"down": {"uv": [12, 8, 13, 9], "texture": "#0"}
+					}
+				}
+			]
 		},
-		{
-			"name": "Left Arm",
-			"from": [5.2, 0.6, 14.2],
-			"to": [6.6, 4.8, 15.6],
-			"rotation": {"angle": -22.5, "axis": "x", "origin": [8, -3.6, 14.9]},
-			"faces": {
-				"north": {"uv": [9, 13, 10, 16], "texture": "#0"},
-				"east": {"uv": [8, 13, 9, 16], "texture": "#0"},
-				"south": {"uv": [11, 13, 12, 16], "texture": "#0"},
-				"west": {"uv": [10, 13, 11, 16], "texture": "#0"},
-				"up": {"uv": [10, 13, 9, 12], "texture": "#0"},
-				"down": {"uv": [11, 13, 10, 12], "texture": "#0"}
-			}
+		"right_leg": {
+			"render_type": "minecraft:cutout",
+			"textures": {"0": "milf:block/phantom_plush", "particle": "milf:block/phantom_plush"},
+			"transform": {"matrix": [[1, 0, 0, 0], [0, 0.866025, -0.5, 0.286918], [0, 0.5, 0.866025, 0.05197]]},
+			"elements": [
+				{
+					"name": "Right Thigh",
+					"from": [8.115, -0.0613, 6.1071],
+					"to": [9.725, 1.5487, 8.5221],
+					"faces": {
+						"north": {"uv": [1, 6.25, 2, 6.5], "texture": "#0"},
+						"east": {"uv": [1, 6.5, 0, 5], "rotation": 90, "texture": "#0"},
+						"south": {"uv": [2, 5, 1, 4], "texture": "#0"},
+						"west": {"uv": [2, 5, 3, 6.5], "rotation": 90, "texture": "#0"},
+						"up": {"uv": [2, 6.5, 1, 5], "texture": "#0"},
+						"down": {"uv": [3, 5, 4, 6.5], "texture": "#0"}
+					}
+				},
+				{
+					"name": "Right Thigh Layer",
+					"from": [8.0144, -0.1619, 6.0065],
+					"to": [9.8256, 1.6493, 8.6227],
+					"faces": {
+						"north": {"uv": [1, 10.25, 2, 10.5], "texture": "#0"},
+						"east": {"uv": [1, 10.5, 0, 9], "rotation": 90, "texture": "#0"},
+						"south": {"uv": [2, 9, 1, 8], "texture": "#0"},
+						"west": {"uv": [2, 9, 3, 10.5], "rotation": 90, "texture": "#0"},
+						"up": {"uv": [2, 10.5, 1, 9], "texture": "#0"},
+						"down": {"uv": [3, 9, 4, 10.5], "texture": "#0"}
+					}
+				}
+			]
 		},
-		{
-			"name": "Left Arm Layer",
-			"from": [5.1125, 0.5125, 14.1125],
-			"to": [6.6875, 4.8875, 15.6875],
-			"rotation": {"angle": -22.5, "axis": "x", "origin": [8, -3.6, 14.9]},
-			"faces": {
-				"north": {"uv": [13, 13, 14, 16], "texture": "#0"},
-				"east": {"uv": [12, 13, 13, 16], "texture": "#0"},
-				"south": {"uv": [15, 13, 16, 16], "texture": "#0"},
-				"west": {"uv": [14, 13, 15, 16], "texture": "#0"},
-				"up": {"uv": [14, 13, 13, 12], "texture": "#0"},
-				"down": {"uv": [15, 13, 14, 12], "texture": "#0"}
-			}
+		"right_leg_right_shin": {
+			"render_type": "minecraft:cutout",
+			"textures": {"0": "milf:block/phantom_plush", "particle": "milf:block/phantom_plush"},
+			"transform": {"matrix": [[1, 0, 0, 0], [0, 0.743145, 0.669131, -0.023289], [0, -0.669131, 0.743145, 0.148331]]},
+			"elements": [
+				{
+					"name": "Right Shin",
+					"from": [8.115, 0.058, 1.461],
+					"to": [9.725, 1.668, 3.876],
+					"rotation": {"angle": -45, "axis": "x", "origin": [8.92, 0.863, 5.2606]},
+					"faces": {
+						"north": {"uv": [2, 5, 3, 4], "texture": "#0"},
+						"east": {"uv": [1, 8, 0, 6.5], "rotation": 90, "texture": "#0"},
+						"south": {"uv": [1, 6.5, 2, 6.75], "texture": "#0"},
+						"west": {"uv": [2, 6.5, 3, 8], "rotation": 90, "texture": "#0"},
+						"up": {"uv": [2, 8, 1, 6.5], "texture": "#0"},
+						"down": {"uv": [3, 6.5, 4, 8], "texture": "#0"}
+					}
+				},
+				{
+					"name": "Right Shin Layer",
+					"from": [8.0144, -0.0427, 1.3604],
+					"to": [9.8256, 1.7686, 3.9766],
+					"rotation": {"angle": -45, "axis": "x", "origin": [8.92, 0.863, 5.2606]},
+					"faces": {
+						"north": {"uv": [2, 9, 3, 8], "texture": "#0"},
+						"east": {"uv": [1, 12, 0, 10.5], "rotation": 90, "texture": "#0"},
+						"south": {"uv": [1, 10.5, 2, 10.75], "texture": "#0"},
+						"west": {"uv": [2, 10.5, 3, 12], "rotation": 90, "texture": "#0"},
+						"up": {"uv": [2, 12, 1, 10.5], "texture": "#0"},
+						"down": {"uv": [3, 10.5, 4, 12], "texture": "#0"}
+					}
+				}
+			]
 		},
-		{
-			"name": "Right Leg",
-			"from": [9.465, 0.1, 6.25],
-			"to": [10.865, 1.5, 10.45],
-			"rotation": {"angle": -22.5, "axis": "y", "origin": [9.5, 0.8, 6.25]},
-			"faces": {
-				"north": {"uv": [3, 4, 2, 5], "rotation": 180, "texture": "#0"},
-				"east": {"uv": [0, 5, 1, 8], "rotation": 270, "texture": "#0"},
-				"south": {"uv": [2, 5, 1, 4], "texture": "#0"},
-				"west": {"uv": [2, 5, 3, 8], "rotation": 90, "texture": "#0"},
-				"up": {"uv": [1, 5, 2, 8], "rotation": 180, "texture": "#0"},
-				"down": {"uv": [3, 5, 4, 8], "texture": "#0"}
-			}
+		"left_leg": {
+			"render_type": "minecraft:cutout",
+			"textures": {"0": "milf:block/phantom_plush", "particle": "milf:block/phantom_plush"},
+			"transform": {"matrix": [[0, -0.939693, 0.34202, 0.306466], [1, 0, 0, -0.396019], [0, 0.34202, 0.939693, 0.015791]]},
+			"elements": [
+				{
+					"name": "Left Thigh",
+					"from": [6.275, -0.0613, 5.9921],
+					"to": [7.885, 1.5487, 8.4071],
+					"faces": {
+						"north": {"uv": [5, 14.25, 6, 14.5], "texture": "#0"},
+						"east": {"uv": [5, 14.5, 4, 13], "rotation": 90, "texture": "#0"},
+						"south": {"uv": [6, 13, 5, 12], "texture": "#0"},
+						"west": {"uv": [6, 13, 7, 14.5], "rotation": 90, "texture": "#0"},
+						"up": {"uv": [6, 14.5, 5, 13], "texture": "#0"},
+						"down": {"uv": [7, 13, 8, 14.5], "texture": "#0"}
+					}
+				},
+				{
+					"name": "Left Thigh Layer",
+					"from": [6.1744, -0.1619, 5.8915],
+					"to": [7.9856, 1.6493, 8.5077],
+					"faces": {
+						"north": {"uv": [1, 14.25, 2, 14.5], "texture": "#0"},
+						"east": {"uv": [1, 14.5, 0, 13], "rotation": 90, "texture": "#0"},
+						"south": {"uv": [2, 13, 1, 12], "texture": "#0"},
+						"west": {"uv": [2, 13, 3, 14.5], "rotation": 90, "texture": "#0"},
+						"up": {"uv": [2, 14.5, 1, 13], "texture": "#0"},
+						"down": {"uv": [3, 13, 4, 14.5], "texture": "#0"}
+					}
+				}
+			]
 		},
-		{
-			"name": "Right Leg Layer",
-			"from": [9.3775, 0.0125, 6.1625],
-			"to": [10.9525, 1.5875, 10.5375],
-			"rotation": {"angle": -22.5, "axis": "y", "origin": [9.5, 0.8, 6.25]},
-			"faces": {
-				"north": {"uv": [3, 8, 2, 9], "rotation": 180, "texture": "#0"},
-				"east": {"uv": [0, 9, 1, 12], "rotation": 270, "texture": "#0"},
-				"south": {"uv": [2, 9, 1, 8], "texture": "#0"},
-				"west": {"uv": [2, 9, 3, 12], "rotation": 90, "texture": "#0"},
-				"up": {"uv": [1, 9, 2, 12], "rotation": 180, "texture": "#0"},
-				"down": {"uv": [3, 9, 4, 12], "texture": "#0"}
-			}
-		},
-		{
-			"name": "Left Leg",
-			"from": [4.885, 0.1, 6.25],
-			"to": [6.285, 1.5, 10.45],
-			"rotation": {"angle": 22.5, "axis": "y", "origin": [6.25, 0.8, 6.25]},
-			"faces": {
-				"north": {"uv": [7, 12, 6, 13], "rotation": 180, "texture": "#0"},
-				"east": {"uv": [4, 13, 5, 16], "rotation": 270, "texture": "#0"},
-				"south": {"uv": [6, 13, 5, 12], "texture": "#0"},
-				"west": {"uv": [6, 13, 7, 16], "rotation": 90, "texture": "#0"},
-				"up": {"uv": [5, 13, 6, 16], "rotation": 180, "texture": "#0"},
-				"down": {"uv": [7, 13, 8, 16], "texture": "#0"}
-			}
-		},
-		{
-			"name": "Left Leg Layer",
-			"from": [4.7975, 0.0125, 6.1625],
-			"to": [6.3725, 1.5875, 10.5375],
-			"rotation": {"angle": 22.5, "axis": "y", "origin": [6.25, 0.8, 6.25]},
-			"faces": {
-				"north": {"uv": [3, 12, 2, 13], "rotation": 180, "texture": "#0"},
-				"east": {"uv": [0, 13, 1, 16], "rotation": 270, "texture": "#0"},
-				"south": {"uv": [2, 13, 1, 12], "texture": "#0"},
-				"west": {"uv": [2, 13, 3, 16], "rotation": 90, "texture": "#0"},
-				"up": {"uv": [1, 13, 2, 16], "rotation": 180, "texture": "#0"},
-				"down": {"uv": [3, 13, 4, 16], "texture": "#0"}
-			}
+		"left_leg_left_shin": {
+			"render_type": "minecraft:cutout",
+			"textures": {"0": "milf:block/phantom_plush", "particle": "milf:block/phantom_plush"},
+			"transform": {"matrix": [[0, -0.92388, 0.382683, 0.289121], [1, 0, 0, -0.396019], [0, 0.382683, 0.92388, 0.017655]]},
+			"elements": [
+				{
+					"name": "Left Shin",
+					"from": [6.275, 0.863, 3.761],
+					"to": [7.885, 2.473, 6.176],
+					"rotation": {"angle": -45, "axis": "x", "origin": [7.08, 1.668, 7.5606]},
+					"faces": {
+						"north": {"uv": [6, 13, 7, 12], "texture": "#0"},
+						"east": {"uv": [5, 16, 4, 14.5], "rotation": 90, "texture": "#0"},
+						"south": {"uv": [5, 14.5, 6, 14.75], "texture": "#0"},
+						"west": {"uv": [6, 14.5, 7, 16], "rotation": 90, "texture": "#0"},
+						"up": {"uv": [6, 16, 5, 14.5], "texture": "#0"},
+						"down": {"uv": [7, 14.5, 8, 16], "texture": "#0"}
+					}
+				},
+				{
+					"name": "Left Shin Layer",
+					"from": [6.1744, 0.7623, 3.6604],
+					"to": [7.9856, 2.5736, 6.2766],
+					"rotation": {"angle": -45, "axis": "x", "origin": [7.08, 1.668, 7.5606]},
+					"faces": {
+						"north": {"uv": [2, 13, 3, 12], "texture": "#0"},
+						"east": {"uv": [1, 16, 0, 14.5], "rotation": 90, "texture": "#0"},
+						"south": {"uv": [1, 14.5, 2, 14.75], "texture": "#0"},
+						"west": {"uv": [2, 14.5, 3, 16], "rotation": 90, "texture": "#0"},
+						"up": {"uv": [2, 16, 1, 14.5], "texture": "#0"},
+						"down": {"uv": [3, 14.5, 4, 16], "texture": "#0"}
+					}
+				}
+			]
 		}
-	],
+	},
 	"display": {
 		"thirdperson_righthand": {
 			"rotation": [35, 0, 0],
@@ -212,49 +387,5 @@
 			"rotation": [25, -180, 0],
 			"translation": [0, 0, 2.75]
 		}
-	},
-	"groups": [
-		{
-			"name": "Head",
-			"origin": [8, 24, 8],
-			"scope": 0,
-			"color": 0,
-			"children": [0, 1]
-		},
-		{
-			"name": "Body",
-			"origin": [8, 24, 8],
-			"scope": 0,
-			"color": 0,
-			"children": [2, 3]
-		},
-		{
-			"name": "Right Arm",
-			"origin": [13, 22, 8],
-			"scope": 0,
-			"color": 0,
-			"children": [4, 5]
-		},
-		{
-			"name": "Left Arm",
-			"origin": [3, 22, 8],
-			"scope": 0,
-			"color": 0,
-			"children": [6, 7]
-		},
-		{
-			"name": "Right Leg",
-			"origin": [9.9, 12, 8],
-			"scope": 0,
-			"color": 0,
-			"children": [8, 9]
-		},
-		{
-			"name": "Left Leg",
-			"origin": [6.1, 12, 8],
-			"scope": 0,
-			"color": 0,
-			"children": [10, 11]
-		}
-	]
+	}
 }
