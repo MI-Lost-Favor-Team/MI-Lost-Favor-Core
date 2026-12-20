@@ -106,3 +106,10 @@ config="${mod_id}.mixins.json"
     versionRange = "[1.5.44,)"
     ordering = "AFTER"
     side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId = "animusnv"
+    type = "optional"
+    versionRange = "[5.2,)"
+    ordering = "AFTER"
+    side = "BOTH"
