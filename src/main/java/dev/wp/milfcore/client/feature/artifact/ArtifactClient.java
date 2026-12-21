@@ -1,13 +1,11 @@
 package dev.wp.milfcore.client.feature.artifact;
 
 import dev.wp.milfcore.MILostFavorCore;
-import dev.wp.milfcore.common.items.artifact.ArtifactIdentificationRecipe;
+import dev.wp.milfcore.common.items.artifact.ArtifactStep;
 import dev.wp.milfcore.common.items.artifact.UnknownArtifacts;
 import dev.wp.milfcore.networking.payloads.ArtifactFeedPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -18,12 +16,10 @@ import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-import java.util.Optional;
-
 @EventBusSubscriber(modid = MILostFavorCore.MOD_ID, value = Dist.CLIENT)
 public final class ArtifactClient {
-    private static final int FEED_TICKS = 20;
-    private static final int ABSORB_AT = 6;
+    private static final int FEED_TICKS = 10;
+    private static final int ABSORB_AT = 3;
     private static final int REVEAL_TICKS = 30;
     private static final int REFUSE_TICKS = 8;
 
@@ -35,6 +31,8 @@ public final class ArtifactClient {
     private static ItemStack hintItem = ItemStack.EMPTY;
 
     private static boolean attackReleased = true;
+    private static boolean holding;
+    private static int expectedProgress;
 
     private ArtifactClient() {
     }
@@ -65,6 +63,7 @@ public final class ArtifactClient {
         LocalPlayer player = minecraft.player;
         if (!minecraft.options.keyAttack.isDown()) {
             attackReleased = true;
+            holding = false;
         }
         if (minecraft.isPaused()) {
             return;
@@ -73,6 +72,7 @@ public final class ArtifactClient {
             hintItem = ItemStack.EMPTY;
             feedTicks = revealTicks = refuseTicks = 0;
             fedItem = ItemStack.EMPTY;
+            holding = false;
             return;
         }
 
@@ -91,6 +91,9 @@ public final class ArtifactClient {
             if (feedTicks == 0) {
                 fedItem = ItemStack.EMPTY;
             }
+        }
+        if (holding && feedTicks == 0 && revealTicks == 0 && UnknownArtifacts.progress(player.getMainHandItem()) >= expectedProgress) {
+            feed(player);
         }
         hintItem = revealTicks > 0 ? ItemStack.EMPTY : requiredItem(player);
     }
@@ -113,23 +116,26 @@ public final class ArtifactClient {
 
     private static void feed(LocalPlayer player) {
         ItemStack artifact = player.getMainHandItem();
-        ResourceLocation relic = UnknownArtifacts.relic(artifact);
-        ArtifactIdentificationRecipe recipe = recipe(player, artifact);
-        if (recipe == null || relic == null || !BuiltInRegistries.ITEM.containsKey(relic)) {
+        ArtifactStep step = UnknownArtifacts.step(artifact);
+        holding = false;
+        if (step == null) {
             refuseTicks = REFUSE_TICKS;
             return;
         }
-        int progress = UnknownArtifacts.progress(artifact);
-        Optional<SizedIngredient> step = recipe.step(progress);
-        if (step.isEmpty()) {
+        if (step.done()) {
             revealTicks = REVEAL_TICKS;
-        } else if (step.get().test(player.getOffhandItem())) {
-            fedItem = player.getOffhandItem().copyWithCount(1);
-            fedLast = recipe.step(progress + 1).isEmpty();
-            feedTicks = FEED_TICKS;
-        } else {
-            refuseTicks = REFUSE_TICKS;
+            return;
         }
+        ItemStack offered = step.findIn(player);
+        if (offered.isEmpty()) {
+            refuseTicks = REFUSE_TICKS;
+            return;
+        }
+        holding = true;
+        expectedProgress = UnknownArtifacts.progress(artifact) + 1;
+        fedItem = offered.copyWithCount(1);
+        fedLast = step.last();
+        feedTicks = FEED_TICKS;
     }
 
     private static void absorbFedItem() {
@@ -140,20 +146,14 @@ public final class ArtifactClient {
     }
 
     private static ItemStack requiredItem(LocalPlayer player) {
-        ItemStack artifact = player.getMainHandItem();
-        ArtifactIdentificationRecipe recipe = recipe(player, artifact);
-        if (recipe == null) {
+        ArtifactStep step = UnknownArtifacts.step(player.getMainHandItem());
+        if (step == null) {
             return ItemStack.EMPTY;
         }
-        int progress = UnknownArtifacts.progress(artifact);
-        ItemStack[] options = recipe.step(progress).map(SizedIngredient::getItems).orElse(new ItemStack[0]);
+        ItemStack[] options = step.ingredient().map(SizedIngredient::getItems).orElse(new ItemStack[0]);
         if (options.length == 0) {
             return ItemStack.EMPTY;
         }
-        return options[player.tickCount / 20 % options.length].copyWithCount(recipe.remaining(progress));
-    }
-
-    private static ArtifactIdentificationRecipe recipe(LocalPlayer player, ItemStack artifact) {
-        return ArtifactIdentificationRecipe.find(player.level().getRecipeManager(), artifact).orElse(null);
+        return options[player.tickCount / 20 % options.length].copyWithCount(step.remaining());
     }
 }

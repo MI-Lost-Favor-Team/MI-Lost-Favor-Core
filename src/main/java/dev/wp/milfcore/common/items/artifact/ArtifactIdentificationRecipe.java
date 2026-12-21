@@ -68,12 +68,10 @@ public record ArtifactIdentificationRecipe(Optional<ArtifactTier> tier, Optional
         SERIALIZERS.register(modEventBus);
     }
 
-    public static Optional<ArtifactIdentificationRecipe> find(RecipeManager recipes, ItemStack artifact) {
+    public static Optional<ArtifactIdentificationRecipe> find(RecipeManager recipes, ResourceLocation relic, ArtifactTier tier) {
         List<ArtifactIdentificationRecipe> all = recipes.getAllRecipesFor(TYPE.get()).stream().map(RecipeHolder::value).toList();
-        Optional<ResourceLocation> relic = Optional.ofNullable(UnknownArtifacts.relic(artifact));
-        Optional<ArtifactTier> tier = Optional.of(UnknownArtifacts.tier(artifact));
-        return all.stream().filter(recipe -> relic.isPresent() && recipe.relic.equals(relic)).findFirst()
-                .or(() -> all.stream().filter(recipe -> recipe.relic.isEmpty() && recipe.tier.equals(tier)).findFirst());
+        return all.stream().filter(recipe -> recipe.relic.equals(Optional.of(relic))).findFirst()
+                .or(() -> all.stream().filter(recipe -> recipe.relic.isEmpty() && recipe.tier.equals(Optional.of(tier))).findFirst());
     }
 
     public int remaining(int progress) {
