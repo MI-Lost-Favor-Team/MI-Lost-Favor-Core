@@ -26,6 +26,26 @@ public class MILFRussianProvider extends LanguageProvider {
         add("message.milf.ode_to_living.reset_done", "Чёрный список сброшен.");
         add("message.milf.ode_to_living.reset_warning", "ВНИМАНИЕ: нажмите ПКМ крадучись ещё %1$s раз(а), чтобы сбросить чёрный список (%2$s/%3$s)");
         add("milf.artifact.strike", "Бей по сфере в такт её пульсу [%s]");
+        add("item.milf.sealed_gear", "Запечатанное снаряжение");
+        add("item.milf.sealed_gear.weapon", "Запечатанное оружие");
+        add("item.milf.sealed_gear.armor", "Запечатанная броня");
+        add("item.milf.sealed_gear.tool", "Запечатанный инструмент");
+        add("item.milf.sealed_gear.tooltip", "Внутри три вещи. Забрать можно только одну.");
+        add("item.milf.sealed_gear.cost", "Используй, чтобы открыть: %s");
+        add("item.milf.sealed_gear.paid", "Оплачено. Используй, чтобы выбрать.");
+        add("item.milf.sealed_gear.choose", "Забери одну. Остальные рассыплются.");
+        add("item.milf.faded_tome", "Выцветший фолиант");
+        add("item.milf.faded_tome.weapon", "Выцветший фолиант оружия");
+        add("item.milf.faded_tome.armor", "Выцветший фолиант брони");
+        add("item.milf.faded_tome.tool", "Выцветший фолиант инструментов");
+        add("item.milf.faded_tome.any", "Выцветший фолиант");
+        add("item.milf.faded_tome.tooltip", "Ещё можно разобрать три зачарования. Чернил хватит только на одно.");
+        add("item.milf.faded_tome.cost", "Используй на столе зачарований: %s");
+        add("item.milf.faded_tome.paid", "Оплачено. Используй на столе зачарований, чтобы выбрать.");
+        add("item.milf.faded_tome.choose", "Восстанови одно. Остальные исчезнут.");
+        add("item.milf.faded_tome.needs_table", "Буквы слишком бледные. Может, их проявит стол зачарований.");
+        add("milf.sealed.levels", "уровней: %s");
+        add("milf.sealed.cannot_pay", "Нужно: %s");
         addBlock(MILFBlocks.PHANTOM_PLUSH, "Плюшевый White_Phant0m");
         addConfigTranslations();
     }
@@ -55,6 +75,9 @@ public class MILFRussianProvider extends LanguageProvider {
         addConfig("normal", "Обычный", "Множитель сложности замка для обычных самоцветов.");
         addConfig("flawless", "Безупречный", "Множитель сложности замка для безупречных самоцветов.");
         addConfig("perfect", "Совершенный", "Множитель сложности замка для совершенных самоцветов.");
+
+        addConfig("faded_tomes", "Выцветшие фолианты", "Выцветшие фолианты, которые заменяют зачарованные книги в луте.");
+        addConfig("enchantment_blacklist", "Чёрный список зачарований", "Зачарования, которые фолиант никогда не предложит. ID (minecraft:mending) или теги (#minecraft:treasure).");
     }
 
     private void addConfig(String key, String name, String tooltip) {

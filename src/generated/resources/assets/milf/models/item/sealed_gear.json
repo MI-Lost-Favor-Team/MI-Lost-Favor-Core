@@ -1,0 +1,14 @@
+{
+    "parent": "minecraft:item/generated",
+    "overrides": [
+        {
+            "model": "milf:item/sealed_gear_mythic",
+            "predicate": {
+                "milf:mythic": 1.0
+            }
+        }
+    ],
+    "textures": {
+        "layer0": "milf:item/sealed_gear_epic"
+    }
+}

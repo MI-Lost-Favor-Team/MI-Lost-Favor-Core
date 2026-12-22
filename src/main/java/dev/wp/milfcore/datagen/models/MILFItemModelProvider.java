@@ -14,6 +14,10 @@ public class MILFItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         basicItem(MILFItems.UNKNOWN_ARTIFACT.get());
+        basicItem(MILFItems.FADED_TOME.get());
+        withExistingParent("sealed_gear_mythic", mcLoc("item/generated")).texture("layer0", modLoc("item/sealed_gear_mythic"));
+        withExistingParent("sealed_gear", mcLoc("item/generated")).texture("layer0", modLoc("item/sealed_gear_epic"))
+                .override().predicate(modLoc("mythic"), 1F).model(getExistingFile(modLoc("item/sealed_gear_mythic"))).end();
         withExistingParent("phantom_plush", modLoc("block/phantom_plush"));
     }
 }

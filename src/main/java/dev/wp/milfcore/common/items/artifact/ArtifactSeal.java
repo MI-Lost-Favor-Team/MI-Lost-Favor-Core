@@ -50,10 +50,14 @@ public final class ArtifactSeal extends SavedData {
     }
 
     public byte[] close(String relic) {
+        return close(relic.getBytes(StandardCharsets.UTF_8));
+    }
+
+    public byte[] close(byte[] content) {
         byte[] nonce = new byte[NONCE_LENGTH];
         RANDOM.nextBytes(nonce);
         try {
-            return ArrayUtils.addAll(nonce, cipher(Cipher.ENCRYPT_MODE, nonce).doFinal(relic.getBytes(StandardCharsets.UTF_8)));
+            return ArrayUtils.addAll(nonce, cipher(Cipher.ENCRYPT_MODE, nonce).doFinal(content));
         } catch (GeneralSecurityException e) {
             throw new IllegalStateException(e);
         }
@@ -61,9 +65,14 @@ public final class ArtifactSeal extends SavedData {
 
     @Nullable
     public String open(byte[] sealed) {
+        byte[] relic = openBytes(sealed);
+        return relic == null ? null : new String(relic, StandardCharsets.UTF_8);
+    }
+
+    @Nullable
+    public byte[] openBytes(byte[] sealed) {
         try {
-            byte[] relic = cipher(Cipher.DECRYPT_MODE, sealed).doFinal(sealed, NONCE_LENGTH, sealed.length - NONCE_LENGTH);
-            return new String(relic, StandardCharsets.UTF_8);
+            return cipher(Cipher.DECRYPT_MODE, sealed).doFinal(sealed, NONCE_LENGTH, sealed.length - NONCE_LENGTH);
         } catch (GeneralSecurityException | IllegalArgumentException e) {
             return null;
         }

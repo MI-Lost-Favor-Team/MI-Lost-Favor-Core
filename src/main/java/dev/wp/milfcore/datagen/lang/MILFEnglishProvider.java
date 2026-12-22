@@ -27,6 +27,26 @@ public class MILFEnglishProvider extends LanguageProvider {
         add("message.milf.ode_to_living.reset_warning", "WARNING: sneak + right click %1$s more time(s) to reset the blacklist (%2$s/%3$s)");
         add("itemGroup.milf.main", "MI:Lost Favor");
         add("milf.artifact.strike", "Strike the sphere in time with its pulse [%s]");
+        add("item.milf.sealed_gear", "Sealed Gear");
+        add("item.milf.sealed_gear.weapon", "Sealed Weapon");
+        add("item.milf.sealed_gear.armor", "Sealed Armor");
+        add("item.milf.sealed_gear.tool", "Sealed Tool");
+        add("item.milf.sealed_gear.tooltip", "Holds three items. You can only keep one.");
+        add("item.milf.sealed_gear.cost", "Use to open: %s");
+        add("item.milf.sealed_gear.paid", "Paid for. Use to choose.");
+        add("item.milf.sealed_gear.choose", "Take one. The rest will crumble.");
+        add("item.milf.faded_tome", "Faded Tome");
+        add("item.milf.faded_tome.weapon", "Faded Tome of Weapons");
+        add("item.milf.faded_tome.armor", "Faded Tome of Armor");
+        add("item.milf.faded_tome.tool", "Faded Tome of Tools");
+        add("item.milf.faded_tome.any", "Faded Tome");
+        add("item.milf.faded_tome.tooltip", "Three enchantments can still be made out. The ink will only hold one.");
+        add("item.milf.faded_tome.cost", "Use on an enchanting table: %s");
+        add("item.milf.faded_tome.paid", "Paid for. Use on an enchanting table to choose.");
+        add("item.milf.faded_tome.choose", "Restore one. The rest will fade away.");
+        add("item.milf.faded_tome.needs_table", "The letters are too faint. An enchanting table might bring them out.");
+        add("milf.sealed.levels", "%s levels");
+        add("milf.sealed.cannot_pay", "You need %s");
         addBlock(MILFBlocks.PHANTOM_PLUSH, "White_Phant0m Plushie");
         addConfigTranslations();
     }
@@ -56,6 +76,9 @@ public class MILFEnglishProvider extends LanguageProvider {
         addConfig("normal", "Normal", "Lock difficulty multiplier for normal gems.");
         addConfig("flawless", "Flawless", "Lock difficulty multiplier for flawless gems.");
         addConfig("perfect", "Perfect", "Lock difficulty multiplier for perfect gems.");
+
+        addConfig("faded_tomes", "Faded Tomes", "Faded tomes, which replace enchanted books found in loot.");
+        addConfig("enchantment_blacklist", "Enchantment Blacklist", "Enchantments that a faded tome never offers. Ids (minecraft:mending) or tags (#minecraft:treasure).");
     }
 
     private void addConfig(String key, String name, String tooltip) {
