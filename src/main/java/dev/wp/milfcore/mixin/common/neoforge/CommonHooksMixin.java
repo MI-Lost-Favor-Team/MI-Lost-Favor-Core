@@ -17,7 +17,7 @@ public abstract class CommonHooksMixin {
     @WrapMethod(method = "modifyLoot(Lnet/minecraft/resources/ResourceLocation;Lit/unimi/dsi/fastutil/objects/ObjectArrayList;Lnet/minecraft/world/level/storage/loot/LootContext;)Lit/unimi/dsi/fastutil/objects/ObjectArrayList;")
     private static ObjectArrayList<ItemStack> milf$sealLoot(ResourceLocation table, ObjectArrayList<ItemStack> generated, LootContext context, Operation<ObjectArrayList<ItemStack>> original) {
         ObjectArrayList<ItemStack> loot = original.call(table, generated, context);
-        if (!table.getPath().startsWith("blocks/")) {
+        if (table != null && !table.getPath().startsWith("blocks/")) {
             TomeSealing.sealLoot(loot, context);
             if (ModList.get().isLoaded("apotheosis")) {
                 GearSealing.sealLoot(loot, context);
