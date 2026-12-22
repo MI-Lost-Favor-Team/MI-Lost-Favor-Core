@@ -17,4 +17,9 @@ public class UnknownArtifactItem extends Item {
             UnknownArtifacts.seal(stack);
         }
     }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !newStack.is(this);
+    }
 }

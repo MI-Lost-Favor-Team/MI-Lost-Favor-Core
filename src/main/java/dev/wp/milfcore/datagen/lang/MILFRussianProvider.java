@@ -25,7 +25,40 @@ public class MILFRussianProvider extends LanguageProvider {
         add("tooltip.milf.ode_to_living_reset", "§8Используйте крадучись, чтобы очистить список защищённых.");
         add("message.milf.ode_to_living.reset_done", "Чёрный список сброшен.");
         add("message.milf.ode_to_living.reset_warning", "ВНИМАНИЕ: нажмите ПКМ крадучись ещё %1$s раз(а), чтобы сбросить чёрный список (%2$s/%3$s)");
-        add("milf.artifact.wants", "Сфера жаждет:");
+        add("milf.artifact.strike", "Бей по сфере в такт её пульсу [%s]");
         addBlock(MILFBlocks.PHANTOM_PLUSH, "Плюшевый White_Phant0m");
+        addConfigTranslations();
+    }
+
+    private void addConfigTranslations() {
+        add("milfcore.configuration.title", "Настройки %s");
+        add("milfcore.configuration.section.milfcore.client.toml", "Настройки клиента");
+        add("milfcore.configuration.section.milfcore.client.toml.title", "Настройки клиента %s");
+        add("milfcore.configuration.section.milfcore.common.toml", "Общие настройки");
+        add("milfcore.configuration.section.milfcore.common.toml.title", "Общие настройки %s");
+
+        addConfig("temporalPouchHud", "HUD ускорителя времени", "Показывать запас времени в самом заполненном ускорителе времени.");
+        addConfig("arsLecternDisableSearchAutofocus", "Кафедра без автопоиска", "Открывать кафедру-хранилище Ars Nouveau, не ставя курсор в строку поиска.");
+        addConfig("arsLecternCloseOnInventoryKey", "Закрывать кафедру инвентарём", "Закрывать кафедру-хранилище Ars Nouveau клавишей инвентаря, если курсор не в строке поиска.");
+        addConfig("apothicSearchDisableAutofocus", "Apotheosis без автопоиска", "Открывать шкатулку для самоцветов Apotheosis и библиотеку чар Apothic Enchanting, не ставя курсор в строку поиска. Пока курсор не в ней, их можно закрыть клавишей инвентаря.");
+        addConfig("malumCodexFillScreen", "Кодекс Malum на весь экран", "Растягивать карту изучения в Энциклопедии Арканы из Malum (а также карты Gaze и Dreadful Curses) на всё окно.");
+
+        addConfig("clavis_apotheosis", "Замки Apotheosis", "Множители сложности замков Clavis для добычи из Apotheosis. На эти числа умножается ценность предмета.");
+        addConfig("rarity", "Редкость снаряжения", "Снаряжение с аффиксами, по редкости Apotheosis.");
+        addConfig("uncommon", "Необычное", "Множитель сложности замка для необычного снаряжения с аффиксами.");
+        addConfig("rare", "Редкое", "Множитель сложности замка для редкого снаряжения с аффиксами.");
+        addConfig("epic", "Эпическое", "Множитель сложности замка для эпического снаряжения с аффиксами.");
+        addConfig("mythic", "Мифическое", "Множитель сложности замка для мифического снаряжения с аффиксами.");
+        addConfig("purity", "Чистота самоцветов", "Самоцветы, по чистоте.");
+        addConfig("chipped", "Надколотый", "Множитель сложности замка для надколотых самоцветов.");
+        addConfig("flawed", "Низкосортный", "Множитель сложности замка для низкосортных самоцветов.");
+        addConfig("normal", "Обычный", "Множитель сложности замка для обычных самоцветов.");
+        addConfig("flawless", "Безупречный", "Множитель сложности замка для безупречных самоцветов.");
+        addConfig("perfect", "Совершенный", "Множитель сложности замка для совершенных самоцветов.");
+    }
+
+    private void addConfig(String key, String name, String tooltip) {
+        add("milfcore.configuration." + key, name);
+        add("milfcore.configuration." + key + ".tooltip", tooltip);
     }
 }

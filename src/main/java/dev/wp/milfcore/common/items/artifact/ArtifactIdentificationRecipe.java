@@ -74,26 +74,26 @@ public record ArtifactIdentificationRecipe(Optional<ArtifactTier> tier, Optional
                 .or(() -> all.stream().filter(recipe -> recipe.relic.isEmpty() && recipe.tier.equals(Optional.of(tier))).findFirst());
     }
 
-    public int remaining(int progress) {
-        int passed = 0;
-        for (SizedIngredient input : inputs) {
-            passed += input.count();
-            if (progress < passed) {
-                return passed - progress;
-            }
+    private int stepIndex(int progress) {
+        int index = 0;
+        while (index < inputs.size() && progress >= inputs.get(index).count()) {
+            progress -= inputs.get(index).count();
+            index++;
         }
-        return 0;
+        return index;
     }
 
     public Optional<SizedIngredient> step(int progress) {
-        int passed = 0;
-        for (SizedIngredient input : inputs) {
-            passed += input.count();
-            if (progress < passed) {
-                return Optional.of(input);
-            }
-        }
-        return Optional.empty();
+        return inputs.stream().skip(stepIndex(progress)).findFirst();
+    }
+
+    public List<SizedIngredient> upcoming(int progress, int limit) {
+        return inputs.stream().skip(stepIndex(progress) + 1).limit(limit).toList();
+    }
+
+    public int remaining(int progress) {
+        int needed = inputs.stream().limit(stepIndex(progress) + 1).mapToInt(SizedIngredient::count).sum();
+        return Math.max(0, needed - progress);
     }
 
     @Override

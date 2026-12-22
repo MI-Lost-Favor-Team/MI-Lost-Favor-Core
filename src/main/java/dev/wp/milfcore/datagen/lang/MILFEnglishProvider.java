@@ -25,8 +25,8 @@ public class MILFEnglishProvider extends LanguageProvider {
         add("tooltip.milf.ode_to_living_reset", "§8Sneak-use to clear the protected list.");
         add("message.milf.ode_to_living.reset_done", "Blacklist reset.");
         add("message.milf.ode_to_living.reset_warning", "WARNING: sneak + right click %1$s more time(s) to reset the blacklist (%2$s/%3$s)");
-        add("milf.artifact.wants", "The sphere hungers:");
         add("itemGroup.milf.main", "MI:Lost Favor");
+        add("milf.artifact.strike", "Strike the sphere in time with its pulse [%s]");
         addBlock(MILFBlocks.PHANTOM_PLUSH, "White_Phant0m Plushie");
         addConfigTranslations();
     }
