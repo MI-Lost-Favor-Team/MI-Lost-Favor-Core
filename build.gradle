@@ -165,8 +165,8 @@ dependencies {
     localRuntime compileOnly(packMod("relics-mod"))
     localRuntime compileOnly(packMod("shatterbyte-lib"))
     localRuntime compileOnly(packMod("architectury-api"))
-    localRuntime packMod("kubejs")
-    localRuntime packMod("rhino")
+    localRuntime compileOnly(packMod("kubejs"))
+    localRuntime compileOnly(packMod("rhino"))
     localRuntime compileOnly(packMod("clavis"))
 
     implementation packMod("gag")
