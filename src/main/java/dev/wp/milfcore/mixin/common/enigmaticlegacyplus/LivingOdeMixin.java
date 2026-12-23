@@ -71,6 +71,7 @@ public abstract class LivingOdeMixin {
         }
 
         long now = level.getGameTime();
+        MILF$PROGRESS.values().removeIf(entry -> now - entry[1] > MILF$WINDOW_TICKS);
         long[] p = MILF$PROGRESS.computeIfAbsent(player.getUUID(), k -> new long[]{0L, now});
         if (now - p[1] > MILF$WINDOW_TICKS) p[0] = 0L;
         p[0]++;

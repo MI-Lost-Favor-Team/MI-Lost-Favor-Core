@@ -23,7 +23,9 @@ public final class LockpickSessions {
 
     public static void open(ServerPlayer player, BlockPos pos, Lock lock) {
         ServerLevel level = player.serverLevel();
-        SESSIONS.put(player.getUUID(), new Session(lock.getUuid(), pos.immutable(), level.dimension(), level.getGameTime()));
+        long now = level.getGameTime();
+        SESSIONS.values().removeIf(session -> now - session.openedAt() > MAX_AGE_TICKS);
+        SESSIONS.put(player.getUUID(), new Session(lock.getUuid(), pos.immutable(), level.dimension(), now));
     }
 
     public static boolean consume(ServerPlayer player, BlockPos pos, Lock clientLock) {
