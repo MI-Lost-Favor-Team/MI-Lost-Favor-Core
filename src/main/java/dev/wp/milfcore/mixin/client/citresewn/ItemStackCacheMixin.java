@@ -32,43 +32,33 @@ public abstract class ItemStackCacheMixin implements TypeItem.CITCacheItem, Type
     @Override
     public CITCache.Single<TypeItem> citresewn$getCacheTypeItem() {
         CITCache.Single<TypeItem> cache = milf$cacheTypeItem;
-        if (cache == null) {
-            milf$cacheTypeItem = cache = new CITCache.Single<>(TypeItem.CONTAINER::getRealTimeCIT);
-        }
+        if (cache == null) milf$cacheTypeItem = cache = new CITCache.Single<>(TypeItem.CONTAINER::getRealTimeCIT);
         return cache;
     }
 
     @Override
     public CITCache.Single<TypeArmor> citresewn$getCacheTypeArmor() {
         CITCache.Single<TypeArmor> cache = milf$cacheTypeArmor;
-        if (cache == null) {
-            milf$cacheTypeArmor = cache = new CITCache.Single<>(TypeArmor.CONTAINER::getRealTimeCIT);
-        }
+        if (cache == null) milf$cacheTypeArmor = cache = new CITCache.Single<>(TypeArmor.CONTAINER::getRealTimeCIT);
         return cache;
     }
 
     @Override
     public CITCache.Single<TypeElytra> citresewn$getCacheTypeElytra() {
         CITCache.Single<TypeElytra> cache = milf$cacheTypeElytra;
-        if (cache == null) {
-            milf$cacheTypeElytra = cache = new CITCache.Single<>(TypeElytra.CONTAINER::getRealTimeCIT);
-        }
+        if (cache == null) milf$cacheTypeElytra = cache = new CITCache.Single<>(TypeElytra.CONTAINER::getRealTimeCIT);
         return cache;
     }
 
     @Override
     public CITCache.MultiList<TypeEnchantment> citresewn$getCacheTypeEnchantment() {
         CITCache.MultiList<TypeEnchantment> cache = milf$cacheTypeEnchantment;
-        if (cache == null) {
-            milf$cacheTypeEnchantment = cache = new CITCache.MultiList<>(TypeEnchantment.CONTAINER::getRealTimeCIT);
-        }
+        if (cache == null) milf$cacheTypeEnchantment = cache = new CITCache.MultiList<>(TypeEnchantment.CONTAINER::getRealTimeCIT);
         return cache;
     }
 
     @Inject(method = "hasFoil", at = @At("HEAD"), cancellable = true)
     private void milf$disableDefaultGlint(CallbackInfoReturnable<Boolean> cir) {
-        if (TypeEnchantment.CONTAINER.shouldNotApplyDefaultGlint()) {
-            cir.setReturnValue(false);
-        }
+        if (TypeEnchantment.CONTAINER.shouldNotApplyDefaultGlint()) cir.setReturnValue(false);
     }
 }

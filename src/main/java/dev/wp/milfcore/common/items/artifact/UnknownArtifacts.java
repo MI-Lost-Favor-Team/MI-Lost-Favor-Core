@@ -40,9 +40,7 @@ public final class UnknownArtifacts {
     public static ItemStack seal(ItemStack stack) {
         CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-        if (!data.contains(RELIC) || server == null) {
-            return stack;
-        }
+        if (!data.contains(RELIC) || server == null) return stack;
         String relic = data.copyTag().getString(RELIC);
         byte[] sealed = ArtifactSeal.get(server).close(relic);
         CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {

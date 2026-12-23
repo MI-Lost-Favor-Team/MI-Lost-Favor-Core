@@ -19,17 +19,13 @@ import java.util.function.Predicate;
 @Mixin(targets = "it.hurts.sskirillss.relics.api.relic_containers.RelicContainer", remap = false)
 public abstract class RelicContainerMixin {
     private static boolean milf$carriesNothing(LivingEntity entity) {
-        if (entity instanceof FakePlayer fakePlayer) {
-            return fakePlayer.getInventory().isEmpty();
-        }
+        if (entity instanceof FakePlayer fakePlayer) return fakePlayer.getInventory().isEmpty();
         return !(entity instanceof Player) && entity.getMainHandItem().isEmpty() && entity.getOffhandItem().isEmpty();
     }
 
     @Inject(method = "locate", at = @At("HEAD"), cancellable = true, remap = false)
     private static void milf$skipGearlessMobs(LivingEntity entity, Iterable<?> containers, Predicate<ItemStack> filter,
                                               CallbackInfoReturnable<List<Object>> cir) {
-        if (entity != null && milf$carriesNothing(entity) && CuriosApi.getEntitySlots(entity).isEmpty()) {
-            cir.setReturnValue(List.of());
-        }
+        if (entity != null && milf$carriesNothing(entity) && CuriosApi.getEntitySlots(entity).isEmpty()) cir.setReturnValue(List.of());
     }
 }

@@ -14,9 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class ContentsFilteredFluidHandlerMixin {
     @ModifyReturnValue(method = "matchesContents", at = @At("RETURN"), remap = false)
     private boolean milf$matchRemembered(boolean original, FluidStack resource) {
-        if (original || resource.isEmpty()) {
-            return original;
-        }
+        if (original || resource.isEmpty()) return original;
         ContentsFilteredFluidHandler self = (ContentsFilteredFluidHandler) (Object) this;
         if (self.fluidHandler() instanceof RememberedFluid remembered) {
             FluidStack fluid = remembered.milf$remembered();

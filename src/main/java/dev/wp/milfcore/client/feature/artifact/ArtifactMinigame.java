@@ -45,19 +45,13 @@ final class ArtifactMinigame {
     static void tick(LocalPlayer player) {
         totalTicks++;
         ticksSinceBeat++;
-        if (ticksSinceBeat == interval - RING_TICKS) {
-            HandParticles.ring(ArtifactHandRenderer.artifactPos(), style.color, RING_TICKS);
-        }
-        if (ticksSinceBeat < interval) {
-            return;
-        }
+        if (ticksSinceBeat == interval - RING_TICKS) HandParticles.ring(ArtifactHandRenderer.artifactPos(), style.color, RING_TICKS);
+        if (ticksSinceBeat < interval) return;
         beat++;
         ticksSinceBeat = 0;
         interval = Math.max(MIN_INTERVAL, MAX_INTERVAL - 3 * hits);
         player.playSound(SoundEvents.WARDEN_HEARTBEAT, 1F, 0.8F + 0.4F * progress());
-        if (beat == 3 && hits == 0) {
-            player.displayClientMessage(Component.translatable("milf.artifact.strike", Component.keybind("key.attack")), true);
-        }
+        if (beat == 3 && hits == 0) player.displayClientMessage(Component.translatable("milf.artifact.strike", Component.keybind("key.attack")), true);
         if (totalTicks >= AUTO_HIT_AFTER && lastUsedBeat < beat) {
             lastUsedBeat = beat;
             hit(player);
@@ -68,15 +62,10 @@ final class ArtifactMinigame {
         boolean late = beat > 0 && ticksSinceBeat <= LATE_TICKS;
         boolean early = ticksSinceBeat >= interval - EARLY_TICKS;
         int clickedBeat = late ? beat : beat + 1;
-        if (clickedBeat <= lastUsedBeat) {
-            return;
-        }
+        if (clickedBeat <= lastUsedBeat) return;
         lastUsedBeat = clickedBeat;
-        if (late || early) {
-            hit(player);
-        } else {
-            ArtifactClient.shake(player);
-        }
+        if (late || early) hit(player);
+        else ArtifactClient.shake(player);
     }
 
     private static void hit(LocalPlayer player) {

@@ -9,11 +9,7 @@ final class PatchouliBooks {
     }
 
     static boolean isBookItem(Item item) {
-        for (Book book : BookRegistry.INSTANCE.books.values()) {
-            if (book.noBook && book.getBookItem().is(item)) {
-                return true;
-            }
-        }
+        for (Book book : BookRegistry.INSTANCE.books.values()) if (book.noBook && book.getBookItem().is(item)) return true;
         return false;
     }
 }

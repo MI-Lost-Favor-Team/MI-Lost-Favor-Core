@@ -62,9 +62,7 @@ public final class CrimsonVeil {
 
     private static void enter(ServerPlayer player) {
         ServerLevel veil = player.server.getLevel(DIMENSION);
-        if (veil == null) {
-            return;
-        }
+        if (veil == null) return;
         player.stopSleepInBed(true, true);
         BlockPos origin = player.blockPosition();
         CompoundTag returnPoint = new CompoundTag();
@@ -75,9 +73,7 @@ public final class CrimsonVeil {
 
         veil.getChunk(origin);
         BlockPos surface = veil.getHeightmapPos(Heightmap.Types.WORLD_SURFACE, origin);
-        if (!teleport(player, veil, surface.getX() + 0.5, surface.getY(), surface.getZ() + 0.5)) {
-            return;
-        }
+        if (!teleport(player, veil, surface.getX() + 0.5, surface.getY(), surface.getZ() + 0.5)) return;
         player.getPersistentData().put(RETURN_POINT, returnPoint);
         player.getPersistentData().remove(ELIXIR_DRUNK);
         blind(player, 200);

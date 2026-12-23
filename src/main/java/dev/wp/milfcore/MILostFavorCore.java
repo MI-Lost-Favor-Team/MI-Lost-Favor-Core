@@ -43,17 +43,11 @@ public class MILostFavorCore {
 
         if (ModList.get().isLoaded("embersteamsandclaims")) {
             TeamAdvancements.register();
-            if (ModList.get().isLoaded("astages")) {
-                TeamStages.register();
-            }
+            if (ModList.get().isLoaded("astages")) TeamStages.register();
         }
 
-        if (ModList.get().isLoaded("simplyswords")) {
-            SwarmBeeIndex.register();
-        }
-        if (ModList.get().isLoaded("wayward_attributes")) {
-            DynamicWeaponSweep.register();
-        }
+        if (ModList.get().isLoaded("simplyswords")) SwarmBeeIndex.register();
+        if (ModList.get().isLoaded("wayward_attributes")) DynamicWeaponSweep.register();
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ClientConfig.register(modContainer);

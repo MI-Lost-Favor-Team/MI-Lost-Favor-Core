@@ -40,28 +40,20 @@ public final class TeamAdvancements {
             public void joined(UUID player, UUID from, UUID to) {
                 MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
                 ServerPlayer online = server == null ? null : server.getPlayerList().getPlayer(player);
-                if (online != null) {
-                    reconcile(online);
-                }
+                if (online != null) reconcile(online);
             }
 
             @Override
             public void disbanded(UUID team, Set<UUID> formerMembers) {
                 MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-                if (server != null) {
-                    TeamAdvancementData.get(server).remove(team);
-                }
+                if (server != null) TeamAdvancementData.get(server).remove(team);
             }
         });
     }
 
     public static Component announcement(ServerPlayer player, Component original) {
-        if (syncing) {
-            return null;
-        }
-        if (player.isFakePlayer()) {
-            return original;
-        }
+        if (syncing) return null;
+        if (player.isFakePlayer()) return original;
         Team team = ServerTeams.teamOf(player);
         if (team.size() < MIN_SHARED_SIZE
                 || !(original.getContents() instanceof TranslatableContents contents)
@@ -86,57 +78,38 @@ public final class TeamAdvancements {
     }
 
     private static void onProgress(AdvancementProgressEvent event) {
-        if (syncing || !(event.getEntity() instanceof ServerPlayer player) || player.isFakePlayer()) {
-            return;
-        }
+        if (syncing || !(event.getEntity() instanceof ServerPlayer player) || player.isFakePlayer()) return;
         Team team = ServerTeams.teamOf(player);
-        if (team.size() < MIN_SHARED_SIZE) {
-            return;
-        }
+        if (team.size() < MIN_SHARED_SIZE) return;
         AdvancementHolder advancement = event.getAdvancement();
         String criterion = event.getCriterionName();
         TeamAdvancementData data = TeamAdvancementData.get(player.server);
         boolean grant = event.getProgressType() == AdvancementProgressEvent.ProgressType.GRANT;
-        if (grant) {
-            data.add(team.id(), advancement.id(), criterion);
-        } else {
-            data.remove(team.id(), advancement.id(), criterion);
-        }
+        if (grant) data.add(team.id(), advancement.id(), criterion);
+        else data.remove(team.id(), advancement.id(), criterion);
         pushToOnline(player, team, advancement, criterion, grant);
     }
 
     private static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player && !player.isFakePlayer()) {
-            reconcile(player);
-        }
+        if (event.getEntity() instanceof ServerPlayer player && !player.isFakePlayer()) reconcile(player);
     }
 
     private static void reconcile(ServerPlayer player) {
         Team team = ServerTeams.teamOf(player);
-        if (team.size() < MIN_SHARED_SIZE) {
-            return;
-        }
+        if (team.size() < MIN_SHARED_SIZE) return;
         TeamAdvancementData data = TeamAdvancementData.get(player.server);
         PlayerAdvancements own = player.getAdvancements();
         for (AdvancementHolder advancement : player.server.getAdvancements().getAllAdvancements()) {
             AdvancementProgress progress = own.getOrStartProgress(advancement);
-            for (String criterion : progress.getCompletedCriteria()) {
-                if (data.add(team.id(), advancement.id(), criterion)) {
-                    pushToOnline(player, team, advancement, criterion, true);
-                }
-            }
-            for (String criterion : data.criteria(team.id(), advancement.id())) {
-                apply(player, advancement, criterion, true);
-            }
+            for (String criterion : progress.getCompletedCriteria()) if (data.add(team.id(), advancement.id(), criterion)) pushToOnline(player, team, advancement, criterion, true);
+            for (String criterion : data.criteria(team.id(), advancement.id())) apply(player, advancement, criterion, true);
         }
     }
 
     private static void pushToOnline(ServerPlayer source, Team team, AdvancementHolder advancement, String criterion, boolean grant) {
         for (UUID id : team.memberIds()) {
             ServerPlayer member = id.equals(source.getUUID()) ? null : source.server.getPlayerList().getPlayer(id);
-            if (member != null) {
-                apply(member, advancement, criterion, grant);
-            }
+            if (member != null) apply(member, advancement, criterion, grant);
         }
     }
 
@@ -145,11 +118,8 @@ public final class TeamAdvancements {
         syncing = true;
         try {
             PlayerAdvancements advancements = player.getAdvancements();
-            if (grant) {
-                advancements.award(advancement, criterion);
-            } else {
-                advancements.revoke(advancement, criterion);
-            }
+            if (grant) advancements.award(advancement, criterion);
+            else advancements.revoke(advancement, criterion);
         } finally {
             syncing = previous;
         }

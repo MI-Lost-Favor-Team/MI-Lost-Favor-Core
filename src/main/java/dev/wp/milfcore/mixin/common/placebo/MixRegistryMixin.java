@@ -21,16 +21,12 @@ public abstract class MixRegistryMixin {
     @Inject(method = "addAll", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$addCopyOnWrite(PotionBrewing brewing, CallbackInfo ci) {
         ci.cancel();
-        if (brewing != null) {
-            BrewingMixes.apply(((MixRegistry) (Object) this).getValues(), brewing, true);
-        }
+        if (brewing != null) BrewingMixes.apply(((MixRegistry) (Object) this).getValues(), brewing, true);
     }
 
     @Inject(method = "removeAll", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$removeCopyOnWrite(PotionBrewing brewing, CallbackInfo ci) {
         ci.cancel();
-        if (brewing != null) {
-            BrewingMixes.apply(((MixRegistry) (Object) this).getValues(), brewing, false);
-        }
+        if (brewing != null) BrewingMixes.apply(((MixRegistry) (Object) this).getValues(), brewing, false);
     }
 }

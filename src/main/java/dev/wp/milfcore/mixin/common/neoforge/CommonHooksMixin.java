@@ -19,9 +19,7 @@ public abstract class CommonHooksMixin {
         ObjectArrayList<ItemStack> loot = original.call(table, generated, context);
         if (table != null && !table.getPath().startsWith("blocks/")) {
             TomeSealing.sealLoot(loot, context);
-            if (ModList.get().isLoaded("apotheosis")) {
-                GearSealing.sealLoot(loot, context);
-            }
+            if (ModList.get().isLoaded("apotheosis")) GearSealing.sealLoot(loot, context);
         }
         return loot;
     }

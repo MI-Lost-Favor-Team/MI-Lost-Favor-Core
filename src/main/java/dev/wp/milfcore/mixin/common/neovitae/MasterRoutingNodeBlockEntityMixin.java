@@ -57,19 +57,13 @@ public abstract class MasterRoutingNodeBlockEntityMixin {
 
     @Inject(method = "isConnectedViaGraph", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$reachable(BlockPos startPos, CallbackInfoReturnable<Boolean> cir) {
-        if (!milf$inPass) {
-            return;
-        }
+        if (!milf$inPass) return;
         BlockEntity entity = (BlockEntity) (Object) this;
         BlockPos self = entity.getBlockPos();
-        if (!isConnectionEnabled(self)) {
-            cir.setReturnValue(false);
-        } else if (startPos.equals(self)) {
-            cir.setReturnValue(true);
-        } else {
-            if (milf$reach == null) {
-                milf$reach = RoutingReach.compute(self, connectionMap, entity.getLevel());
-            }
+        if (!isConnectionEnabled(self)) cir.setReturnValue(false);
+        else if (startPos.equals(self)) cir.setReturnValue(true);
+        else {
+            if (milf$reach == null) milf$reach = RoutingReach.compute(self, connectionMap, entity.getLevel());
             cir.setReturnValue(milf$reach.contains(startPos.asLong()));
         }
     }

@@ -48,9 +48,7 @@ public abstract class GazeProgressionScreenMixin {
     )
     private VFXBuilders.ScreenVFXBuilder milf$backgroundUv(VFXBuilders.ScreenVFXBuilder builder, float u, float v, float width, float height, float textureWidth, float textureHeight, Operation<VFXBuilders.ScreenVFXBuilder> original) {
         float[] window = CodexViewport.backgroundWindow((Screen) (Object) this, u, v, width, height, textureWidth, textureHeight);
-        if (window == null) {
-            return original.call(builder, u, v, width, height, textureWidth, textureHeight);
-        }
+        if (window == null) return original.call(builder, u, v, width, height, textureWidth, textureHeight);
         return original.call(builder, window[0], window[1], window[2], window[3], textureWidth, textureHeight);
     }
 }

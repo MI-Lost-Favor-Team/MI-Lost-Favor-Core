@@ -40,13 +40,8 @@ public abstract class LimitedOutputSlotSophisticatedMixin implements BulkOutputS
 
     @Inject(method = "insert(Ljava/lang/Object;Z)Ljava/lang/Object;", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$simulateSlotless(Object stack, boolean simulate, CallbackInfoReturnable<Object> cir) {
-        if (milf$bulk == null || !(stack instanceof ItemStack itemStack) || itemStack.isEmpty()) {
-            return;
-        }
-        if (simulate) {
-            cir.setReturnValue(milf$bulk.simulate(itemStack));
-        } else {
-            milf$bulk.inserted();
-        }
+        if (milf$bulk == null || !(stack instanceof ItemStack itemStack) || itemStack.isEmpty()) return;
+        if (simulate) cir.setReturnValue(milf$bulk.simulate(itemStack));
+        else milf$bulk.inserted();
     }
 }

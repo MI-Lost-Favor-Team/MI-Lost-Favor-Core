@@ -57,16 +57,12 @@ public abstract class BlacklistItemFilterMixin {
     )
     private ItemStack milf$cachedStack(IItemHandler handler, int slot) {
         ItemStack stack = null;
-        if (milf$scan.replaying()) {
-            stack = milf$scan.stack(slot);
-        }
+        if (milf$scan.replaying()) stack = milf$scan.stack(slot);
         if (stack == null) {
             stack = handler.getStackInSlot(slot);
             milf$scan.recordStack(slot, stack);
         }
-        if (RoutingOutputRejection.rejects(milf$output, stack)) {
-            stack = ItemStack.EMPTY;
-        }
+        if (RoutingOutputRejection.rejects(milf$output, stack)) stack = ItemStack.EMPTY;
         milf$last = stack;
         return stack;
     }
@@ -83,9 +79,7 @@ public abstract class BlacklistItemFilterMixin {
     private ItemStack milf$cachedExtract(IItemHandler handler, int slot, int amount, boolean simulate) {
         if (milf$scan.replaying()) {
             int cached = milf$scan.extractable(slot);
-            if (cached >= 0) {
-                return cached == 1 ? milf$last : ItemStack.EMPTY;
-            }
+            if (cached >= 0) return cached == 1 ? milf$last : ItemStack.EMPTY;
         }
         ItemStack result = handler.extractItem(slot, amount, simulate);
         milf$scan.recordExtractable(slot, !result.isEmpty());

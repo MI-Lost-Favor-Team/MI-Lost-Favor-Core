@@ -14,8 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class CraftingSpecEmiRecipeMixin {
     @Inject(method = "supportsRecipeTree", at = @At("HEAD"), cancellable = true)
     private void milf$noTreeWithoutOutputs(CallbackInfoReturnable<Boolean> cir) {
-        if (((EmiRecipe) (Object) this).getOutputs().isEmpty()) {
-            cir.setReturnValue(false);
-        }
+        if (((EmiRecipe) (Object) this).getOutputs().isEmpty()) cir.setReturnValue(false);
     }
 }

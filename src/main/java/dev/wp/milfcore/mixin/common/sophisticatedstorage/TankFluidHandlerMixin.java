@@ -40,18 +40,13 @@ public abstract class TankFluidHandlerMixin implements RememberedFluid {
 
     @Inject(method = "onContentsChanged", at = @At("TAIL"), remap = false)
     private void milf$remember(CallbackInfo ci) {
-        if (!contents.isEmpty()) {
-            milf$remembered = contents.copy();
-        } else if (!lockedHandler.isLocked().getAsBoolean()) {
-            milf$remembered = FluidStack.EMPTY;
-        }
+        if (!contents.isEmpty()) milf$remembered = contents.copy();
+        else if (!lockedHandler.isLocked().getAsBoolean()) milf$remembered = FluidStack.EMPTY;
     }
 
     @Inject(method = "save", at = @At("RETURN"), remap = false)
     private void milf$save(HolderLookup.Provider registries, CallbackInfoReturnable<CompoundTag> cir) {
-        if (contents.isEmpty() && !milf$remembered.isEmpty()) {
-            cir.getReturnValue().put(MILF$TAG, milf$remembered.save(registries));
-        }
+        if (contents.isEmpty() && !milf$remembered.isEmpty()) cir.getReturnValue().put(MILF$TAG, milf$remembered.save(registries));
     }
 
     @Inject(method = "load", at = @At("RETURN"), remap = false)

@@ -19,8 +19,6 @@ public abstract class FindMeModClientMixin {
         boolean hovering = mc.level != null
                 && !FindMeModClient.lastRenderedStack.isEmpty()
                 && mc.level.getGameTime() - FindMeModClient.lastTooltipTime < 3;
-        if (!hovering) {
-            cir.setReturnValue(EventResult.pass());
-        }
+        if (!hovering) cir.setReturnValue(EventResult.pass());
     }
 }

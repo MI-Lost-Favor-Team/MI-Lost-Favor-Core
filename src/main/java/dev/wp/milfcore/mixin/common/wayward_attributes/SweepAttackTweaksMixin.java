@@ -17,8 +17,6 @@ public abstract class SweepAttackTweaksMixin {
 
     @Inject(method = "addSwordProperties", at = @At("HEAD"), cancellable = true)
     private static void milf$keepDynamicAttributes(Item item, DataComponentPatch.Builder builder, float damage, float radius, CallbackInfo ci) {
-        if (DynamicWeaponSweep.hasNoStoredAttributes(item.components())) {
-            ci.cancel();
-        }
+        if (DynamicWeaponSweep.hasNoStoredAttributes(item.components())) ci.cancel();
     }
 }

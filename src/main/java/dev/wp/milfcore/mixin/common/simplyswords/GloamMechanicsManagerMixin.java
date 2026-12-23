@@ -14,8 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class GloamMechanicsManagerMixin {
     @Inject(method = "isGrasped", at = @At("HEAD"), cancellable = true, remap = false)
     private static void milf$noEffectsNotGrasped(LivingEntity entity, CallbackInfoReturnable<Boolean> cir) {
-        if (entity != null && entity.getActiveEffectsMap().isEmpty()) {
-            cir.setReturnValue(false);
-        }
+        if (entity != null && entity.getActiveEffectsMap().isEmpty()) cir.setReturnValue(false);
     }
 }

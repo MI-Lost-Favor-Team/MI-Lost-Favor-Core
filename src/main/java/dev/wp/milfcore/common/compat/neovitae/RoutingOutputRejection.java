@@ -18,19 +18,13 @@ public final class RoutingOutputRejection {
             List<IFilterKey> keys = output.getFilterList();
             for (int i = 0, size = keys.size(); i < size; i++) {
                 IFilterKey key = keys.get(i);
-                if (key.doesStackMatch(stack)) {
-                    return key.getCount() <= 0;
-                }
+                if (key.doesStackMatch(stack)) return key.getCount() <= 0;
             }
             return true;
         }
         if (type == BlacklistItemFilter.class) {
             List<IFilterKey> keys = output.getFilterList();
-            for (int i = 0, size = keys.size(); i < size; i++) {
-                if (keys.get(i).doesStackMatch(stack)) {
-                    return true;
-                }
-            }
+            for (int i = 0, size = keys.size(); i < size; i++) if (keys.get(i).doesStackMatch(stack)) return true;
         }
         return false;
     }

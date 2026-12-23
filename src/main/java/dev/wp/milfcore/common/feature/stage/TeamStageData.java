@@ -29,9 +29,7 @@ public final class TeamStageData extends SavedData {
         TeamStageData data = new TeamStageData();
         for (String team : tag.getAllKeys()) {
             Set<String> stages = new HashSet<>();
-            for (Tag stage : tag.getList(team, Tag.TAG_STRING)) {
-                stages.add(stage.getAsString());
-            }
+            for (Tag stage : tag.getList(team, Tag.TAG_STRING)) stages.add(stage.getAsString());
             data.teams.put(UUID.fromString(team), stages);
         }
         return data;
@@ -54,15 +52,11 @@ public final class TeamStageData extends SavedData {
 
     public boolean add(UUID team, String stage) {
         boolean added = teams.computeIfAbsent(team, id -> new HashSet<>()).add(stage);
-        if (added) {
-            setDirty();
-        }
+        if (added) setDirty();
         return added;
     }
 
     public void remove(UUID team) {
-        if (teams.remove(team) != null) {
-            setDirty();
-        }
+        if (teams.remove(team) != null) setDirty();
     }
 }

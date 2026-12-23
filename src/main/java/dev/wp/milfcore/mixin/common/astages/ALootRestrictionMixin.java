@@ -70,9 +70,7 @@ public abstract class ALootRestrictionMixin {
     @Inject(method = "isRestricted(Lnet/minecraft/world/item/ItemStack;Lcom/alessandro/astages/api/loot/ALootPayload;)Z", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$evaluateWithoutCheckSet(ItemStack stack, ALootPayload payload, CallbackInfoReturnable<Boolean> cir) {
         ALootRestriction self = (ALootRestriction) (Object) this;
-        if (self.<Boolean>get(Attributes.APPLY_EVERYWHERE)) {
-            return;
-        }
+        if (self.<Boolean>get(Attributes.APPLY_EVERYWHERE)) return;
         boolean restricted = (!this.restrictedBlocks.isEmpty() || !this.restrictedBlockStates.isEmpty() || !this.ignoredBlockStates.isEmpty())
                 && this.checkBlock(stack, payload)
                 || !this.entities.isEmpty() && this.checkEntity(stack, payload)

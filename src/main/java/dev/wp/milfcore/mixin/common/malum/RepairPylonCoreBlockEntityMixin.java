@@ -19,8 +19,6 @@ public abstract class RepairPylonCoreBlockEntityMixin {
 
     @Inject(method = "isRepairTargetValid", at = @At("RETURN"))
     private void milf$keepRecipeOnRejectedTarget(IMalumSpecialItemAccessPoint provider, CallbackInfoReturnable<Boolean> cir) {
-        if (!cir.getReturnValue()) {
-            updateRecipe();
-        }
+        if (!cir.getReturnValue()) updateRecipe();
     }
 }

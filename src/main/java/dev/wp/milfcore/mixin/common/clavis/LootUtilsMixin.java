@@ -22,9 +22,7 @@ public abstract class LootUtilsMixin {
     )
     private static LootParams.Builder milf$rateForViewer(LootParams.Builder builder, float luck, Operation<LootParams.Builder> original) {
         ServerPlayer viewer = LockDifficulty.viewer();
-        if (viewer == null) {
-            return original.call(builder, luck);
-        }
+        if (viewer == null) return original.call(builder, luck);
         return original.call(builder, viewer.getLuck()).withParameter(LootContextParams.THIS_ENTITY, viewer);
     }
 

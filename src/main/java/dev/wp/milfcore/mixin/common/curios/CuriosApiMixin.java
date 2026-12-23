@@ -18,8 +18,6 @@ import java.util.Map;
 public abstract class CuriosApiMixin {
     @Inject(method = "getEntitySlots(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/Map;", at = @At("HEAD"), cancellable = true, remap = false)
     private static void milf$noSlotsForFakePlayers(LivingEntity entity, CallbackInfoReturnable<Map<String, ISlotType>> cir) {
-        if (entity instanceof FakePlayer) {
-            cir.setReturnValue(Map.of());
-        }
+        if (entity instanceof FakePlayer) cir.setReturnValue(Map.of());
     }
 }

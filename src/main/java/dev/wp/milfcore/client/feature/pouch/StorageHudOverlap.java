@@ -23,9 +23,7 @@ public final class StorageHudOverlap {
     }
 
     private static boolean onRight(Player player, InteractionHand hand) {
-        if (hand == null) {
-            return false;
-        }
+        if (hand == null) return false;
         HumanoidArm arm = hand == InteractionHand.MAIN_HAND
                 ? player.getMainArm()
                 : player.getMainArm().getOpposite();

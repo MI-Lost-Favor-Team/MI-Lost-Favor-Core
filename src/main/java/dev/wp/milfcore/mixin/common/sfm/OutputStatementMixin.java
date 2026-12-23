@@ -28,9 +28,7 @@ public abstract class OutputStatementMixin {
     )
     private static boolean milf$cacheDestinationMatch(IOutputResourceTracker tracker, Object stack, Operation<Boolean> original) {
         int cached = StackMatchMemo.sharedLookup(tracker, stack);
-        if (cached >= 0) {
-            return cached == 1;
-        }
+        if (cached >= 0) return cached == 1;
         boolean value = original.call(tracker, stack);
         StackMatchMemo.sharedStore(tracker, stack, value);
         return value;
@@ -53,17 +51,13 @@ public abstract class OutputStatementMixin {
             @Local(argsOnly = true) LimitedInputSlot source,
             @Local(ordinal = 0) long amountAvailableToMove
     ) {
-        if (!simulate || !(stack instanceof ItemStack sourceStack) || sourceStack.getCount() <= 1) {
-            return original.call(slot, stack, simulate);
-        }
+        if (!simulate || !(stack instanceof ItemStack sourceStack) || sourceStack.getCount() <= 1) return original.call(slot, stack, simulate);
         int count = sourceStack.getCount();
         long limit = Math.min(count, amountAvailableToMove);
         limit = Math.min(limit, source.tracker.getMaxTransferable(source.type, stack));
         limit = Math.min(limit, slot.tracker.getMaxTransferable(slot.type, stack));
         int chunk = (int) limit;
-        if (chunk <= 0) {
-            return original.call(slot, stack, true);
-        }
+        if (chunk <= 0) return original.call(slot, stack, true);
         ItemStack remainder = (ItemStack) original.call(slot, chunk == count ? sourceStack : sourceStack.copyWithCount(chunk), true);
         if (remainder.getCount() >= chunk) {
             int single = Math.min(chunk, sourceStack.getMaxStackSize());

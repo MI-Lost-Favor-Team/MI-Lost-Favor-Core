@@ -27,9 +27,7 @@ public class CrimsonVeilElixirItem extends Item {
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        if (entity instanceof ServerPlayer player) {
-            CrimsonVeil.onElixirDrunk(player);
-        }
+        if (entity instanceof ServerPlayer player) CrimsonVeil.onElixirDrunk(player);
         return super.finishUsingItem(stack, level, entity);
     }
 }

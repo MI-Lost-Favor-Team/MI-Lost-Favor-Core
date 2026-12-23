@@ -21,10 +21,6 @@ public abstract class CraftingTerminalMenuMixin {
     @Inject(method = "init", at = @At("TAIL"))
     private void milf$enlargeStorageGrid(CallbackInfo ci) {
         storageSlotList.clear();
-        for (int row = 0; row < 10; row++) {
-            for (int col = 0; col < 9; col++) {
-                storageSlotList.add(new SlotStorage(13 + col * 18, 21 + row * 18, row < 3));
-            }
-        }
+        for (int row = 0; row < 10; row++) for (int col = 0; col < 9; col++) storageSlotList.add(new SlotStorage(13 + col * 18, 21 + row * 18, row < 3));
     }
 }

@@ -35,16 +35,12 @@ public final class CodexViewport {
     }
 
     public static int frameWidth(int screenWidth) {
-        if (!ClientConfig.MALUM_CODEX_FILL_SCREEN.get()) {
-            return STOCK_FRAME_WIDTH;
-        }
+        if (!ClientConfig.MALUM_CODEX_FILL_SCREEN.get()) return STOCK_FRAME_WIDTH;
         return Math.max(STOCK_FRAME_WIDTH, screenWidth - 2 * MARGIN);
     }
 
     public static int frameHeight(int screenHeight) {
-        if (!ClientConfig.MALUM_CODEX_FILL_SCREEN.get()) {
-            return STOCK_FRAME_HEIGHT;
-        }
+        if (!ClientConfig.MALUM_CODEX_FILL_SCREEN.get()) return STOCK_FRAME_HEIGHT;
         return Math.max(STOCK_FRAME_HEIGHT, screenHeight - 2 * MARGIN);
     }
 
@@ -77,9 +73,7 @@ public final class CodexViewport {
     public static float[] backgroundWindow(Screen screen, float u, float v, float width, float height, float textureWidth, float textureHeight) {
         float viewWidth = insideWidth(screen);
         float viewHeight = insideHeight(screen);
-        if (viewWidth == width && viewHeight == height) {
-            return null;
-        }
+        if (viewWidth == width && viewHeight == height) return null;
         float scale = Math.max(1f, Math.max(viewWidth / textureWidth, viewHeight / textureHeight));
         float spanWidth = viewWidth / scale;
         float spanHeight = viewHeight / scale;

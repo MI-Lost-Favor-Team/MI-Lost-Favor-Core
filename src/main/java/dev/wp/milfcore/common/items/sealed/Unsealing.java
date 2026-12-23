@@ -21,13 +21,9 @@ public final class Unsealing {
 
     public static void open(ServerPlayer player, ItemStack stack) {
         SealedChoice choice = stack.get(MILFDataComponents.SEALED_CHOICE);
-        if (choice == null || !(stack.getItem() instanceof SealedItem item)) {
-            return;
-        }
+        if (choice == null || !(stack.getItem() instanceof SealedItem item)) return;
         List<ItemStack> options = choice.open(player.server);
-        if (options.isEmpty()) {
-            return;
-        }
+        if (options.isEmpty()) return;
         if (!choice.paid()) {
             Optional<UnsealingRecipe> recipe = UnsealingRecipe.find(player.server.getRecipeManager(), item.unsealingTarget(stack));
             if (recipe.isPresent() && !recipe.get().pay(player)) {
@@ -48,9 +44,7 @@ public final class Unsealing {
     public static void choose(ServerPlayer player, int option) {
         for (InteractionHand hand : InteractionHand.values()) {
             SealedChoice choice = player.getItemInHand(hand).get(MILFDataComponents.SEALED_CHOICE);
-            if (choice == null || !choice.paid()) {
-                continue;
-            }
+            if (choice == null || !choice.paid()) continue;
             List<ItemStack> options = choice.open(player.server);
             if (option >= 0 && option < options.size()) {
                 player.setItemInHand(hand, options.get(option));
@@ -63,10 +57,6 @@ public final class Unsealing {
     private static void showToOthers(ServerPlayer player) {
         Vec3 hands = player.getEyePosition().add(player.getLookAngle().scale(0.7)).subtract(0, 0.4, 0);
         player.serverLevel().playSound(player, player, SoundEvents.VAULT_OPEN_SHUTTER, SoundSource.PLAYERS, 1F, 1F);
-        for (ServerPlayer viewer : player.serverLevel().players()) {
-            if (viewer != player) {
-                player.serverLevel().sendParticles(viewer, ParticleTypes.FIREWORK, false, hands.x, hands.y, hands.z, 16, 0.05, 0.05, 0.05, 0.1);
-            }
-        }
+        for (ServerPlayer viewer : player.serverLevel().players()) if (viewer != player) player.serverLevel().sendParticles(viewer, ParticleTypes.FIREWORK, false, hands.x, hands.y, hands.z, 16, 0.05, 0.05, 0.05, 0.1);
     }
 }

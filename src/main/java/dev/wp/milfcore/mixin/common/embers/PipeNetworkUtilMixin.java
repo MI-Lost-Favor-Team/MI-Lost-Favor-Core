@@ -30,11 +30,7 @@ public abstract class PipeNetworkUtilMixin {
     )
     private static List<?> milf$filterFluidTargets(List<?> targets, FluidPipeBlockEntityBase origin, Direction blockedFirstSide, FluidStack stack, FluidAction action) {
         List<Object> accepted = new ArrayList<>(targets.size());
-        for (Object target : targets) {
-            if (milf$pathAcceptsFluid(((FluidTargetAccessor) target).milf$path(), stack)) {
-                accepted.add(target);
-            }
-        }
+        for (Object target : targets) if (milf$pathAcceptsFluid(((FluidTargetAccessor) target).milf$path(), stack)) accepted.add(target);
         return accepted.size() == targets.size() ? targets : accepted;
     }
 
@@ -42,9 +38,7 @@ public abstract class PipeNetworkUtilMixin {
     private static boolean milf$pathAcceptsFluid(List<?> path, FluidStack stack) {
         for (Object step : path) {
             PipeBlockEntityBase pipe = ((PipeStepAccessor) step).milf$pipe();
-            if (pipe instanceof FluidTransferBlockEntity transfer && !milf$acceptsFluid(transfer, stack)) {
-                return false;
-            }
+            if (pipe instanceof FluidTransferBlockEntity transfer && !milf$acceptsFluid(transfer, stack)) return false;
         }
         return true;
     }
@@ -52,9 +46,7 @@ public abstract class PipeNetworkUtilMixin {
     @Unique
     private static boolean milf$acceptsFluid(FluidTransferBlockEntity transfer, FluidStack stack) {
         FluidStack filter = transfer.filterFluid;
-        if (filter.isEmpty()) {
-            return true;
-        }
+        if (filter.isEmpty()) return true;
         return filter.isComponentsPatchEmpty()
                 ? FluidStack.isSameFluid(stack, filter)
                 : FluidStack.isSameFluidSameComponents(stack, filter);

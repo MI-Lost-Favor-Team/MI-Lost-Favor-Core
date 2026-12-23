@@ -22,12 +22,8 @@ public abstract class FinishLockpickingPacketMixin {
             at = @At(value = "INVOKE", target = "Lit/hurts/shatterbyte/clavis/common/data/LootUtils;unlockWithQuality(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/core/BlockPos;Lit/hurts/shatterbyte/clavis/common/data/Lock;F)V")
     )
     private void milf$unlockStoredLock(ServerLevel level, ServerPlayer player, BlockPos pos, Lock clientLock, float quality, Operation<Void> original) {
-        if (!LockpickSessions.consume(player, pos, clientLock)) {
-            return;
-        }
+        if (!LockpickSessions.consume(player, pos, clientLock)) return;
         Lock stored = LockDifficulty.stored(level, player, pos, clientLock);
-        if (stored != null) {
-            original.call(level, player, pos, stored, LockpickSessions.clampQuality(quality));
-        }
+        if (stored != null) original.call(level, player, pos, stored, LockpickSessions.clampQuality(quality));
     }
 }

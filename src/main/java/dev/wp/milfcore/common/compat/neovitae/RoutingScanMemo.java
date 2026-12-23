@@ -51,9 +51,7 @@ public final class RoutingScanMemo {
         }
 
         public void recordStack(int slot, ItemStack stack) {
-            if (slot >= 0 && slot < stacks.length) {
-                stacks[slot] = stack;
-            }
+            if (slot >= 0 && slot < stacks.length) stacks[slot] = stack;
         }
 
         public int extractable(int slot) {
@@ -61,18 +59,14 @@ public final class RoutingScanMemo {
         }
 
         public void recordExtractable(int slot, boolean value) {
-            if (slot >= 0 && slot < extractable.length) {
-                extractable[slot] = (byte) (value ? 1 : 0);
-            }
+            if (slot >= 0 && slot < extractable.length) extractable[slot] = (byte) (value ? 1 : 0);
         }
 
         public void finish(int transferred) {
             if (transferred > 0) {
                 complete = false;
                 invalidate();
-            } else if (!replay && recordedVersion == version) {
-                complete = true;
-            }
+            } else if (!replay && recordedVersion == version) complete = true;
             replay = false;
         }
     }

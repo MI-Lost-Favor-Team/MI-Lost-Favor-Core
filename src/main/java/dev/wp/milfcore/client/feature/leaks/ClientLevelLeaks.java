@@ -17,18 +17,10 @@ public final class ClientLevelLeaks {
 
     @SubscribeEvent
     public static void onUnload(LevelEvent.Unload event) {
-        if (!event.getLevel().isClientSide()) {
-            return;
-        }
+        if (!event.getLevel().isClientSide()) return;
         ModList mods = ModList.get();
-        if (mods.isLoaded("lodestone")) {
-            LodestoneSoundLeak.clear();
-        }
-        if (mods.isLoaded("mowziesmobs")) {
-            AnimatorLeak.clear();
-        }
-        if (mods.isLoaded("simplyswords")) {
-            IonboundBeamLeak.clear();
-        }
+        if (mods.isLoaded("lodestone")) LodestoneSoundLeak.clear();
+        if (mods.isLoaded("mowziesmobs")) AnimatorLeak.clear();
+        if (mods.isLoaded("simplyswords")) IonboundBeamLeak.clear();
     }
 }

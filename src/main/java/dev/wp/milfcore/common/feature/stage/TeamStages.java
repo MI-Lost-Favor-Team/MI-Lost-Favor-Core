@@ -38,17 +38,13 @@ public final class TeamStages {
             public void joined(UUID player, UUID from, UUID to) {
                 MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
                 ServerPlayer online = server == null ? null : server.getPlayerList().getPlayer(player);
-                if (online != null) {
-                    reconcile(online);
-                }
+                if (online != null) reconcile(online);
             }
 
             @Override
             public void disbanded(UUID team, Set<UUID> formerMembers) {
                 MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-                if (server != null) {
-                    TeamStageData.get(server).remove(team);
-                }
+                if (server != null) TeamStageData.get(server).remove(team);
             }
         });
     }
@@ -62,19 +58,13 @@ public final class TeamStages {
     }
 
     private static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player && APlayerUtils.isRealPlayer(player)) {
-            reconcile(player);
-        }
+        if (event.getEntity() instanceof ServerPlayer player && APlayerUtils.isRealPlayer(player)) reconcile(player);
     }
 
     private static void share(Player source, Set<String> stages) {
-        if (syncing || !(source instanceof ServerPlayer player) || !APlayerUtils.isRealPlayer(player)) {
-            return;
-        }
+        if (syncing || !(source instanceof ServerPlayer player) || !APlayerUtils.isRealPlayer(player)) return;
         Team team = ServerTeams.teamOf(player);
-        if (team.size() < MIN_SHARED_SIZE) {
-            return;
-        }
+        if (team.size() < MIN_SHARED_SIZE) return;
         Set<String> shared = permanent(stages);
         TeamStageData data = TeamStageData.get(player.server);
         shared.forEach(stage -> data.add(team.id(), stage));
@@ -83,15 +73,9 @@ public final class TeamStages {
 
     private static void reconcile(ServerPlayer player) {
         Team team = ServerTeams.teamOf(player);
-        if (team.size() < MIN_SHARED_SIZE) {
-            return;
-        }
+        if (team.size() < MIN_SHARED_SIZE) return;
         TeamStageData data = TeamStageData.get(player.server);
-        for (UUID member : team.memberIds()) {
-            for (String stage : permanent(AStagesUtils.getStages(AHolder.player(member)))) {
-                data.add(team.id(), stage);
-            }
-        }
+        for (UUID member : team.memberIds()) for (String stage : permanent(AStagesUtils.getStages(AHolder.player(member)))) data.add(team.id(), stage);
         Set<String> missing = new HashSet<>(data.stages(team.id()));
         missing.removeAll(AStagesUtils.getStages(AHolder.player(player)));
         apply(player, missing);
@@ -110,9 +94,7 @@ public final class TeamStages {
     }
 
     private static void apply(ServerPlayer player, Set<String> stages) {
-        if (stages.isEmpty()) {
-            return;
-        }
+        if (stages.isEmpty()) return;
         boolean previous = syncing;
         syncing = true;
         try {

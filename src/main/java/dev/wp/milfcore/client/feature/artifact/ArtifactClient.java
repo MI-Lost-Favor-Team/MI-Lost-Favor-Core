@@ -124,9 +124,7 @@ public final class ArtifactClient {
             attackReleased = true;
             keepFeeding = false;
         }
-        if (minecraft.isPaused()) {
-            return;
-        }
+        if (minecraft.isPaused()) return;
         if (player == null || !isActive(player) || state != State.IDLE && player.getInventory().selected != usedSlot) {
             reset();
             return;
@@ -142,16 +140,12 @@ public final class ArtifactClient {
         stateTicks++;
         switch (state) {
             case IDLE -> {
-                if (keepFeeding && UnknownArtifacts.progress(player.getMainHandItem()) >= expectedProgress) {
-                    useArtifact(player);
-                }
+                if (keepFeeding && UnknownArtifacts.progress(player.getMainHandItem()) >= expectedProgress) useArtifact(player);
             }
             case FEEDING -> tickFeeding(player);
             case REFUSING -> tickRefusing(player);
             case RAISING -> {
-                if (stateTicks >= RAISE_TICKS) {
-                    setState(player, State.MINIGAME);
-                }
+                if (stateTicks >= RAISE_TICKS) setState(player, State.MINIGAME);
             }
             case MINIGAME -> {
                 ArtifactMinigame.tick(player);
@@ -171,24 +165,17 @@ public final class ArtifactClient {
             }
         }
 
-        if (state == State.IDLE || state == State.FEEDING || state == State.REFUSING) {
-            RequiredItemsRenderer.tick(player);
-        } else {
-            RequiredItemsRenderer.clear();
-        }
+        if (state == State.IDLE || state == State.FEEDING || state == State.REFUSING) RequiredItemsRenderer.tick(player);
+        else RequiredItemsRenderer.clear();
     }
 
     @SubscribeEvent
     public static void onInteraction(InputEvent.InteractionKeyMappingTriggered event) {
         LocalPlayer player = Minecraft.getInstance().player;
-        if (player == null || !event.isAttack() || !isActive(player)) {
-            return;
-        }
+        if (player == null || !event.isAttack() || !isActive(player)) return;
         event.setSwingHand(false);
         event.setCanceled(true);
-        if (!attackReleased) {
-            return;
-        }
+        if (!attackReleased) return;
         if (state == State.MINIGAME) {
             attackReleased = false;
             ArtifactMinigame.click(player);
@@ -249,21 +236,14 @@ public final class ArtifactClient {
             HandParticles.itemCrumbs(offeredItem, ArtifactHandRenderer.offeredItemPos(), ArtifactHandRenderer.artifactPos());
             HandParticles.sparks(ArtifactHandRenderer.artifactPos(), RevealStyle.COMMON.color, 6, 0.018F);
         }
-        if (stateTicks < FEED_TICKS) {
-            return;
-        }
+        if (stateTicks < FEED_TICKS) return;
         offeredItem = ItemStack.EMPTY;
-        if (finalItem) {
-            startOpening(player);
-        } else {
-            setState(player, State.IDLE);
-        }
+        if (finalItem) startOpening(player);
+        else setState(player, State.IDLE);
     }
 
     private static void tickRefusing(LocalPlayer player) {
-        if (stateTicks == REFUSE_SHAKE_TICK) {
-            shake(player);
-        }
+        if (stateTicks == REFUSE_SHAKE_TICK) shake(player);
         if (stateTicks >= REFUSE_TICKS) {
             offeredItem = ItemStack.EMPTY;
             setState(player, State.IDLE);
@@ -274,9 +254,7 @@ public final class ArtifactClient {
         if (stateTicks >= OPEN_TICKS && !UnknownArtifacts.is(player.getMainHandItem())) {
             setState(player, State.SHOWING_RELIC);
             playOpeningEffects(player);
-        } else if (stateTicks >= OPEN_TIMEOUT) {
-            setState(player, State.IDLE);
-        }
+        } else if (stateTicks >= OPEN_TIMEOUT) setState(player, State.IDLE);
     }
 
     private static void playOpeningEffects(LocalPlayer player) {
@@ -289,9 +267,7 @@ public final class ArtifactClient {
             player.playSound(SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, 0.5F, 0.9F);
             player.playSound(SoundEvents.FIREWORK_ROCKET_TWINKLE, 0.6F, 1F);
         }
-        if (style == RevealStyle.MYTHIC) {
-            player.playSound(SoundEvents.BELL_BLOCK, 1F, 0.7F);
-        }
+        if (style == RevealStyle.MYTHIC) player.playSound(SoundEvents.BELL_BLOCK, 1F, 0.7F);
     }
 
     private static void setState(LocalPlayer player, State newState) {

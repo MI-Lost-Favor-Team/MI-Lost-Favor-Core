@@ -71,17 +71,11 @@ public abstract class EmiLecternRecipeHandlerMixin {
             }
             List<ItemStack> candidates = new ArrayList<>();
             candidates.add(head.copyWithCount(1));
-            if (!ItemStack.isSameItemSameComponents(chosen, head)) {
-                candidates.add(chosen.copyWithCount(1));
-            }
+            if (!ItemStack.isSameItemSameComponents(chosen, head)) candidates.add(chosen.copyWithCount(1));
             for (EmiStack stack : ingredients.get(i).getEmiStacks()) {
-                if (candidates.size() >= LecternCraftPayload.MAX_CANDIDATES) {
-                    break;
-                }
+                if (candidates.size() >= LecternCraftPayload.MAX_CANDIDATES) break;
                 ItemStack item = stack.getItemStack();
-                if (!item.isEmpty()) {
-                    candidates.add(item.copyWithCount(1));
-                }
+                if (!item.isEmpty()) candidates.add(item.copyWithCount(1));
             }
             inputs.add(candidates);
         }

@@ -17,9 +17,7 @@ public abstract class StorageScreenBaseMixin {
 
     @ModifyVariable(method = "updateDimensionsAndSlotPositions", at = @At("HEAD"), argsOnly = true)
     private int milf$reserveEmiSearchBar(int height) {
-        if (!EmiConfig.enabled || EmiConfig.searchSidebar == SidebarSide.NONE) {
-            return height;
-        }
+        if (!EmiConfig.enabled || EmiConfig.searchSidebar == SidebarSide.NONE) return height;
         return Math.max(height - MILF$EMI_SEARCH_BAR_RESERVE, Math.min(height, MILF$MIN_SCREEN_HEIGHT));
     }
 }

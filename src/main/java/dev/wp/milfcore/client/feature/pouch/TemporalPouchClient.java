@@ -68,21 +68,15 @@ public final class TemporalPouchClient {
     @SubscribeEvent
     public static void onRenderGui(RenderGuiEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player == null || minecraft.options.hideGui || !ClientConfig.TEMPORAL_POUCH_HUD.get()) {
-            return;
-        }
-        if (hudStack.isEmpty()) {
-            return;
-        }
+        if (minecraft.player == null || minecraft.options.hideGui || !ClientConfig.TEMPORAL_POUCH_HUD.get()) return;
+        if (hudStack.isEmpty()) return;
         String time = formatTime(TemporalPouches.storedTimeSeconds(hudStack));
         GuiGraphics graphics = event.getGuiGraphics();
         int screenWidth = minecraft.getWindow().getGuiScaledWidth();
         int screenHeight = minecraft.getWindow().getGuiScaledHeight();
         int x = screenWidth / 2 + 95;
         int width = 18 + minecraft.font.width(time);
-        if (x + width > screenWidth - 2) {
-            x = screenWidth - 2 - width;
-        }
+        if (x + width > screenWidth - 2) x = screenWidth - 2 - width;
         int y = screenHeight - (StorageHudOverlap.coversRightOfHotbar(minecraft.player) ? HUD_Y_RAISED : HUD_Y);
         graphics.renderItem(hudStack, x, y);
         graphics.drawString(minecraft.font, time, x + 18, y + 3, 0xFFFFFFFF, true);
@@ -91,12 +85,8 @@ public final class TemporalPouchClient {
     private static String formatTime(long seconds) {
         long hours = seconds / 3600L;
         long minutes = seconds / 60L;
-        if (hours > 0L) {
-            return String.format(Locale.ROOT, "%dh %dm %ds", hours, minutes % 60L, seconds % 60L);
-        }
-        if (minutes > 0L) {
-            return String.format(Locale.ROOT, "%dm %ds", minutes, seconds % 60L);
-        }
+        if (hours > 0L) return String.format(Locale.ROOT, "%dh %dm %ds", hours, minutes % 60L, seconds % 60L);
+        if (minutes > 0L) return String.format(Locale.ROOT, "%dm %ds", minutes, seconds % 60L);
         return seconds + "s";
     }
 }

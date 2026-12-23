@@ -21,13 +21,9 @@ public final class FilteringOutputIterator implements Iterator<LimitedOutputSlot
 
     @Override
     public boolean hasNext() {
-        if (peeked != null) {
-            return true;
-        }
+        if (peeked != null) return true;
         if (lastReturned != null) {
-            if (!removedLast) {
-                needsFirstVisit = false;
-            }
+            if (!removedLast) needsFirstVisit = false;
             lastReturned = null;
         }
         while (underlying.hasNext()) {
@@ -47,9 +43,7 @@ public final class FilteringOutputIterator implements Iterator<LimitedOutputSlot
 
     @Override
     public LimitedOutputSlot next() {
-        if (!hasNext()) {
-            throw new NoSuchElementException();
-        }
+        if (!hasNext()) throw new NoSuchElementException();
         LimitedOutputSlot slot = peeked;
         peeked = null;
         lastReturned = slot;

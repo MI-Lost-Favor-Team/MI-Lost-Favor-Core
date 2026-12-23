@@ -50,29 +50,21 @@ public class RitualKnifeItem extends SwordItem {
 
     private static void applyFormAttributes(ItemStack stack, KnifeForm form) {
         ItemAttributeModifiers modifiers = stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
-        for (ItemAttributeModifiers.Entry entry : form.attributes().modifiers()) {
-            modifiers = modifiers.withModifierAdded(entry.attribute(), entry.modifier(), entry.slot());
-        }
+        for (ItemAttributeModifiers.Entry entry : form.attributes().modifiers()) modifiers = modifiers.withModifierAdded(entry.attribute(), entry.modifier(), entry.slot());
         stack.set(DataComponents.ATTRIBUTE_MODIFIERS, modifiers);
     }
 
     @Override
     public void verifyComponentsAfterLoad(ItemStack stack) {
         KnifeForm form = form(stack);
-        if (form != KnifeForm.ARTHANA) {
-            applyFormAttributes(stack, form);
-        }
+        if (form != KnifeForm.ARTHANA) applyFormAttributes(stack, form);
     }
 
     @Override
     public float getAttackDamageBonus(Entity target, float damage, DamageSource source) {
         ItemStack weapon = source.getWeaponItem();
-        if (weapon == null || !form(weapon).includes(KnifeForm.ATHAME)) {
-            return 0F;
-        }
-        if (target.getType().is(EntityTypeTags.UNDEAD)) {
-            return form(weapon).includes(KnifeForm.HALLOWED) ? 8F : 4F;
-        }
+        if (weapon == null || !form(weapon).includes(KnifeForm.ATHAME)) return 0F;
+        if (target.getType().is(EntityTypeTags.UNDEAD)) return form(weapon).includes(KnifeForm.HALLOWED) ? 8F : 4F;
         return target instanceof EnderMan || target instanceof Endermite ? damage * 3F : 0F;
     }
 
@@ -80,26 +72,18 @@ public class RitualKnifeItem extends SwordItem {
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         if (attacker instanceof Player player) {
             KnifeForm form = form(stack);
-            if (form.includes(KnifeForm.HALLOWED) && target.isDeadOrDying()) {
-                player.heal(2F);
-            }
-            if (form.includes(KnifeForm.DEFILED) && !(target instanceof Player)) {
-                execute(target, player);
-            }
+            if (form.includes(KnifeForm.HALLOWED) && target.isDeadOrDying()) player.heal(2F);
+            if (form.includes(KnifeForm.DEFILED) && !(target instanceof Player)) execute(target, player);
         }
         return super.hurtEnemy(stack, target, attacker);
     }
 
     private static void execute(LivingEntity target, Player player) {
         float threshold = Math.min(target.getMaxHealth() * 0.2F, 20F);
-        if (target.isDeadOrDying() || target.getHealth() > threshold || player.getHealth() <= EXECUTION_COST) {
-            return;
-        }
+        if (target.isDeadOrDying() || target.getHealth() > threshold || player.getHealth() <= EXECUTION_COST) return;
         target.invulnerableTime = 0;
         target.hurt(player.damageSources().playerAttack(player), 1000F);
-        if (target.isDeadOrDying()) {
-            player.hurt(player.damageSources().magic(), EXECUTION_COST);
-        }
+        if (target.isDeadOrDying()) player.hurt(player.damageSources().magic(), EXECUTION_COST);
     }
 
     @Override
@@ -111,9 +95,7 @@ public class RitualKnifeItem extends SwordItem {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        if (hand == InteractionHand.MAIN_HAND && BloodOffering.holdsVial(player)) {
-            return BloodOffering.start(player, player.getItemInHand(hand));
-        }
+        if (hand == InteractionHand.MAIN_HAND && BloodOffering.holdsVial(player)) return BloodOffering.start(player, player.getItemInHand(hand));
         return super.use(level, player, hand);
     }
 
@@ -129,18 +111,13 @@ public class RitualKnifeItem extends SwordItem {
 
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remainingTicks) {
-        if (!BloodOffering.holdsVial(entity)) {
-            entity.stopUsingItem();
-        } else if (remainingTicks % 8 == 0 && !level.isClientSide()) {
-            level.playSound(null, entity.blockPosition(), SoundEvents.POINTED_DRIPSTONE_DRIP_LAVA_INTO_CAULDRON, SoundSource.PLAYERS, 1F, 0.8F);
-        }
+        if (!BloodOffering.holdsVial(entity)) entity.stopUsingItem();
+        else if (remainingTicks % 8 == 0 && !level.isClientSide()) level.playSound(null, entity.blockPosition(), SoundEvents.POINTED_DRIPSTONE_DRIP_LAVA_INTO_CAULDRON, SoundSource.PLAYERS, 1F, 0.8F);
     }
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        if (entity instanceof ServerPlayer player) {
-            BloodOffering.finish(player, stack);
-        }
+        if (entity instanceof ServerPlayer player) BloodOffering.finish(player, stack);
         return stack;
     }
 
@@ -162,10 +139,6 @@ public class RitualKnifeItem extends SwordItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         KnifeForm current = form(stack);
-        for (KnifeForm form : KnifeForm.values()) {
-            if (current.includes(form)) {
-                tooltip.add(Component.translatable(getDescriptionId() + "." + form.getSerializedName() + ".power").withStyle(ChatFormatting.GRAY));
-            }
-        }
+        for (KnifeForm form : KnifeForm.values()) if (current.includes(form)) tooltip.add(Component.translatable(getDescriptionId() + "." + form.getSerializedName() + ".power").withStyle(ChatFormatting.GRAY));
     }
 }

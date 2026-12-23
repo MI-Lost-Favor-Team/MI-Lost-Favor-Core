@@ -23,17 +23,11 @@ public final class RoutingPass {
     }
 
     public static <F extends IRoutingFilter> void run(MasterRoutingNodeBlockEntity master, RoutingChannel<F> channel, Level level, List<BlockPos> inputNodes, List<BlockPos> outputNodes) {
-        if (inputNodes.isEmpty() || outputNodes.isEmpty()) {
-            return;
-        }
+        if (inputNodes.isEmpty() || outputNodes.isEmpty()) return;
         Map<Integer, List<Entry<F>>> inputMap = collect(master, channel, level, inputNodes, true);
-        if (inputMap.isEmpty()) {
-            return;
-        }
+        if (inputMap.isEmpty()) return;
         Map<Integer, List<Entry<F>>> outputMap = collect(master, channel, level, outputNodes, false);
-        if (outputMap.isEmpty()) {
-            return;
-        }
+        if (outputMap.isEmpty()) return;
         int maxTransfer = channel.getMaxTransfer(master);
         for (List<Entry<F>> outputEntries : outputMap.values()) {
             for (Entry<F> outEntry : outputEntries) {
@@ -41,9 +35,7 @@ public final class RoutingPass {
                     for (Entry<F> inEntry : inputEntries) {
                         if (!isSameTarget(inEntry.filter(), outEntry.filter())) {
                             maxTransfer -= channel.transfer(inEntry.filter(), outEntry.filter(), maxTransfer);
-                            if (maxTransfer <= 0) {
-                                return;
-                            }
+                            if (maxTransfer <= 0) return;
                         }
                     }
                 }
@@ -54,21 +46,13 @@ public final class RoutingPass {
     private static <F extends IRoutingFilter> Map<Integer, List<Entry<F>>> collect(MasterRoutingNodeBlockEntity master, RoutingChannel<F> channel, Level level, List<BlockPos> nodes, boolean input) {
         Map<Integer, List<Entry<F>>> map = new TreeMap<>();
         for (BlockPos pos : nodes) {
-            if (!level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) {
-                continue;
-            }
+            if (!level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) continue;
             BlockEntity tile = level.getBlockEntity(pos);
-            if (tile == null || !master.isConnectedViaGraph(pos)) {
-                continue;
-            }
+            if (tile == null || !master.isConnectedViaGraph(pos)) continue;
             for (Direction facing : DIRECTIONS) {
-                if (!channel.isConnectedOnSide(tile, facing) || !(input ? channel.isInputSide(tile, facing) : channel.isOutputSide(tile, facing))) {
-                    continue;
-                }
+                if (!channel.isConnectedOnSide(tile, facing) || !(input ? channel.isInputSide(tile, facing) : channel.isOutputSide(tile, facing))) continue;
                 F filter = input ? channel.getInputFilter(tile, facing) : channel.getOutputFilter(tile, facing);
-                if (filter != null) {
-                    map.computeIfAbsent(10 - channel.getPriority(tile, facing), k -> new ArrayList<>()).add(new Entry<>(pos, filter));
-                }
+                if (filter != null) map.computeIfAbsent(10 - channel.getPriority(tile, facing), k -> new ArrayList<>()).add(new Entry<>(pos, filter));
             }
         }
         return map;

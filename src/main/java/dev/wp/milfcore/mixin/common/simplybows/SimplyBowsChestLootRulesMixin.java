@@ -17,9 +17,7 @@ import java.util.List;
 public abstract class SimplyBowsChestLootRulesMixin {
     @ModifyReturnValue(method = "createPoolsForChestTable", at = @At("RETURN"), remap = false)
     private static List<LootPool.Builder> milf$collapseSimplyBowsPools(List<LootPool.Builder> pools) {
-        for (LootPool.Builder pool : pools) {
-            InjectedLootPools.collapse(pool, BowLootPools::tag);
-        }
+        for (LootPool.Builder pool : pools) InjectedLootPools.collapse(pool, BowLootPools::tag);
         return pools;
     }
 }

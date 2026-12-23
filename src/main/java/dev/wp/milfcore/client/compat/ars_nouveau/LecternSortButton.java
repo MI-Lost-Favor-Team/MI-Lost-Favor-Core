@@ -23,8 +23,6 @@ public class LecternSortButton extends StorageSettingsButton {
             this.isHovered = mouseX >= this.getX() && mouseY >= this.getY()
                     && mouseX < this.getX() + this.width && mouseY < this.getY() + this.height;
             graphics.blit(CREATIVE_ICON, this.getX(), this.getY(), 0, 0, this.width, this.height, this.width, this.height);
-        } else {
-            super.renderWidget(graphics, mouseX, mouseY, partialTick);
-        }
+        } else super.renderWidget(graphics, mouseX, mouseY, partialTick);
     }
 }

@@ -14,8 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ShowcaseEntitiesMixin {
     @Inject(method = "isDisplay", at = @At("HEAD"), cancellable = true, remap = false)
     private static void milf$untaggedUnnamedIsNoDisplay(Entity entity, CallbackInfoReturnable<Boolean> cir) {
-        if (entity.getCustomName() == null && ((EntityTagsAccessor) entity).milf$tags().isEmpty()) {
-            cir.setReturnValue(false);
-        }
+        if (entity.getCustomName() == null && ((EntityTagsAccessor) entity).milf$tags().isEmpty()) cir.setReturnValue(false);
     }
 }

@@ -15,8 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ServerEventHandlerMixin {
     @Inject(method = "onLivingDeath", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$deferToEnigmaticDeath(LivingDeathEvent event, CallbackInfo ci) {
-        if (!EnigmaticGraves.isDispatching()) {
-            ci.cancel();
-        }
+        if (!EnigmaticGraves.isDispatching()) ci.cancel();
     }
 }

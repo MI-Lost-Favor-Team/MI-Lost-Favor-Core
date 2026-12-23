@@ -22,14 +22,10 @@ public final class TemporalPouches {
         ICurioStacksHandler stacks = CuriosApi.getCuriosInventory(player)
                 .flatMap(curios -> curios.getStacksHandler(SLOT))
                 .orElse(null);
-        if (stacks == null) {
-            return ItemStack.EMPTY;
-        }
+        if (stacks == null) return ItemStack.EMPTY;
         for (int i = 0; i < stacks.getSlots(); i++) {
             ItemStack stack = stacks.getStacks().getStackInSlot(i);
-            if (stack.is(SLOT_ITEMS)) {
-                return stack;
-            }
+            if (stack.is(SLOT_ITEMS)) return stack;
         }
         return ItemStack.EMPTY;
     }

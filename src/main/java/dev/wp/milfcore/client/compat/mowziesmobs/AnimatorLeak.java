@@ -26,8 +26,6 @@ public final class AnimatorLeak {
         synchronized (ANIMATORS) {
             snapshot = new ArrayList<>(ANIMATORS);
         }
-        for (MMModelAnimator animator : snapshot) {
-            ((MMModelAnimatorAccessor) animator).milf$setEntity(null);
-        }
+        for (MMModelAnimator animator : snapshot) ((MMModelAnimatorAccessor) animator).milf$setEntity(null);
     }
 }

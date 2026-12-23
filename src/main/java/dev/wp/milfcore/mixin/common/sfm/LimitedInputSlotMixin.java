@@ -43,9 +43,7 @@ public abstract class LimitedInputSlotMixin {
             )
     )
     private int milf$cacheSlots(ResourceType type, Object handler, Operation<Integer> original) {
-        if (milf$slots < 0) {
-            milf$slots = original.call(type, handler);
-        }
+        if (milf$slots < 0) milf$slots = original.call(type, handler);
         return milf$slots;
     }
 
@@ -59,9 +57,7 @@ public abstract class LimitedInputSlotMixin {
     )
     private boolean milf$cacheMatch(IInputResourceTracker tracker, Object stack, Operation<Boolean> original) {
         int cached = milf$matchMemo.lookup(stack);
-        if (cached >= 0) {
-            return cached == 1;
-        }
+        if (cached >= 0) return cached == 1;
         boolean value = original.call(tracker, stack);
         milf$matchMemo.store(stack, value);
         return value;

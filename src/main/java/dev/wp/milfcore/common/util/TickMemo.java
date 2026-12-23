@@ -16,14 +16,10 @@ public final class TickMemo<T> implements Supplier<T> {
     @Override
     public T get() {
         TickScope.State state = TickScope.state();
-        if (state.epoch == 0) {
-            return delegate.get();
-        }
+        if (state.epoch == 0) return delegate.get();
         long current = state.epoch;
         Entry<T> cached = entry;
-        if (cached != null && cached.epoch() == current) {
-            return cached.value();
-        }
+        if (cached != null && cached.epoch() == current) return cached.value();
         T value = delegate.get();
         entry = new Entry<>(current, value);
         return value;

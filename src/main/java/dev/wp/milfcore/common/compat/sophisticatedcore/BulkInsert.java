@@ -33,9 +33,7 @@ public final class BulkInsert {
         Object inner = handler instanceof CachedFailedInsertInventoryHandler<?> wrapper
                 ? ((CachedFailedInsertInventoryHandlerAccessor) wrapper).milf$wrapped().get()
                 : handler;
-        if (inner instanceof ITrackedContentsItemHandler || inner instanceof ControllerBlockEntityBase) {
-            return (IItemHandlerSimpleInserter) inner;
-        }
+        if (inner instanceof ITrackedContentsItemHandler || inner instanceof ControllerBlockEntityBase) return (IItemHandlerSimpleInserter) inner;
         return null;
     }
 
@@ -44,9 +42,7 @@ public final class BulkInsert {
         while (!remaining.isEmpty()) {
             int before = remaining.getCount();
             remaining = target.insertItem(remaining, false);
-            if (remaining.getCount() == before) {
-                return remaining;
-            }
+            if (remaining.getCount() == before) return remaining;
         }
         return ItemStack.EMPTY;
     }

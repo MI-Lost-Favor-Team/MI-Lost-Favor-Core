@@ -30,12 +30,8 @@ public abstract class SealedItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!stack.has(MILFDataComponents.SEALED_CHOICE)) {
-            return InteractionResultHolder.pass(stack);
-        }
-        if (player instanceof ServerPlayer serverPlayer) {
-            onUse(serverPlayer, stack);
-        }
+        if (!stack.has(MILFDataComponents.SEALED_CHOICE)) return InteractionResultHolder.pass(stack);
+        if (player instanceof ServerPlayer serverPlayer) onUse(serverPlayer, stack);
         return InteractionResultHolder.consume(stack);
     }
 
@@ -50,13 +46,10 @@ public abstract class SealedItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         SealedChoice choice = stack.get(MILFDataComponents.SEALED_CHOICE);
-        if (choice == null) {
-            return;
-        }
+        if (choice == null) return;
         tooltip.add(Component.translatable(getDescriptionId() + ".tooltip").withStyle(ChatFormatting.GRAY));
-        if (choice.paid()) {
-            tooltip.add(Component.translatable(getDescriptionId() + ".paid").withStyle(ChatFormatting.GREEN));
-        } else if (context.level() != null) {
+        if (choice.paid()) tooltip.add(Component.translatable(getDescriptionId() + ".paid").withStyle(ChatFormatting.GREEN));
+        else if (context.level() != null) {
             UnsealingRecipe.find(context.level().getRecipeManager(), unsealingTarget(stack)).ifPresent(recipe ->
                     tooltip.add(Component.translatable(getDescriptionId() + ".cost", recipe.describeCost()).withStyle(ChatFormatting.GRAY)));
         }

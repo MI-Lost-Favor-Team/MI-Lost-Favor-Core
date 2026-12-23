@@ -37,29 +37,21 @@ public final class RoutingReach {
         queue.enqueue(masterKey);
         while (!queue.isEmpty()) {
             LongArrayList list = predecessors.get(queue.dequeueLong());
-            if (list == null) {
-                continue;
-            }
+            if (list == null) continue;
             for (int i = 0, size = list.size(); i < size; i++) {
                 long from = list.getLong(i);
-                if (reach.contains(from) || blocked.contains(from)) {
-                    continue;
-                }
+                if (reach.contains(from) || blocked.contains(from)) continue;
                 if (expands(level, BlockPos.of(from))) {
                     reach.add(from);
                     queue.enqueue(from);
-                } else {
-                    blocked.add(from);
-                }
+                } else blocked.add(from);
             }
         }
         return reach;
     }
 
     private static boolean expands(Level level, BlockPos pos) {
-        if (level == null || !level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) {
-            return true;
-        }
+        if (level == null || !level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) return true;
         return !(level.getBlockEntity(pos) instanceof IRoutingNode node) || node.isConnectionEnabled(pos);
     }
 }

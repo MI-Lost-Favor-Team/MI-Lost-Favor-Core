@@ -25,12 +25,8 @@ public final class BloodOffering {
     }
 
     static InteractionResultHolder<ItemStack> start(Player player, ItemStack knife) {
-        if (!RitualKnifeItem.form(knife).hasChosenPath()) {
-            return refuse(player, knife, "undecided");
-        }
-        if (player.getHealth() <= BLOOD_COST) {
-            return refuse(player, knife, "too_weak");
-        }
+        if (!RitualKnifeItem.form(knife).hasChosenPath()) return refuse(player, knife, "undecided");
+        if (player.getHealth() <= BLOOD_COST) return refuse(player, knife, "too_weak");
         player.startUsingItem(InteractionHand.MAIN_HAND);
         return InteractionResultHolder.consume(knife);
     }

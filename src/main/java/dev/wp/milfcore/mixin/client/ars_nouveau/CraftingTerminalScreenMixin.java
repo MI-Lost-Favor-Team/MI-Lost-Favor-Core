@@ -123,9 +123,7 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
         this.searchField.setY(this.topPos - this.milf$extraRows * MILF_ROW_HEIGHT + 6);
         this.milf$applyGridLayout();
         this.milf$layoutSlider();
-        if (ClientConfig.ARS_LECTERN_DISABLE_SEARCH_AUTOFOCUS.get()) {
-            this.setFocused(null);
-        }
+        if (ClientConfig.ARS_LECTERN_DISABLE_SEARCH_AUTOFOCUS.get()) this.setFocused(null);
     }
 
     @Inject(method = "init", at = @At("TAIL"))
@@ -145,9 +143,7 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
             case CreativeTabComparator.TYPE -> new CreativeTabComparator(reversed);
             default -> StoredItemStack.SortingTypes.AMOUNT.create(reversed);
         };
-        if (this.milf$sortButton != null) {
-            this.milf$sortButton.state = next;
-        }
+        if (this.milf$sortButton != null) this.milf$sortButton.state = next;
         this.buttonSortingType.state = next;
         this.syncSortSettings();
         this.refreshItemList = true;
@@ -160,9 +156,7 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
             this.buttonSortingType.state = CreativeTabComparator.TYPE;
             this.refreshItemList = true;
         }
-        if (this.milf$sortButton != null) {
-            this.milf$sortButton.state = this.comparator.type();
-        }
+        if (this.milf$sortButton != null) this.milf$sortButton.state = this.comparator.type();
     }
 
     @ModifyVariable(method = "init", at = @At("STORE"), name = "recipeButtonY")
@@ -194,9 +188,7 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
 
     @Unique
     private void milf$renderScrollGroove(GuiGraphics graphics, ResourceLocation texture) {
-        if (this.milf$extraRows <= 0) {
-            return;
-        }
+        if (this.milf$extraRows <= 0) return;
         int firstRowY = MILF_HEADER_HEIGHT - this.milf$extraRows * MILF_ROW_HEIGHT;
         int top = this.topPos + firstRowY - 7;
         int height = this.milf$visibleRows() * MILF_ROW_HEIGHT + 7;
@@ -246,16 +238,12 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
 
     @Inject(method = "renderBg", at = @At("TAIL"))
     private void milf$renderExtraRows(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY, CallbackInfo ci) {
-        if (this.milf$extraRows <= 0) {
-            return;
-        }
+        if (this.milf$extraRows <= 0) return;
         ResourceLocation texture = this.expanded ? MILF_GUI_EXPANDED : MILF_GUI;
         int firstRowY = MILF_HEADER_HEIGHT - this.milf$extraRows * MILF_ROW_HEIGHT;
         int stripTop = this.topPos + firstRowY - MILF_HEADER_HEIGHT;
         graphics.blit(texture, this.leftPos, stripTop, 0, 0, this.imageWidth, MILF_HEADER_HEIGHT);
-        for (int row = 0; row < this.milf$extraRows; row++) {
-            graphics.blit(MILF_GUI_EXPANDED, this.leftPos, this.topPos + firstRowY + row * MILF_ROW_HEIGHT, 0, MILF_PLAIN_ROW_V, this.imageWidth, MILF_ROW_HEIGHT);
-        }
+        for (int row = 0; row < this.milf$extraRows; row++) graphics.blit(MILF_GUI_EXPANDED, this.leftPos, this.topPos + firstRowY + row * MILF_ROW_HEIGHT, 0, MILF_PLAIN_ROW_V, this.imageWidth, MILF_ROW_HEIGHT);
         this.milf$renderScrollGroove(graphics, texture);
         DocClientUtils.blit(graphics, DocAssets.STORAGE_SEARCH_PAPER, this.leftPos + 102, stripTop + 3);
     }
@@ -286,16 +274,12 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
             cancellable = true
     )
     private void milf$keepKeysOutOfSearch(int keyCode, int scanCode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
-        if (this.searchField.isFocused()) {
-            return;
-        }
+        if (this.searchField.isFocused()) return;
         boolean inventoryKey = this.minecraft.options.keyInventory.isActiveAndMatches(InputConstants.getKey(keyCode, scanCode));
         if (inventoryKey && ClientConfig.ARS_LECTERN_CLOSE_ON_INVENTORY_KEY.get()) {
             this.onClose();
             cir.setReturnValue(true);
-        } else if (ClientConfig.ARS_LECTERN_DISABLE_SEARCH_AUTOFOCUS.get()) {
-            cir.setReturnValue(!inventoryKey && super.keyPressed(keyCode, scanCode, modifiers));
-        }
+        } else if (ClientConfig.ARS_LECTERN_DISABLE_SEARCH_AUTOFOCUS.get()) cir.setReturnValue(!inventoryKey && super.keyPressed(keyCode, scanCode, modifiers));
     }
 
     @Inject(
@@ -304,8 +288,6 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
             cancellable = true
     )
     private void milf$keepTypingOutOfSearch(char codePoint, int modifiers, CallbackInfoReturnable<Boolean> cir) {
-        if (ClientConfig.ARS_LECTERN_DISABLE_SEARCH_AUTOFOCUS.get() && !this.searchField.isFocused()) {
-            cir.setReturnValue(false);
-        }
+        if (ClientConfig.ARS_LECTERN_DISABLE_SEARCH_AUTOFOCUS.get() && !this.searchField.isFocused()) cir.setReturnValue(false);
     }
 }

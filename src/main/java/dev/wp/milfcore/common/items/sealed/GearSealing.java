@@ -47,13 +47,9 @@ public final class GearSealing {
     }
 
     public static void sealLoot(ObjectArrayList<ItemStack> loot, LootContext context) {
-        if (loot.stream().noneMatch(GearSealing::hasAffixes)) {
-            return;
-        }
+        if (loot.stream().noneMatch(GearSealing::hasAffixes)) return;
         GenContext genContext = GenContext.forLoot(context);
-        if (genContext != null) {
-            loot.replaceAll(stack -> hasAffixes(stack) ? seal(stack, genContext, context) : stack);
-        }
+        if (genContext != null) loot.replaceAll(stack -> hasAffixes(stack) ? seal(stack, genContext, context) : stack);
     }
 
     private static boolean hasAffixes(ItemStack stack) {
@@ -64,14 +60,10 @@ public final class GearSealing {
         MinecraftServer server = context.getLevel().getServer();
         DynamicHolder<LootRarity> rarity = AffixHelper.getRarity(found);
         GearGroup group = GROUPS.get(LootCategory.forItem(found));
-        if (group == null || !rarity.isBound() || UnsealingRecipe.find(server.getRecipeManager(), rarity.getId()).isEmpty()) {
-            return found;
-        }
+        if (group == null || !rarity.isBound() || UnsealingRecipe.find(server.getRecipeManager(), rarity.getId()).isEmpty()) return found;
 
         List<ItemStack> options = rollOptions(found, group, rarity.get(), genContext, context);
-        if (options.size() < SealedChoice.OPTION_COUNT) {
-            return found;
-        }
+        if (options.size() < SealedChoice.OPTION_COUNT) return found;
         ItemStack sealed = new ItemStack(MILFItems.SEALED_GEAR.get());
         AffixHelper.setRarity(sealed, rarity.get());
         sealed.set(MILFDataComponents.SEALED_CHOICE, SealedChoice.close(server, group.id(), options));
@@ -88,16 +80,11 @@ public final class GearSealing {
 
         while (options.size() < SealedChoice.OPTION_COUNT) {
             AffixLootEntry entry = pick(genContext, suitable.and(candidate -> !used.contains(candidate.stack().getItem())));
-            if (entry == null) {
-                entry = pick(genContext, suitable);
-            }
-            if (entry == null) {
-                break;
-            }
+            if (entry == null) entry = pick(genContext, suitable);
+            if (entry == null) break;
             ItemStack option = LootController.createLootItem(entry.stack(), entry.getType(), rarity, genContext);
-            if (isRestricted(option, context)) {
-                restricted.add(entry.stack().getItem());
-            } else {
+            if (isRestricted(option, context)) restricted.add(entry.stack().getItem());
+            else {
                 used.add(option.getItem());
                 options.add(option);
             }

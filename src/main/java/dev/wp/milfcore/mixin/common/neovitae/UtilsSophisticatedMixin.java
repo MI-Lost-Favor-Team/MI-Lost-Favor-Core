@@ -22,12 +22,8 @@ public abstract class UtilsSophisticatedMixin {
             remap = false
     )
     private static void milf$bulkInsert(ItemStack stack, IItemHandler handler, boolean doCleanly, CallbackInfoReturnable<ItemStack> cir) {
-        if (stack.isEmpty()) {
-            return;
-        }
+        if (stack.isEmpty()) return;
         IItemHandlerSimpleInserter target = BulkInsert.target(handler);
-        if (target != null) {
-            cir.setReturnValue(BulkInsert.insert(target, stack));
-        }
+        if (target != null) cir.setReturnValue(BulkInsert.insert(target, stack));
     }
 }

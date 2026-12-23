@@ -22,9 +22,7 @@ public record SealedChosenPayload(int option) implements CustomPacketPayload {
 
     public static IPayloadHandler<SealedChosenPayload> getPayloadHandler() {
         return (payload, context) -> {
-            if (context.player() instanceof ServerPlayer player && !player.isSpectator()) {
-                Unsealing.choose(player, payload.option());
-            }
+            if (context.player() instanceof ServerPlayer player && !player.isSpectator()) Unsealing.choose(player, payload.option());
         };
     }
 }

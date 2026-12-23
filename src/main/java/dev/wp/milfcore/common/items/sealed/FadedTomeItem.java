@@ -32,12 +32,8 @@ public class FadedTomeItem extends SealedItem {
 
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
-        if (!stack.has(MILFDataComponents.SEALED_CHOICE) || !context.getLevel().getBlockState(context.getClickedPos()).is(RESTORING_BLOCKS)) {
-            return InteractionResult.PASS;
-        }
-        if (context.getPlayer() instanceof ServerPlayer player) {
-            Unsealing.open(player, stack);
-        }
+        if (!stack.has(MILFDataComponents.SEALED_CHOICE) || !context.getLevel().getBlockState(context.getClickedPos()).is(RESTORING_BLOCKS)) return InteractionResult.PASS;
+        if (context.getPlayer() instanceof ServerPlayer player) Unsealing.open(player, stack);
         return InteractionResult.CONSUME;
     }
 

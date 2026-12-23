@@ -36,17 +36,13 @@ public final class TomeSealing {
     private static ItemStack seal(ItemStack book, LootContext context) {
         MinecraftServer server = context.getLevel().getServer();
         ItemEnchantments found = book.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
-        if (found.isEmpty() || UnsealingRecipe.find(server.getRecipeManager(), FadedTomeItem.UNSEALING_TARGET).isEmpty()) {
-            return book;
-        }
+        if (found.isEmpty() || UnsealingRecipe.find(server.getRecipeManager(), FadedTomeItem.UNSEALING_TARGET).isEmpty()) return book;
 
         List<Holder<Enchantment>> kept = shuffleAllowed(found.keySet().stream(), context);
         List<Holder<Enchantment>> random = shuffleAllowed(server.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
                 .getOrCreateTag(EnchantmentTags.ON_RANDOM_LOOT).stream()
                 .filter(enchantment -> !enchantment.is(EnchantmentTags.CURSE) && !kept.contains(enchantment)), context);
-        if (kept.size() + random.size() < SealedChoice.OPTION_COUNT) {
-            return book;
-        }
+        if (kept.size() + random.size() < SealedChoice.OPTION_COUNT) return book;
 
         String theme = theme(kept.isEmpty() ? random.getFirst() : kept.getFirst());
         Set<Holder<Enchantment>> picked = new LinkedHashSet<>(kept);

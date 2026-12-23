@@ -59,16 +59,11 @@ public final class ArtifactHandRenderer {
         LocalPlayer player = Minecraft.getInstance().player;
         boolean mainHand = event.getHand() == InteractionHand.MAIN_HAND;
         boolean switchingFromArtifact = mainHand && UnknownArtifacts.is(event.getItemStack());
-        if (player == null || !ArtifactClient.isActive(player) && !switchingFromArtifact) {
-            return;
-        }
+        if (player == null || !ArtifactClient.isActive(player) && !switchingFromArtifact) return;
         event.setCanceled(true);
         float side = (player.getMainArm() == HumanoidArm.RIGHT) == mainHand ? 1F : -1F;
-        if (mainHand) {
-            renderMainHand(event, player, side);
-        } else {
-            renderOffHand(event, player, side);
-        }
+        if (mainHand) renderMainHand(event, player, side);
+        else renderOffHand(event, player, side);
     }
 
     private static void renderMainHand(RenderHandEvent event, LocalPlayer player, float side) {
@@ -83,11 +78,8 @@ public final class ArtifactHandRenderer {
         artifactPos.set(MAIN_HAND).mul(side, 1F, 1F).add(0F, ARTIFACT_SIZE / 2F + 0.03F + bob, 0F)
                 .lerp(RAISED_ARTIFACT, raised)
                 .sub(0F, lowered, 0F);
-        if (ArtifactClient.state() == State.SHOWING_RELIC) {
-            renderRelic(event, player);
-        } else {
-            renderArtifact(event, player);
-        }
+        if (ArtifactClient.state() == State.SHOWING_RELIC) renderRelic(event, player);
+        else renderArtifact(event, player);
         HandParticles.render(event.getPoseStack(), event.getMultiBufferSource(), partialTick);
         RequiredItemsRenderer.render(event.getPoseStack(), event.getMultiBufferSource(), artifactPos, side, partialTick);
     }
@@ -133,22 +125,15 @@ public final class ArtifactHandRenderer {
         float shake = Mth.square(ArtifactClient.shakeAmount(partialTick)) * Mth.sin(time * 2.8F);
         float flash = ArtifactClient.flashAmount(partialTick);
         float size = ARTIFACT_SIZE * (1F + 0.1F * openProgress);
-        if (ArtifactClient.state() == State.MINIGAME) {
-            flash = Math.max(flash, ArtifactMinigame.pulse(partialTick));
-        } else if (ArtifactClient.state() == State.OPENING) {
-            size *= 1F - 0.2F * ArtifactClient.stateProgress(partialTick);
-        }
+        if (ArtifactClient.state() == State.MINIGAME) flash = Math.max(flash, ArtifactMinigame.pulse(partialTick));
+        else if (ArtifactClient.state() == State.OPENING) size *= 1F - 0.2F * ArtifactClient.stateProgress(partialTick);
         size *= 1F + 0.18F * flash;
 
         Vector3f pos = artifactPos().add(shake * 0.045F, 0F, 0F);
-        if (openProgress > 0F) {
-            renderRays(event, pos, time, openProgress, 0.6F * openProgress + 0.3F * flash);
-        }
+        if (openProgress > 0F) renderRays(event, pos, time, openProgress, 0.6F * openProgress + 0.3F * flash);
 
         ItemStack stack = UnknownArtifacts.is(event.getItemStack()) ? event.getItemStack() : player.getMainHandItem();
-        if (ArtifactClient.state() == State.OPENING) {
-            stack = ArtifactClient.openedArtifact();
-        }
+        if (ArtifactClient.state() == State.OPENING) stack = ArtifactClient.openedArtifact();
         int blockLight = Math.max(LightTexture.block(event.getPackedLight()), (int) (15F * Math.max(openProgress, flash)));
 
         PoseStack poseStack = event.getPoseStack();
@@ -156,9 +141,7 @@ public final class ArtifactHandRenderer {
         applyItemTransform(poseStack, pos, size);
         poseStack.mulPose(Axis.ZP.rotationDegrees(shake * 14F));
         renderItem(event, player, stack, LightTexture.pack(blockLight, LightTexture.sky(event.getPackedLight())));
-        if (openProgress > 0F && ArtifactMinigame.progress() > 0F) {
-            renderCracks(event);
-        }
+        if (openProgress > 0F && ArtifactMinigame.progress() > 0F) renderCracks(event);
         poseStack.popPose();
     }
 
@@ -213,9 +196,7 @@ public final class ArtifactHandRenderer {
     }
 
     private static void renderArm(RenderHandEvent event, LocalPlayer player, Vector3f hand, float side) {
-        if (player.isInvisible() || !(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player) instanceof PlayerRenderer renderer)) {
-            return;
-        }
+        if (player.isInvisible() || !(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player) instanceof PlayerRenderer renderer)) return;
         PoseStack poseStack = event.getPoseStack();
         poseStack.pushPose();
         poseStack.translate(hand.x(), hand.y(), hand.z());
@@ -224,11 +205,8 @@ public final class ArtifactHandRenderer {
         poseStack.mulPose(Axis.XP.rotationDegrees(19F));
         poseStack.scale(ARM_SCALE, ARM_SCALE, ARM_SCALE);
         poseStack.translate(side * 4F / 16F, -10F / 16F, 0F);
-        if (side > 0F) {
-            renderer.renderRightHand(poseStack, event.getMultiBufferSource(), event.getPackedLight(), player);
-        } else {
-            renderer.renderLeftHand(poseStack, event.getMultiBufferSource(), event.getPackedLight(), player);
-        }
+        if (side > 0F) renderer.renderRightHand(poseStack, event.getMultiBufferSource(), event.getPackedLight(), player);
+        else renderer.renderLeftHand(poseStack, event.getMultiBufferSource(), event.getPackedLight(), player);
         poseStack.popPose();
     }
 
@@ -256,9 +234,7 @@ public final class ArtifactHandRenderer {
     }
 
     private static float loweredAmount(float partialTick) {
-        if (ArtifactClient.state() != State.SHOWING_RELIC) {
-            return 0F;
-        }
+        if (ArtifactClient.state() != State.SHOWING_RELIC) return 0F;
         return 0.9F * Mth.square(Mth.clampedMap(ArtifactClient.stateProgress(partialTick), 0.8F, 1F, 0F, 1F));
     }
 

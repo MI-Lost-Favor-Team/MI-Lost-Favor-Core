@@ -21,9 +21,7 @@ public record ArtifactFeedPayload() implements CustomPacketPayload {
 
     public static IPayloadHandler<ArtifactFeedPayload> getPayloadHandler() {
         return (payload, context) -> {
-            if (context.player() instanceof ServerPlayer player && !player.isSpectator()) {
-                ArtifactIdentification.feed(player);
-            }
+            if (context.player() instanceof ServerPlayer player && !player.isSpectator()) ArtifactIdentification.feed(player);
         };
     }
 }

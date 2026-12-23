@@ -25,18 +25,14 @@ public final class SfmBulkTargets {
         Set<BlockPos> inputPositions = new HashSet<>();
         for (LimitedInputSlot slot : inputs) {
             IItemHandlerSimpleInserter target = BulkInsert.cachedTarget(unwrapped, slot.handler);
-            if (target != null) {
-                inputTargets.add(target);
-            }
+            if (target != null) inputTargets.add(target);
             inputPositions.add(slot.pos);
         }
         Map<Object, BulkTarget> states = new IdentityHashMap<>();
         boolean any = false;
         for (LimitedOutputSlot slot : outputs) {
             IItemHandlerSimpleInserter target = BulkInsert.cachedTarget(unwrapped, slot.handler);
-            if (target == null || inputTargets.contains(target) || linkedToInput(target, inputPositions)) {
-                continue;
-            }
+            if (target == null || inputTargets.contains(target) || linkedToInput(target, inputPositions)) continue;
             ((BulkOutputSlot) slot).milf$setBulk(states.computeIfAbsent(target, t -> new BulkTarget((IItemHandlerSimpleInserter) t, true)));
             any = true;
         }
@@ -44,14 +40,8 @@ public final class SfmBulkTargets {
     }
 
     private static boolean linkedToInput(IItemHandlerSimpleInserter target, Set<BlockPos> inputPositions) {
-        if (!(target instanceof ControllerBlockEntityBase controller)) {
-            return false;
-        }
-        for (BlockPos pos : inputPositions) {
-            if (controller.isStorageConnected(pos)) {
-                return true;
-            }
-        }
+        if (!(target instanceof ControllerBlockEntityBase controller)) return false;
+        for (BlockPos pos : inputPositions) if (controller.isStorageConnected(pos)) return true;
         return false;
     }
 }

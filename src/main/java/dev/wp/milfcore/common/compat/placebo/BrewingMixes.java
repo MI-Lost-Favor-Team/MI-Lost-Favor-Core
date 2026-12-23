@@ -19,11 +19,8 @@ public final class BrewingMixes {
         for (JsonMix<?> value : values) {
             List<Object> target = value.type() == JsonMix.Type.POTION ? potion : container;
             Object mix = value.mix();
-            if (add) {
-                target.add(mix);
-            } else {
-                target.remove(mix);
-            }
+            if (add) target.add(mix);
+            else target.remove(mix);
         }
         access.milf$setPotionMixes(List.copyOf(potion));
         access.milf$setContainerMixes(List.copyOf(container));

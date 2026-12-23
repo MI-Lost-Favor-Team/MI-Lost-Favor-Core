@@ -21,9 +21,7 @@ public abstract class TouchSpellMixin {
     @ModifyReturnValue(method = "touchResult", at = @At("RETURN"))
     private ItemStack milf$rebirthKnife(ItemStack result, ItemStack touched, Player player) {
         ItemStack reborn = KnifeRebirth.reborn(touched, result);
-        if (reborn.getItem() instanceof RitualKnifeItem && reborn != touched) {
-            player.level().playSound(null, player.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 1F, 0.7F);
-        }
+        if (reborn.getItem() instanceof RitualKnifeItem && reborn != touched) player.level().playSound(null, player.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 1F, 0.7F);
         return reborn;
     }
 }

@@ -18,12 +18,8 @@ public final class TomeBooks {
     }
 
     public static boolean isBook(ItemStack stack) {
-        if (stack.isEmpty()) {
-            return false;
-        }
-        if (stack.is(TAG)) {
-            return true;
-        }
+        if (stack.isEmpty()) return false;
+        if (stack.is(TAG)) return true;
         Item item = stack.getItem();
         return PATCHOULI && PatchouliBooks.isBookItem(item) || MODONOMICON && ModonomiconBooks.isBookItem(item);
     }

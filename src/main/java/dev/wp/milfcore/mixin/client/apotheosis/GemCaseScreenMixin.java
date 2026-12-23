@@ -15,8 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GemCaseScreenMixin {
     @Inject(method = "init", at = @At("TAIL"))
     private void milf$skipSearchAutofocus(CallbackInfo ci) {
-        if (ClientConfig.APOTHIC_SEARCH_DISABLE_AUTOFOCUS.get()) {
-            ((Screen) (Object) this).setFocused(null);
-        }
+        if (ClientConfig.APOTHIC_SEARCH_DISABLE_AUTOFOCUS.get()) ((Screen) (Object) this).setFocused(null);
     }
 }

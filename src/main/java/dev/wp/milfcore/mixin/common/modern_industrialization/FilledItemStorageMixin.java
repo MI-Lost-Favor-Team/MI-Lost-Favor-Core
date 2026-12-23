@@ -14,9 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public interface FilledItemStorageMixin {
     @Inject(method = "isFull", at = @At("HEAD"), cancellable = true, remap = false)
     private static void milf$hoistSlotCount(IItemHandler handler, CallbackInfoReturnable<Boolean> cir) {
-        if (handler instanceof FilledItemStorage) {
-            return;
-        }
+        if (handler instanceof FilledItemStorage) return;
         int slots = handler.getSlots();
         for (int index = 0; index < slots; index++) {
             if (handler.getStackInSlot(index).getCount() < handler.getSlotLimit(index)) {

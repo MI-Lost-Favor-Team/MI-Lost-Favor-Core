@@ -80,15 +80,11 @@ final class HandParticles {
     }
 
     static void shards(Vector3f center) {
-        for (int i = 0; i < 16; i++) {
-            shard(center, i % 4, i / 4, ArtifactHandRenderer.ARTIFACT_SIZE);
-        }
+        for (int i = 0; i < 16; i++) shard(center, i % 4, i / 4, ArtifactHandRenderer.ARTIFACT_SIZE);
     }
 
     static void smallShards(Vector3f center) {
-        for (int i = 0; i < 3; i++) {
-            shard(center, RANDOM.nextInt(4), RANDOM.nextInt(4), ArtifactHandRenderer.ARTIFACT_SIZE / 2F);
-        }
+        for (int i = 0; i < 3; i++) shard(center, RANDOM.nextInt(4), RANDOM.nextInt(4), ArtifactHandRenderer.ARTIFACT_SIZE / 2F);
     }
 
     private static void shard(Vector3f center, int column, int row, float artifactSize) {
@@ -118,9 +114,7 @@ final class HandParticles {
 
     private static ResourceLocation[] particleTextures(String name) {
         ResourceLocation[] textures = new ResourceLocation[8];
-        for (int i = 0; i < 8; i++) {
-            textures[i] = ResourceLocation.withDefaultNamespace("textures/particle/" + name + "_" + (7 - i) + ".png");
-        }
+        for (int i = 0; i < 8; i++) textures[i] = ResourceLocation.withDefaultNamespace("textures/particle/" + name + "_" + (7 - i) + ".png");
         return textures;
     }
 

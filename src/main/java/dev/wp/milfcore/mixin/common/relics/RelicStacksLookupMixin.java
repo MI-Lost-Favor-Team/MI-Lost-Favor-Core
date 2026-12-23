@@ -27,8 +27,6 @@ public abstract class RelicStacksLookupMixin {
 
     @Inject(method = "select", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$emptySelect(Predicate<?> predicate, CallbackInfoReturnable<RelicStacks> cir) {
-        if (this.sources.isEmpty()) {
-            cir.setReturnValue(RelicStacksInvoker.milf$create(this.entity, List.of()));
-        }
+        if (this.sources.isEmpty()) cir.setReturnValue(RelicStacksInvoker.milf$create(this.entity, List.of()));
     }
 }

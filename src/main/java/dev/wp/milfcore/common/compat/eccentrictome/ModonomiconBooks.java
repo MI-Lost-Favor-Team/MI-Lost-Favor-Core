@@ -14,16 +14,10 @@ final class ModonomiconBooks {
 
     static boolean isBookItem(Item item) {
         Map<ResourceLocation, Book> books = BookDataManager.get().getBooks();
-        if (books.isEmpty()) {
-            return false;
-        }
+        if (books.isEmpty()) return false;
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
         synchronized (books) {
-            for (Book book : books.values()) {
-                if (id.equals(book.getCustomBookItem())) {
-                    return true;
-                }
-            }
+            for (Book book : books.values()) if (id.equals(book.getCustomBookItem())) return true;
         }
         return false;
     }

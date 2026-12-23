@@ -24,14 +24,10 @@ public abstract class ControllerBlockEntityMixin {
 
     @WrapMethod(method = "lambda$getExternalFluidHandler$0", remap = false)
     private List<IFluidHandler> milf$shareDelegates(Operation<List<IFluidHandler>> original) {
-        if (!TickScope.active()) {
-            return original.call();
-        }
+        if (!TickScope.active()) return original.call();
         long epoch = TickScope.epoch();
         SharedDelegates cached = milf$shared;
-        if (cached != null && cached.epoch() == epoch) {
-            return cached.handlers();
-        }
+        if (cached != null && cached.epoch() == epoch) return cached.handlers();
         List<IFluidHandler> handlers = original.call();
         milf$shared = new SharedDelegates(epoch, handlers);
         return handlers;

@@ -79,12 +79,8 @@ public record UnsealingRecipe(ResourceLocation target, SizedIngredient cost, int
     }
 
     public boolean pay(Player player) {
-        if (player.hasInfiniteMaterials()) {
-            return true;
-        }
-        if (player.experienceLevel < levels || ContainerHelper.clearOrCountMatchingItems(player.getInventory(), cost.ingredient(), cost.count(), true) < cost.count()) {
-            return false;
-        }
+        if (player.hasInfiniteMaterials()) return true;
+        if (player.experienceLevel < levels || ContainerHelper.clearOrCountMatchingItems(player.getInventory(), cost.ingredient(), cost.count(), true) < cost.count()) return false;
         ContainerHelper.clearOrCountMatchingItems(player.getInventory(), cost.ingredient(), cost.count(), false);
         player.giveExperienceLevels(-levels);
         return true;

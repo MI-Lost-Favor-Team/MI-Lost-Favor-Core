@@ -25,9 +25,7 @@ public final class BulkOutputView {
         this.runEnd = new int[n];
         this.runTrackers = new Object[n][];
         boolean anyFiltered = false;
-        for (int i = 0; i <= n; i++) {
-            nextAlive[i] = i;
-        }
+        for (int i = 0; i <= n; i++) nextAlive[i] = i;
         int i = 0;
         while (i < n) {
             anyFiltered |= ((OutputSlotFilter) slots[i]).milf$only() != null;
@@ -42,9 +40,7 @@ public final class BulkOutputView {
             trackers.add(slots[i].tracker);
             while (end < n && ((BulkOutputSlot) slots[end]).milf$bulk() == bulk) {
                 anyFiltered |= ((OutputSlotFilter) slots[end]).milf$only() != null;
-                if (!containsIdentity(trackers, slots[end].tracker)) {
-                    trackers.add(slots[end].tracker);
-                }
+                if (!containsIdentity(trackers, slots[end].tracker)) trackers.add(slots[end].tracker);
                 end++;
             }
             Object[] shared = trackers.toArray();
@@ -63,9 +59,7 @@ public final class BulkOutputView {
 
     private int alive(int i) {
         int root = i;
-        while (nextAlive[root] != root) {
-            root = nextAlive[root];
-        }
+        while (nextAlive[root] != root) root = nextAlive[root];
         while (nextAlive[i] != root) {
             int next = nextAlive[i];
             nextAlive[i] = root;
@@ -75,11 +69,7 @@ public final class BulkOutputView {
     }
 
     private static boolean containsIdentity(List<Object> list, Object value) {
-        for (Object element : list) {
-            if (element == value) {
-                return true;
-            }
-        }
+        for (Object element : list) if (element == value) return true;
         return false;
     }
 
@@ -98,9 +88,7 @@ public final class BulkOutputView {
 
         @Override
         public boolean hasNext() {
-            if (peeked >= 0) {
-                return true;
-            }
+            if (peeked >= 0) return true;
             if (lastReturned >= 0) {
                 if (!removedLast) {
                     needsFirstVisit = false;
@@ -137,9 +125,7 @@ public final class BulkOutputView {
 
         @Override
         public LimitedOutputSlot next() {
-            if (!hasNext()) {
-                throw new NoSuchElementException();
-            }
+            if (!hasNext()) throw new NoSuchElementException();
             lastReturned = peeked;
             position = peeked + 1;
             peeked = -1;
@@ -149,29 +135,19 @@ public final class BulkOutputView {
 
         @Override
         public void remove() {
-            if (lastReturned < 0 || removedLast) {
-                throw new IllegalStateException();
-            }
+            if (lastReturned < 0 || removedLast) throw new IllegalStateException();
             nextAlive[lastReturned] = lastReturned + 1;
             deque.removeFirstOccurrence(slots[lastReturned]);
             removedLast = true;
         }
 
         private boolean allVisited(Object bulk, Object[] trackers) {
-            for (Object tracker : trackers) {
-                if (!visited(bulk, tracker)) {
-                    return false;
-                }
-            }
+            for (Object tracker : trackers) if (!visited(bulk, tracker)) return false;
             return true;
         }
 
         private boolean visited(Object bulk, Object tracker) {
-            for (int i = 0; i < visited.size(); i += 2) {
-                if (visited.get(i) == bulk && visited.get(i + 1) == tracker) {
-                    return true;
-                }
-            }
+            for (int i = 0; i < visited.size(); i += 2) if (visited.get(i) == bulk && visited.get(i + 1) == tracker) return true;
             return false;
         }
     }

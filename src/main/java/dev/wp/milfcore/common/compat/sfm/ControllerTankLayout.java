@@ -34,18 +34,13 @@ public final class ControllerTankLayout {
     }
 
     public int handlerIndex(int tank) {
-        if (tank < 0 || tank >= total) {
-            return -1;
-        }
+        if (tank < 0 || tank >= total) return -1;
         int low = 0;
         int high = starts.length - 1;
         while (low < high) {
             int mid = (low + high + 1) >>> 1;
-            if (starts[mid] <= tank) {
-                low = mid;
-            } else {
-                high = mid - 1;
-            }
+            if (starts[mid] <= tank) low = mid;
+            else high = mid - 1;
         }
         return low;
     }

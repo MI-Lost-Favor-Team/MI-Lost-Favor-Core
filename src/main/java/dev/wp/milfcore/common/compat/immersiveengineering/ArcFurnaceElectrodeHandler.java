@@ -20,12 +20,8 @@ public record ArcFurnaceElectrodeHandler(IItemHandlerModifiable inventory) imple
 
     @Override
     public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
-        if (!isItemValid(slot, stack)) {
-            return stack;
-        }
-        if (!getStackInSlot(slot).isEmpty()) {
-            return stack;
-        }
+        if (!isItemValid(slot, stack)) return stack;
+        if (!getStackInSlot(slot).isEmpty()) return stack;
         ItemStack rest = inventory.insertItem(ArcFurnaceLogic.FIRST_ELECTRODE_SLOT + slot, stack.copyWithCount(1), simulate);
         return rest.isEmpty() ? stack.copyWithCount(stack.getCount() - 1) : stack;
     }

@@ -45,20 +45,14 @@ public abstract class CraftingTerminalScreenEmiMixin {
         }
         String viewer = EmiApi.getSearchText();
         String current = this.searchField.getValue().trim();
-        if (!this.milf$storedSearchPending && !this.searchLast.equals(current)) {
-            return;
-        }
-        if (!this.milf$storedSearchPending && viewer.equals(this.milf$lastViewer)) {
-            return;
-        }
+        if (!this.milf$storedSearchPending && !this.searchLast.equals(current)) return;
+        if (!this.milf$storedSearchPending && viewer.equals(this.milf$lastViewer)) return;
         this.milf$storedSearchPending = false;
         this.milf$lastViewer = viewer;
         String translated = LecternSearchTranslation.fromEmi(viewer);
         String adopted = translated == null ? "" : translated;
         this.milf$pulledFromViewer = true;
-        if (!adopted.trim().equals(current)) {
-            this.searchField.setValue(adopted);
-        }
+        if (!adopted.trim().equals(current)) this.searchField.setValue(adopted);
     }
 
     @Redirect(
@@ -76,9 +70,7 @@ public abstract class CraftingTerminalScreenEmiMixin {
         }
         for (IAutoFillTerminal.ISearchHandler handler : IAutoFillTerminal.updateSearch) {
             String viewer = handler.getSearch();
-            if (viewer == null || (!viewer.equals(this.milf$lastViewer) && !viewer.trim().equals(searchString))) {
-                handler.setSearch(searchString);
-            }
+            if (viewer == null || (!viewer.equals(this.milf$lastViewer) && !viewer.trim().equals(searchString))) handler.setSearch(searchString);
         }
     }
 

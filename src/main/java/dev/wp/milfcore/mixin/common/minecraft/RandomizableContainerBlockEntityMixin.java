@@ -27,8 +27,6 @@ public abstract class RandomizableContainerBlockEntityMixin {
             require = 5
     )
     private void milf$unpackOnlyWithLootTable(RandomizableContainerBlockEntity container, Player player, Operation<Void> original) {
-        if (getLootTable() != null) {
-            original.call(container, player);
-        }
+        if (getLootTable() != null) original.call(container, player);
     }
 }

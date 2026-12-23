@@ -66,9 +66,7 @@ public abstract class LivingOdeMixin {
             return InteractionResultHolder.pass(stack);
         }
 
-        if (level.isClientSide()) {
-            return InteractionResultHolder.success(stack);
-        }
+        if (level.isClientSide()) return InteractionResultHolder.success(stack);
 
         long now = level.getGameTime();
         MILF$PROGRESS.values().removeIf(entry -> now - entry[1] > MILF$WINDOW_TICKS);

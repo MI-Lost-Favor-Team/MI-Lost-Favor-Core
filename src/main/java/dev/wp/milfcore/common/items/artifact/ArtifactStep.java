@@ -45,14 +45,8 @@ public record ArtifactStep(Optional<SizedIngredient> ingredient, int remaining, 
     }
 
     public ItemStack findIn(Player player) {
-        if (accepts(player.getOffhandItem())) {
-            return player.getOffhandItem();
-        }
-        for (ItemStack stack : player.getInventory().items) {
-            if (accepts(stack)) {
-                return stack;
-            }
-        }
+        if (accepts(player.getOffhandItem())) return player.getOffhandItem();
+        for (ItemStack stack : player.getInventory().items) if (accepts(stack)) return stack;
         return ItemStack.EMPTY;
     }
 }

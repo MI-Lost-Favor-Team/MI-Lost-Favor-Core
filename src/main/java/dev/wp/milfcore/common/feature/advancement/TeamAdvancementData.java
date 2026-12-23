@@ -33,13 +33,9 @@ public final class TeamAdvancementData extends SavedData {
             Map<ResourceLocation, Set<String>> loaded = new HashMap<>();
             for (String advancement : advancements.getAllKeys()) {
                 ResourceLocation id = ResourceLocation.tryParse(advancement);
-                if (id == null) {
-                    continue;
-                }
+                if (id == null) continue;
                 Set<String> criteria = new HashSet<>();
-                for (Tag criterion : advancements.getList(advancement, Tag.TAG_STRING)) {
-                    criteria.add(criterion.getAsString());
-                }
+                for (Tag criterion : advancements.getList(advancement, Tag.TAG_STRING)) criteria.add(criterion.getAsString());
                 loaded.put(id, criteria);
             }
             data.teams.put(UUID.fromString(team), loaded);
@@ -71,28 +67,20 @@ public final class TeamAdvancementData extends SavedData {
         boolean added = teams.computeIfAbsent(team, id -> new HashMap<>())
                 .computeIfAbsent(advancement, id -> new HashSet<>())
                 .add(criterion);
-        if (added) {
-            setDirty();
-        }
+        if (added) setDirty();
         return added;
     }
 
     public boolean remove(UUID team, ResourceLocation advancement, String criterion) {
         Map<ResourceLocation, Set<String>> advancements = teams.get(team);
         Set<String> criteria = advancements == null ? null : advancements.get(advancement);
-        if (criteria == null || !criteria.remove(criterion)) {
-            return false;
-        }
-        if (criteria.isEmpty()) {
-            advancements.remove(advancement);
-        }
+        if (criteria == null || !criteria.remove(criterion)) return false;
+        if (criteria.isEmpty()) advancements.remove(advancement);
         setDirty();
         return true;
     }
 
     public void remove(UUID team) {
-        if (teams.remove(team) != null) {
-            setDirty();
-        }
+        if (teams.remove(team) != null) setDirty();
     }
 }

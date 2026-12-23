@@ -15,8 +15,6 @@ import team.lodestar.lodestone.systems.particle.screen.ScreenParticleHolder;
 public abstract class ScreenParticleHolderMixin {
     @Inject(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;)V", at = @At("HEAD"))
     private void milf$drawBatchedHudBeforeParticles(PoseStack poseStack, CallbackInfo ci) {
-        if (BatchingBuffers.isHudBatching()) {
-            BatchingBuffers.tryForceDrawHudBuffers();
-        }
+        if (BatchingBuffers.isHudBatching()) BatchingBuffers.tryForceDrawHudBuffers();
     }
 }

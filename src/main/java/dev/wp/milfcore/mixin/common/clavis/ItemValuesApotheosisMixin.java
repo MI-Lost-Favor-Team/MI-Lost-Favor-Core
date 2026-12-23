@@ -19,20 +19,14 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class ItemValuesApotheosisMixin {
     @ModifyReturnValue(method = "getValue", at = @At("RETURN"))
     private static double milf$apotheosisQuality(double value, ItemStack stack) {
-        if (stack.getItem() instanceof GemItem) {
-            return value * milf$purityFactor(GemItem.getPurity(stack));
-        }
+        if (stack.getItem() instanceof GemItem) return value * milf$purityFactor(GemItem.getPurity(stack));
         DynamicHolder<LootRarity> rarity = AffixHelper.getRarity(stack);
-        if (rarity == null || !rarity.isBound()) {
-            return value;
-        }
+        if (rarity == null || !rarity.isBound()) return value;
         return value * CommonConfig.rarityMultiplier(rarity.getId().getPath());
     }
 
     private static double milf$purityFactor(Purity purity) {
-        if (purity == null) {
-            return 1.0;
-        }
+        if (purity == null) return 1.0;
         return CommonConfig.purityMultiplier(purity.getSerializedName());
     }
 }

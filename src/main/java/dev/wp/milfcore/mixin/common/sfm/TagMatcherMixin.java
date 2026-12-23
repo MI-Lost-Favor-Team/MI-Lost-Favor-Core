@@ -21,9 +21,7 @@ public abstract class TagMatcherMixin {
     @WrapMethod(method = "testResourceLocation", remap = false)
     private boolean milf$memoizeTest(ResourceLocation location, Operation<Boolean> original) {
         Boolean cached = milf$results.get(location);
-        if (cached != null) {
-            return cached;
-        }
+        if (cached != null) return cached;
         boolean result = original.call(location);
         milf$results.put(location, result);
         return result;

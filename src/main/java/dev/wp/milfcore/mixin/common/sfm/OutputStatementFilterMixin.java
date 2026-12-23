@@ -45,16 +45,10 @@ public abstract class OutputStatementFilterMixin {
             @Local(ordinal = 0) ArrayDeque<LimitedInputSlot> inputs,
             @Local(ordinal = 0) LimitedInputSlot input
     ) {
-        if (milf$preparedFor != outputs) {
-            milf$prepare(inputs, outputs);
-        }
-        if (!milf$anyFiltered) {
-            return original.call(outputs);
-        }
+        if (milf$preparedFor != outputs) milf$prepare(inputs, outputs);
+        if (!milf$anyFiltered) return original.call(outputs);
         Object stack = input.peekStackInSlot();
-        if (!(stack instanceof ItemStack itemStack) || itemStack.isEmpty()) {
-            return original.call(outputs);
-        }
+        if (!(stack instanceof ItemStack itemStack) || itemStack.isEmpty()) return original.call(outputs);
         return new FilteringOutputIterator(original.call(outputs), itemStack.getItem());
     }
 
@@ -68,19 +62,13 @@ public abstract class OutputStatementFilterMixin {
                 break;
             }
         }
-        if (!milf$anyFiltered) {
-            return;
-        }
+        if (!milf$anyFiltered) return;
         Set<Object> inputHandlers = Collections.newSetFromMap(new IdentityHashMap<>());
-        for (LimitedInputSlot slot : inputs) {
-            inputHandlers.add(slot.handler);
-        }
+        for (LimitedInputSlot slot : inputs) inputHandlers.add(slot.handler);
         boolean stillFiltered = false;
         for (LimitedOutputSlot slot : outputs) {
             OutputSlotFilter filter = (OutputSlotFilter) slot;
-            if (filter.milf$only() != null && inputHandlers.contains(slot.handler)) {
-                filter.milf$setOnly(null);
-            }
+            if (filter.milf$only() != null && inputHandlers.contains(slot.handler)) filter.milf$setOnly(null);
             stillFiltered |= filter.milf$only() != null;
         }
         milf$anyFiltered = stillFiltered;

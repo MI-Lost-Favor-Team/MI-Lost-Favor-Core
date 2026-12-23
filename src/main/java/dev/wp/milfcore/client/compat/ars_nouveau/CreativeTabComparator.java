@@ -32,9 +32,7 @@ public final class CreativeTabComparator implements StoredItemStack.IStoredItemS
     @Override
     public int compare(StoredItemStack first, StoredItemStack second) {
         int result = Integer.compare(this.order.position(first.getStack()), this.order.position(second.getStack()));
-        if (result == 0) {
-            result = first.getDisplayName().compareTo(second.getDisplayName());
-        }
+        if (result == 0) result = first.getDisplayName().compareTo(second.getDisplayName());
         return this.reversed ? -result : result;
     }
 
@@ -63,9 +61,7 @@ public final class CreativeTabComparator implements StoredItemStack.IStoredItemS
             stackPositions.defaultReturnValue(-1);
             int position = 0;
             for (ItemStack stack : displayed) {
-                if (stack.isEmpty()) {
-                    continue;
-                }
+                if (stack.isEmpty()) continue;
                 itemPositions.putIfAbsent(stack.getItem(), position);
                 stackPositions.putIfAbsent(stack, position);
                 position++;
@@ -76,14 +72,10 @@ public final class CreativeTabComparator implements StoredItemStack.IStoredItemS
         private static void buildTabs() {
             Minecraft minecraft = Minecraft.getInstance();
             LocalPlayer player = minecraft.player;
-            if (player == null || !CreativeModeTabs.searchTab().getDisplayItems().isEmpty()) {
-                return;
-            }
+            if (player == null || !CreativeModeTabs.searchTab().getDisplayItems().isEmpty()) return;
             HolderLookup.Provider registries = player.level().registryAccess();
             boolean permissions = player.canUseGameMasterBlocks() && minecraft.options.operatorItemsTab().get();
-            if (!CreativeModeTabs.tryRebuildTabContents(player.connection.enabledFeatures(), permissions, registries)) {
-                return;
-            }
+            if (!CreativeModeTabs.tryRebuildTabContents(player.connection.enabledFeatures(), permissions, registries)) return;
             SessionSearchTrees searchTrees = player.connection.searchTrees();
             for (CreativeModeTab tab : CreativeModeTabs.allTabs()) {
                 if (tab.hasSearchBar()) {

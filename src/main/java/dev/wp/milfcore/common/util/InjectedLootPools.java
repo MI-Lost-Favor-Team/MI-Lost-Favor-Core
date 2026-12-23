@@ -26,30 +26,20 @@ public final class InjectedLootPools {
     public static void collapse(LootPool.Builder pool, Function<Set<ResourceLocation>, TagKey<Item>> classifier) {
         LootPoolBuilderAccessor access = (LootPoolBuilderAccessor) pool;
         List<LootPoolEntryContainer> entries = access.milf$entries().build();
-        if (entries.size() < 2) {
-            return;
-        }
+        if (entries.size() < 2) return;
         Set<ResourceLocation> items = new HashSet<>();
         for (LootPoolEntryContainer entry : entries) {
             ResourceLocation item = bareItem(entry);
-            if (item == null || !items.add(item)) {
-                return;
-            }
+            if (item == null || !items.add(item)) return;
         }
         TagKey<Item> tag = classifier.apply(Set.copyOf(items));
-        if (tag != null) {
-            access.milf$setEntries(ImmutableList.<LootPoolEntryContainer>builder().add(TagEntry.expandTag(tag).build()));
-        }
+        if (tag != null) access.milf$setEntries(ImmutableList.<LootPoolEntryContainer>builder().add(TagEntry.expandTag(tag).build()));
     }
 
     private static ResourceLocation bareItem(LootPoolEntryContainer entry) {
-        if (!(entry instanceof LootItem)) {
-            return null;
-        }
+        if (!(entry instanceof LootItem)) return null;
         JsonElement json = LootPoolEntries.CODEC.encodeStart(JsonOps.INSTANCE, entry).result().orElse(null);
-        if (!(json instanceof JsonObject object) || object.size() != 2 || !object.has("name")) {
-            return null;
-        }
+        if (!(json instanceof JsonObject object) || object.size() != 2 || !object.has("name")) return null;
         return ResourceLocation.tryParse(object.get("name").getAsString());
     }
 }

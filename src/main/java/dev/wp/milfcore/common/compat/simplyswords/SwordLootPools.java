@@ -27,15 +27,9 @@ public final class SwordLootPools {
     }
 
     public static TagKey<Item> tag(Set<ResourceLocation> items) {
-        if (items.equals(STANDARD)) {
-            return STANDARD_TAG;
-        }
-        if (items.equals(RARE)) {
-            return RARE_TAG;
-        }
-        if (items.stream().allMatch(SwordLootPools::isUnique)) {
-            return UNIQUES_TAG;
-        }
+        if (items.equals(STANDARD)) return STANDARD_TAG;
+        if (items.equals(RARE)) return RARE_TAG;
+        if (items.stream().allMatch(SwordLootPools::isUnique)) return UNIQUES_TAG;
         return null;
     }
 

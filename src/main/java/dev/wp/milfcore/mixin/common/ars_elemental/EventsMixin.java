@@ -29,9 +29,7 @@ public abstract class EventsMixin {
         ci.cancel();
         LivingEntity entity = event.getEntity();
         Level level = entity.level();
-        if (level.isClientSide || event.getDroppedExperience() <= 0) {
-            return;
-        }
+        if (level.isClientSide || event.getDroppedExperience() <= 0) return;
         BlockPos center = entity.blockPosition();
         int minX = center.getX() - 8;
         int maxX = center.getX() + 8;
@@ -43,26 +41,20 @@ public abstract class EventsMixin {
         for (int chunkX = minX >> 4; chunkX <= maxX >> 4; chunkX++) {
             for (int chunkZ = minZ >> 4; chunkZ <= maxZ >> 4; chunkZ++) {
                 ChunkAccess chunk = level.getChunk(chunkX, chunkZ, ChunkStatus.FULL, false);
-                if (!(chunk instanceof LevelChunk levelChunk)) {
-                    continue;
-                }
+                if (!(chunk instanceof LevelChunk levelChunk)) continue;
                 for (BlockEntity blockEntity : levelChunk.getBlockEntities().values()) {
                     BlockPos pos = blockEntity.getBlockPos();
                     if (blockEntity instanceof SoulBrazierTile brazier
                             && pos.getX() >= minX && pos.getX() <= maxX
                             && pos.getY() >= minY && pos.getY() <= maxY
                             && pos.getZ() >= minZ && pos.getZ() <= maxZ) {
-                        if (braziers == null) {
-                            braziers = new ArrayList<>();
-                        }
+                        if (braziers == null) braziers = new ArrayList<>();
                         braziers.add(brazier);
                     }
                 }
             }
         }
-        if (braziers == null) {
-            return;
-        }
+        if (braziers == null) return;
         braziers.sort(Comparator.<SoulBrazierTile>comparingInt(b -> b.getBlockPos().getZ())
                 .thenComparingInt(b -> b.getBlockPos().getY())
                 .thenComparingInt(b -> b.getBlockPos().getX()));
@@ -71,9 +63,7 @@ public abstract class EventsMixin {
             int absorbed = brazier.absorbDroppedXp(dropped);
             if (absorbed > 0) {
                 event.setDroppedExperience(dropped - absorbed);
-                if (event.getDroppedExperience() <= 0) {
-                    event.setCanceled(true);
-                }
+                if (event.getDroppedExperience() <= 0) event.setCanceled(true);
                 return;
             }
         }

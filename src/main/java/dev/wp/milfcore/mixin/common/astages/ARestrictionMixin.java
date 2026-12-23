@@ -21,8 +21,6 @@ public abstract class ARestrictionMixin {
 
     @Inject(method = "get", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$skipAllowedAttributesRebuild(Attribute<?> attribute, CallbackInfoReturnable<Object> cir) {
-        if (this.attributes.containsKey(attribute)) {
-            cir.setReturnValue(this.attributes.get(attribute));
-        }
+        if (this.attributes.containsKey(attribute)) cir.setReturnValue(this.attributes.get(attribute));
     }
 }

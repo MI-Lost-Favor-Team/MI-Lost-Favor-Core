@@ -21,24 +21,14 @@ public final class BulkTarget {
         if (refused != null) {
             hash = ItemStack.hashItemAndComponents(stack);
             List<ItemStack> candidates = refused.get(hash);
-            if (candidates != null) {
-                for (ItemStack candidate : candidates) {
-                    if (ItemStack.isSameItemSameComponents(candidate, stack)) {
-                        return stack;
-                    }
-                }
-            }
+            if (candidates != null) for (ItemStack candidate : candidates) if (ItemStack.isSameItemSameComponents(candidate, stack)) return stack;
         }
         ItemStack remainder = target.insertItem(stack, true);
-        if (refused != null && remainder.getCount() >= stack.getCount()) {
-            refused.computeIfAbsent(hash, key -> new ArrayList<>(1)).add(stack.copyWithCount(1));
-        }
+        if (refused != null && remainder.getCount() >= stack.getCount()) refused.computeIfAbsent(hash, key -> new ArrayList<>(1)).add(stack.copyWithCount(1));
         return remainder;
     }
 
     public void inserted() {
-        if (refused != null && !refused.isEmpty()) {
-            refused.clear();
-        }
+        if (refused != null && !refused.isEmpty()) refused.clear();
     }
 }

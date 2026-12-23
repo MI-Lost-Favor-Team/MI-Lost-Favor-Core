@@ -22,12 +22,8 @@ public final class BowLootPools {
     }
 
     public static TagKey<Item> tag(Set<ResourceLocation> items) {
-        if (items.equals(UNIQUE_BOWS)) {
-            return UNIQUE_BOWS_TAG;
-        }
-        if (items.equals(RUNE_ETCHINGS)) {
-            return RUNE_ETCHINGS_TAG;
-        }
+        if (items.equals(UNIQUE_BOWS)) return UNIQUE_BOWS_TAG;
+        if (items.equals(RUNE_ETCHINGS)) return RUNE_ETCHINGS_TAG;
         return null;
     }
 

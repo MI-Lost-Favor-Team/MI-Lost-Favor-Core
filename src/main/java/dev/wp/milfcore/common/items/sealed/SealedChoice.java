@@ -47,9 +47,7 @@ public record SealedChoice(String kind, String contents, boolean paid) {
     public List<ItemStack> open(MinecraftServer server) {
         try {
             byte[] bytes = ArtifactSeal.get(server).openBytes(Base64.getDecoder().decode(contents));
-            if (bytes == null) {
-                return List.of();
-            }
+            if (bytes == null) return List.of();
             CompoundTag tag = NbtIo.read(new DataInputStream(new ByteArrayInputStream(bytes)));
             return OPTIONS_CODEC.parse(ops(server), tag.get("options")).getOrThrow();
         } catch (Exception e) {

@@ -17,15 +17,11 @@ import top.theillusivec4.curios.api.CuriosApi;
 public interface EnigmaticHandlerMixin {
     @Inject(method = "hasCurio", at = @At("HEAD"), cancellable = true, remap = false)
     private static void milf$noCuriosNoCurio(LivingEntity entity, ItemLike item, CallbackInfoReturnable<Boolean> cir) {
-        if (entity != null && CuriosApi.getEntitySlots(entity).isEmpty()) {
-            cir.setReturnValue(false);
-        }
+        if (entity != null && CuriosApi.getEntitySlots(entity).isEmpty()) cir.setReturnValue(false);
     }
 
     @Inject(method = "getCurio", at = @At("HEAD"), cancellable = true, remap = false)
     private static void milf$noCuriosNoStack(LivingEntity entity, ItemLike item, CallbackInfoReturnable<ItemStack> cir) {
-        if (entity != null && CuriosApi.getEntitySlots(entity).isEmpty()) {
-            cir.setReturnValue(ItemStack.EMPTY);
-        }
+        if (entity != null && CuriosApi.getEntitySlots(entity).isEmpty()) cir.setReturnValue(ItemStack.EMPTY);
     }
 }

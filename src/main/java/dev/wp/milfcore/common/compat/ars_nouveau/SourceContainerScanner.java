@@ -27,9 +27,7 @@ public final class SourceContainerScanner {
 
             var sourceCap = level.getCapability(CapabilityRegistry.SOURCE_CAPABILITY, neighbour, null);
 
-            if (sourceCap != null && (taking ? sourceCap.canExtract() : sourceCap.canReceive())) {
-                providers.add(new SourceProvider(new SourceCapTile(sourceCap), neighbour.immutable()));
-            }
+            if (sourceCap != null && (taking ? sourceCap.canExtract() : sourceCap.canReceive())) providers.add(new SourceProvider(new SourceCapTile(sourceCap), neighbour.immutable()));
         }
     }
 

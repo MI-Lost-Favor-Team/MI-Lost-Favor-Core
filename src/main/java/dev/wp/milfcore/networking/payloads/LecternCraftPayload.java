@@ -43,62 +43,41 @@ public record LecternCraftPayload(int containerId, int destination, int amount, 
 
     public static IPayloadHandler<LecternCraftPayload> getPayloadHandler() {
         return (payload, context) -> {
-            if (!(context.player() instanceof ServerPlayer player)) {
-                return;
-            }
+            if (!(context.player() instanceof ServerPlayer player)) return;
             if (!(player.containerMenu instanceof CraftingTerminalMenu menu)
                     || menu.containerId != payload.containerId()
                     || !menu.stillValid(player)) {
                 return;
             }
             boolean crafting = payload.destination() != FILL;
-            if (crafting && !menu.getCarried().isEmpty()) {
-                return;
-            }
+            if (crafting && !menu.getCarried().isEmpty()) return;
             menu.onTransferHandler(payload.inputs());
-            if (!crafting) {
-                return;
-            }
+            if (!crafting) return;
             int result = menu.getResultSlotIndex();
-            if (menu.getSlot(result).getItem().isEmpty()) {
-                return;
-            }
-            if (payload.destination() == CURSOR) {
-                menu.clicked(result, 0, ClickType.PICKUP, player);
-            } else {
-                craftBatches(menu, player, result, Math.min(Math.max(1, payload.amount()), gridBatches(menu)));
-            }
+            if (menu.getSlot(result).getItem().isEmpty()) return;
+            if (payload.destination() == CURSOR) menu.clicked(result, 0, ClickType.PICKUP, player);
+            else craftBatches(menu, player, result, Math.min(Math.max(1, payload.amount()), gridBatches(menu)));
             menu.broadcastChanges();
         };
     }
 
     private static int gridBatches(CraftingTerminalMenu menu) {
         int batches = Integer.MAX_VALUE;
-        for (Slot slot : menu.slots) {
-            if (slot instanceof CraftingTerminalMenu.SlotCrafting && slot.hasItem()) {
-                batches = Math.min(batches, slot.getMaxStackSize(slot.getItem()));
-            }
-        }
+        for (Slot slot : menu.slots) if (slot instanceof CraftingTerminalMenu.SlotCrafting && slot.hasItem()) batches = Math.min(batches, slot.getMaxStackSize(slot.getItem()));
         return batches == Integer.MAX_VALUE ? 1 : batches;
     }
 
     private static void craftBatches(CraftingTerminalMenu menu, ServerPlayer player, int result, int batches) {
         for (int i = 0; i < batches; i++) {
             ItemStack output = menu.getSlot(result).getItem();
-            if (output.isEmpty() || !hasRoom(player.getInventory(), output)) {
-                return;
-            }
+            if (output.isEmpty() || !hasRoom(player.getInventory(), output)) return;
             menu.clicked(result, 0, ClickType.PICKUP, player);
             ItemStack crafted = menu.getCarried().copy();
             player.getInventory().add(crafted);
             menu.setCarried(crafted.isEmpty() ? ItemStack.EMPTY : crafted);
-            if (!menu.getCarried().isEmpty()) {
-                return;
-            }
+            if (!menu.getCarried().isEmpty()) return;
             ItemStack next = menu.getSlot(result).getItem();
-            if (!next.isEmpty() && !ItemStack.isSameItemSameComponents(next, output)) {
-                return;
-            }
+            if (!next.isEmpty() && !ItemStack.isSameItemSameComponents(next, output)) return;
         }
     }
 
@@ -106,14 +85,9 @@ public record LecternCraftPayload(int containerId, int destination, int amount, 
         int room = 0;
         int limit = inventory.getMaxStackSize(output);
         for (ItemStack stack : inventory.items) {
-            if (stack.isEmpty()) {
-                room += limit;
-            } else if (ItemStack.isSameItemSameComponents(stack, output)) {
-                room += Math.max(0, limit - stack.getCount());
-            }
-            if (room >= output.getCount()) {
-                return true;
-            }
+            if (stack.isEmpty()) room += limit;
+            else if (ItemStack.isSameItemSameComponents(stack, output)) room += Math.max(0, limit - stack.getCount());
+            if (room >= output.getCount()) return true;
         }
         return false;
     }

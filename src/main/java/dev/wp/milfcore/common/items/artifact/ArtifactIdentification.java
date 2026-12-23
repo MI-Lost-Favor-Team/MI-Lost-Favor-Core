@@ -21,17 +21,13 @@ public final class ArtifactIdentification {
     public static void feed(ServerPlayer player) {
         ItemStack artifact = player.getMainHandItem();
         ResourceLocation relic = UnknownArtifacts.relic(player.server, artifact);
-        if (!UnknownArtifacts.is(artifact) || relic == null || player.getCooldowns().isOnCooldown(artifact.getItem())) {
-            return;
-        }
+        if (!UnknownArtifacts.is(artifact) || relic == null || player.getCooldowns().isOnCooldown(artifact.getItem())) return;
         if (!BuiltInRegistries.ITEM.containsKey(relic)) {
             MILostFavorCore.LOGGER.warn("Unknown artifact points to missing relic {}", relic);
             return;
         }
         ArtifactIdentificationRecipe recipe = ArtifactIdentificationRecipe.find(player.server.getRecipeManager(), relic, UnknownArtifacts.tier(artifact)).orElse(null);
-        if (recipe == null) {
-            return;
-        }
+        if (recipe == null) return;
         int progress = UnknownArtifacts.progress(artifact);
         ArtifactStep step = ArtifactStep.of(recipe, progress);
         if (step.done()) {
@@ -40,9 +36,7 @@ public final class ArtifactIdentification {
             return;
         }
         ItemStack offered = step.findIn(player);
-        if (offered.isEmpty()) {
-            return;
-        }
+        if (offered.isEmpty()) return;
         offered.consume(1, player);
         UnknownArtifacts.setProgress(artifact, recipe, progress + 1);
         player.getCooldowns().addCooldown(artifact.getItem(), FEED_COOLDOWN);
@@ -54,10 +48,6 @@ public final class ArtifactIdentification {
         Vec3 hands = player.getEyePosition().add(player.getLookAngle().scale(0.7)).subtract(0, 0.4, 0);
         level.playSound(player, player, SoundEvents.VAULT_OPEN_SHUTTER, SoundSource.PLAYERS, 1F, 1F);
         level.playSound(player, player, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1F, 0.8F);
-        for (ServerPlayer viewer : level.players()) {
-            if (viewer != player) {
-                level.sendParticles(viewer, ParticleTypes.FIREWORK, false, hands.x, hands.y, hands.z, 24, 0.05, 0.05, 0.05, 0.12);
-            }
-        }
+        for (ServerPlayer viewer : level.players()) if (viewer != player) level.sendParticles(viewer, ParticleTypes.FIREWORK, false, hands.x, hands.y, hands.z, 24, 0.05, 0.05, 0.05, 0.12);
     }
 }

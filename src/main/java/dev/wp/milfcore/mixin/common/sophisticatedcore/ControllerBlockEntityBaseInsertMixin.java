@@ -24,9 +24,7 @@ public abstract class ControllerBlockEntityBaseInsertMixin {
 
     @WrapMethod(method = "insertItem(Lnet/minecraft/world/item/ItemStack;ZZ)Lnet/minecraft/world/item/ItemStack;", remap = false)
     private ItemStack milf$simulateEachStorageOnce(ItemStack stack, boolean simulate, boolean insertIntoAnyEmpty, Operation<ItemStack> original) {
-        if (!simulate) {
-            return original.call(stack, simulate, insertIntoAnyEmpty);
-        }
+        if (!simulate) return original.call(stack, simulate, insertIntoAnyEmpty);
         Set<ControllerStorageKey> outer = milf$simulatedStorages;
         milf$simulatedStorages = new HashSet<>();
         try {
@@ -43,8 +41,6 @@ public abstract class ControllerBlockEntityBaseInsertMixin {
             remap = false
     )
     private void milf$skipSimulatedStorage(ControllerStorageKey storageKey, ItemStack remaining, boolean simulate, CallbackInfoReturnable<ItemStack> cir) {
-        if (simulate && milf$simulatedStorages != null && !milf$simulatedStorages.add(storageKey)) {
-            cir.setReturnValue(remaining);
-        }
+        if (simulate && milf$simulatedStorages != null && !milf$simulatedStorages.add(storageKey)) cir.setReturnValue(remaining);
     }
 }

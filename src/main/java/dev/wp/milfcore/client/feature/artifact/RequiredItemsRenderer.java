@@ -55,9 +55,7 @@ final class RequiredItemsRenderer {
         }
         int progress = UnknownArtifacts.progress(artifact);
         moveTicks = Math.max(0, moveTicks - 1);
-        if (!items.isEmpty() && progress > lastProgress && lastRemaining == 1) {
-            moveTicks = ANIMATION_TICKS;
-        }
+        if (!items.isEmpty() && progress > lastProgress && lastRemaining == 1) moveTicks = ANIMATION_TICKS;
         appearTicks = Math.min(ANIMATION_TICKS, appearTicks + 1);
         lastProgress = progress;
         lastRemaining = step.remaining();
@@ -69,15 +67,11 @@ final class RequiredItemsRenderer {
 
     private static void addItem(SizedIngredient ingredient, int count, int time) {
         ItemStack[] options = ingredient.getItems();
-        if (options.length > 0) {
-            items.add(options[time / 20 % options.length].copyWithCount(count));
-        }
+        if (options.length > 0) items.add(options[time / 20 % options.length].copyWithCount(count));
     }
 
     static void render(PoseStack poseStack, MultiBufferSource buffers, Vector3f artifactPos, float side, float partialTick) {
-        if (items.isEmpty()) {
-            return;
-        }
+        if (items.isEmpty()) return;
         float appear = Math.min(1F, (appearTicks + partialTick) / ANIMATION_TICKS);
         float move = Math.max(0F, moveTicks - partialTick) / ANIMATION_TICKS;
 
@@ -88,9 +82,7 @@ final class RequiredItemsRenderer {
             float current = Math.max(0F, 1F - position);
             float angle = position * ANGLE_STEP;
             float size = Mth.lerp(current, NEXT_SIZE, CURRENT_SIZE) * appear;
-            if (i == 0) {
-                size *= 1F + 0.35F * ArtifactClient.shakeAmount(partialTick);
-            }
+            if (i == 0) size *= 1F + 0.35F * ArtifactClient.shakeAmount(partialTick);
 
             poseStack.pushPose();
             poseStack.translate(side * Mth.sin(angle) * RADIUS * appear, Mth.cos(angle) * RADIUS * appear, 0F);
@@ -120,9 +112,7 @@ final class RequiredItemsRenderer {
 
     private static void renderText(PoseStack poseStack, MultiBufferSource buffers, Component text, float scale, float align, float alpha) {
         int color = FastColor.ARGB32.colorFromFloat(alpha, 1F, 1F, 1F);
-        if (FastColor.ARGB32.alpha(color) < 8) {
-            return;
-        }
+        if (FastColor.ARGB32.alpha(color) < 8) return;
         Font font = Minecraft.getInstance().font;
         poseStack.pushPose();
         poseStack.scale(scale, -scale, scale);

@@ -40,9 +40,7 @@ public abstract class RunicCoreBlockEntityMixin extends ContainerBlockEntity {
 
     @Inject(method = "craftItem", at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD, target = "Lcom/pigdad/paganbless/content/blockentities/RunicCoreBlockEntity;entityType:Lnet/minecraft/world/entity/EntityType;", shift = At.Shift.AFTER))
     private void milf$offerKnife(Entity sacrifice, CallbackInfo ci) {
-        if (!(sacrifice instanceof LivingEntity victim) || !(victim.getKillCredit() instanceof ServerPlayer player)) {
-            return;
-        }
+        if (!(sacrifice instanceof LivingEntity victim) || !(victim.getKillCredit() instanceof ServerPlayer player)) return;
         Item slab = level.getBlockState(runeSlabs.iterator().next()).getBlock().asItem();
         RunicCoreBlockEntity.getAllRitualRecipes(level.getRecipeManager()).stream()
                 .map(RecipeHolder::value)
@@ -56,9 +54,7 @@ public abstract class RunicCoreBlockEntityMixin extends ContainerBlockEntity {
     @ModifyExpressionValue(method = "performRecipe", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;copy()Lnet/minecraft/world/item/ItemStack;"))
     private ItemStack milf$completeRebirth(ItemStack result) {
         ItemStack reborn = KnifeRebirth.complete(getItemHandler(), result);
-        if (reborn.getItem() instanceof RitualKnifeItem) {
-            level.playSound(null, worldPosition, SoundEvents.BELL_RESONATE, SoundSource.BLOCKS, 1F, 0.7F);
-        }
+        if (reborn.getItem() instanceof RitualKnifeItem) level.playSound(null, worldPosition, SoundEvents.BELL_RESONATE, SoundSource.BLOCKS, 1F, 0.7F);
         return reborn;
     }
 }

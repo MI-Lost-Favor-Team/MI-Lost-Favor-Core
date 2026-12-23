@@ -30,9 +30,7 @@ public final class LockpickSessions {
 
     public static boolean consume(ServerPlayer player, BlockPos pos, Lock clientLock) {
         Session session = SESSIONS.remove(player.getUUID());
-        if (session == null || clientLock == null) {
-            return false;
-        }
+        if (session == null || clientLock == null) return false;
         ServerLevel level = player.serverLevel();
         return session.lock().equals(clientLock.getUuid())
                 && session.pos().equals(pos)
@@ -42,9 +40,7 @@ public final class LockpickSessions {
     }
 
     public static float clampQuality(float quality) {
-        if (Float.isNaN(quality)) {
-            return 0.0F;
-        }
+        if (Float.isNaN(quality)) return 0.0F;
         return Mth.clamp(quality, 0.0F, Clavis.CONFIG.getStartingQuality());
     }
 

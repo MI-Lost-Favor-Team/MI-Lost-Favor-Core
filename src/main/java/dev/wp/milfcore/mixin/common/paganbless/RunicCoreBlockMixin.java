@@ -18,8 +18,6 @@ public abstract class RunicCoreBlockMixin {
 
     @Inject(method = "onRemove", at = @At("HEAD"))
     private void milf$dropContents(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston, CallbackInfo ci) {
-        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof RunicCoreBlockEntity core) {
-            core.drop();
-        }
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof RunicCoreBlockEntity core) core.drop();
     }
 }

@@ -33,9 +33,7 @@ public final class LockDifficulty {
     public static Lock personalize(ServerPlayer player, BlockPos pos, Lock lock) {
         ServerLevel level = player.serverLevel();
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (!(blockEntity instanceof RandomizableContainerBlockEntity container) || container.getLootTable() == null) {
-            return lock;
-        }
+        if (!(blockEntity instanceof RandomizableContainerBlockEntity container) || container.getLootTable() == null) return lock;
         long seed = LootrCompat.COMPAT.isLootrBlockEntity(blockEntity)
                 ? player.getUUID().getLeastSignificantBits() + container.getLootTableSeed()
                 : container.getLootTableSeed();
@@ -51,28 +49,18 @@ public final class LockDifficulty {
             restore(persistent, snapshot);
         }
 
-        if (difficulty <= 0.0F || difficulty == lock.getDifficulty()) {
-            return lock;
-        }
+        if (difficulty <= 0.0F || difficulty == lock.getDifficulty()) return lock;
         return new Lock(lock.getUuid(), lock.getBox(), difficulty, lock.getSeed(), lock.isPerPlayer(),
                 lock.getRules(), ((LockAccessor) lock).milf$type());
     }
 
     private static void restore(CompoundTag target, CompoundTag snapshot) {
-        for (String key : Set.copyOf(target.getAllKeys())) {
-            target.remove(key);
-        }
-        for (String key : snapshot.getAllKeys()) {
-            target.put(key, snapshot.get(key));
-        }
+        for (String key : Set.copyOf(target.getAllKeys())) target.remove(key);
+        for (String key : snapshot.getAllKeys()) target.put(key, snapshot.get(key));
     }
 
     public static Lock stored(ServerLevel level, ServerPlayer player, BlockPos pos, Lock clientLock) {
-        for (Lock lock : LockManager.getLocksAt(level, player, pos)) {
-            if (lock.getUuid().equals(clientLock.getUuid())) {
-                return lock;
-            }
-        }
+        for (Lock lock : LockManager.getLocksAt(level, player, pos)) if (lock.getUuid().equals(clientLock.getUuid())) return lock;
         return null;
     }
 

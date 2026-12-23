@@ -58,9 +58,7 @@ public abstract class OutputStatementSophisticatedMixin {
             milf$bulkView = !emptySlotsOnly() && labelAccess().slots() == NumberRangeSet.MAX_RANGE
                     && SfmBulkTargets.assign(inputs, outputs) ? new BulkOutputView(outputs) : null;
         }
-        if (milf$bulkView == null) {
-            return iterator;
-        }
+        if (milf$bulkView == null) return iterator;
         Object stack = input.peekStackInSlot();
         return milf$bulkView.iterator(stack instanceof ItemStack itemStack && !itemStack.isEmpty() ? itemStack.getItem() : null);
     }

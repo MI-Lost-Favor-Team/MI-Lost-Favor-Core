@@ -11,29 +11,21 @@ public final class KnifeRebirth {
 
     public static boolean offer(ServerPlayer player, IItemHandlerModifiable altar, ItemStack ritualResult) {
         ItemStack knife = player.getMainHandItem();
-        if (!isRebirth(knife, ritualResult)) {
-            return false;
-        }
+        if (!isRebirth(knife, ritualResult)) return false;
         ItemStack leftover = altar.getStackInSlot(0);
         altar.setStackInSlot(0, knife.split(1));
-        if (!leftover.isEmpty()) {
-            ItemHandlerHelper.giveItemToPlayer(player, leftover);
-        }
+        if (!leftover.isEmpty()) ItemHandlerHelper.giveItemToPlayer(player, leftover);
         return true;
     }
 
     public static ItemStack complete(IItemHandlerModifiable altar, ItemStack ritualResult) {
         ItemStack reborn = reborn(altar.getStackInSlot(0), ritualResult);
-        if (reborn != ritualResult) {
-            altar.setStackInSlot(0, ItemStack.EMPTY);
-        }
+        if (reborn != ritualResult) altar.setStackInSlot(0, ItemStack.EMPTY);
         return reborn;
     }
 
     public static ItemStack reborn(ItemStack knife, ItemStack ritualResult) {
-        if (!isRebirth(knife, ritualResult)) {
-            return ritualResult;
-        }
+        if (!isRebirth(knife, ritualResult)) return ritualResult;
         ItemStack reborn = knife.copy();
         RitualKnifeItem.reshape(reborn, RitualKnifeItem.form(ritualResult));
         return reborn;

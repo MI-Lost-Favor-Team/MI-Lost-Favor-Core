@@ -33,9 +33,7 @@ public final class EnigmaticGraves {
     }
 
     public static void afterConfirmedDeath(LivingDeathEvent event) {
-        if (event.isCanceled() || !(event.getEntity() instanceof ServerPlayer player)) {
-            return;
-        }
+        if (event.isCanceled() || !(event.getEntity() instanceof ServerPlayer player)) return;
         applyStones(player, event.getSource());
         dispatching = true;
         try {
@@ -46,9 +44,7 @@ public final class EnigmaticGraves {
     }
 
     public static boolean keptOnDeath(LivingEntity entity, ItemStack stack) {
-        if (stack.is(EnigmaticItems.CURSED_RING) || stack.is(EnigmaticItems.REDEMPTION_RING) || stack.is(EnigmaticTags.Items.AMULETS)) {
-            return true;
-        }
+        if (stack.is(EnigmaticItems.CURSED_RING) || stack.is(EnigmaticItems.REDEMPTION_RING) || stack.is(EnigmaticTags.Items.AMULETS)) return true;
         Holder<Enchantment> binding = entity.registryAccess().holderOrThrow(EnigmaticEnchantments.ETERNAL_BINDING_CURSE);
         return EnchantmentHelper.getTagEnchantmentLevel(binding, stack) > 0;
     }
@@ -70,9 +66,7 @@ public final class EnigmaticGraves {
         Multimap<Player, ItemLike> possessions = CursedRing.POSSESSIONS;
         boolean blessed = possessions.containsEntry(player, EnigmaticItems.BLESS_STONE);
         boolean cursed = possessions.containsEntry(player, EnigmaticItems.CURSED_STONE);
-        if (!blessed && !cursed) {
-            return;
-        }
+        if (!blessed && !cursed) return;
         CuriosApi.getCuriosInventory(player).ifPresent(handler ->
                 NeoForge.EVENT_BUS.post(new DropRulesEvent(player, handler, source, 0, false)));
         removeAll(possessions, player, EnigmaticItems.BLESS_STONE);

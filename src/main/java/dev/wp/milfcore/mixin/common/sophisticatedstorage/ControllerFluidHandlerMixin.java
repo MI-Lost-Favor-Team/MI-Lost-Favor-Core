@@ -39,9 +39,7 @@ public abstract class ControllerFluidHandlerMixin {
 
     @Unique
     private ControllerTankLayout milf$layout() {
-        if (!TickScope.active()) {
-            return null;
-        }
+        if (!TickScope.active()) return null;
         List<IFluidHandler> list = delegates.get();
         long epoch = TickScope.epoch();
         ControllerTankLayout layout = milf$layout;
@@ -55,17 +53,13 @@ public abstract class ControllerFluidHandlerMixin {
     @Inject(method = "getTanks", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$getTanks(CallbackInfoReturnable<Integer> cir) {
         ControllerTankLayout layout = milf$layout();
-        if (layout != null) {
-            cir.setReturnValue(layout.total());
-        }
+        if (layout != null) cir.setReturnValue(layout.total());
     }
 
     @Inject(method = "getFluidInTank", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$getFluidInTank(int tank, CallbackInfoReturnable<FluidStack> cir) {
         ControllerTankLayout layout = milf$layout();
-        if (layout == null) {
-            return;
-        }
+        if (layout == null) return;
         int index = layout.handlerIndex(tank);
         cir.setReturnValue(index < 0 ? FluidStack.EMPTY : layout.handler(index).getFluidInTank(layout.localTank(index, tank)).copy());
     }
@@ -73,9 +67,7 @@ public abstract class ControllerFluidHandlerMixin {
     @Inject(method = "getTankCapacity", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$getTankCapacity(int tank, CallbackInfoReturnable<Integer> cir) {
         ControllerTankLayout layout = milf$layout();
-        if (layout == null) {
-            return;
-        }
+        if (layout == null) return;
         int index = layout.handlerIndex(tank);
         cir.setReturnValue(index < 0 ? 0 : layout.handler(index).getTankCapacity(layout.localTank(index, tank)));
     }
@@ -83,9 +75,7 @@ public abstract class ControllerFluidHandlerMixin {
     @Inject(method = "isFluidValid", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$isFluidValid(int tank, FluidStack stack, CallbackInfoReturnable<Boolean> cir) {
         ControllerTankLayout layout = milf$layout();
-        if (layout == null) {
-            return;
-        }
+        if (layout == null) return;
         int index = layout.handlerIndex(tank);
         cir.setReturnValue(index >= 0 && layout.handler(index).isFluidValid(layout.localTank(index, tank), stack));
     }

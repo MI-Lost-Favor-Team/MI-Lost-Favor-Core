@@ -17,32 +17,18 @@ public final class LecternSearchTranslation {
         Matcher matcher = EmiSearch.TOKENS.matcher(query);
         while (matcher.find()) {
             String token = matcher.group();
-            if (token.equals("&") || token.equals("-")) {
-                continue;
-            }
-            if (token.startsWith("-") || token.equals("|")) {
-                return null;
-            }
+            if (token.equals("&") || token.equals("-")) continue;
+            if (token.startsWith("-") || token.equals("|")) return null;
             String type = "";
             if ("@#$".indexOf(token.charAt(0)) >= 0) {
                 type = token.substring(0, 1);
                 token = token.substring(1);
             }
-            if (token.length() > 1 && token.startsWith("/") && token.endsWith("/")) {
-                return null;
-            }
-            if (token.length() > 1 && token.startsWith("\"") && token.endsWith("\"")) {
-                token = token.substring(1, token.length() - 1);
-            }
-            if (token.isEmpty()) {
-                continue;
-            }
-            if (type.equals("$")) {
-                type = "";
-            }
-            if (!words.isEmpty() && (!type.isEmpty() || !prefix.isEmpty())) {
-                return null;
-            }
+            if (token.length() > 1 && token.startsWith("/") && token.endsWith("/")) return null;
+            if (token.length() > 1 && token.startsWith("\"") && token.endsWith("\"")) token = token.substring(1, token.length() - 1);
+            if (token.isEmpty()) continue;
+            if (type.equals("$")) type = "";
+            if (!words.isEmpty() && (!type.isEmpty() || !prefix.isEmpty())) return null;
             prefix = type;
             words.add(token);
         }

@@ -14,9 +14,7 @@ public abstract class ArcFurnaceInputHandlerMixin {
     @WrapMethod(method = "insertItem")
     private ItemStack milf$limitToStackSize(int slot, ItemStack stack, boolean simulate, Operation<ItemStack> original) {
         int max = stack.getMaxStackSize();
-        if (stack.isEmpty() || stack.getCount() <= max) {
-            return original.call(slot, stack, simulate);
-        }
+        if (stack.isEmpty() || stack.getCount() <= max) return original.call(slot, stack, simulate);
         ItemStack rest = original.call(slot, stack.copyWithCount(max), simulate);
         return stack.copyWithCount(stack.getCount() - max + rest.getCount());
     }

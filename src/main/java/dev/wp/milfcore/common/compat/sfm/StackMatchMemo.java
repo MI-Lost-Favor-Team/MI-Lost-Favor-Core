@@ -10,23 +10,15 @@ public final class StackMatchMemo {
     private boolean result;
 
     public static int flag(Object stack) {
-        if (stack instanceof ItemStack item) {
-            return item.isEmpty() ? 1 : 2;
-        }
-        if (stack instanceof FluidStack fluid) {
-            return fluid.isEmpty() ? 1 : 2;
-        }
+        if (stack instanceof ItemStack item) return item.isEmpty() ? 1 : 2;
+        if (stack instanceof FluidStack fluid) return fluid.isEmpty() ? 1 : 2;
         return 0;
     }
 
     public static int sharedLookup(Object tracker, Object stack) {
         TickScope.State state = TickScope.state();
-        if (state.epoch() == 0) {
-            return -1;
-        }
-        if (state.pairTracker == tracker && state.pairStack == stack && state.pairFlag != 0 && state.pairFlag == flag(stack)) {
-            return state.pairResult ? 1 : 0;
-        }
+        if (state.epoch() == 0) return -1;
+        if (state.pairTracker == tracker && state.pairStack == stack && state.pairFlag != 0 && state.pairFlag == flag(stack)) return state.pairResult ? 1 : 0;
         return -1;
     }
 
@@ -46,9 +38,7 @@ public final class StackMatchMemo {
     }
 
     public int lookup(Object candidate) {
-        if (stack == candidate && stack != null && flag == flag(candidate)) {
-            return result ? 1 : 0;
-        }
+        if (stack == candidate && stack != null && flag == flag(candidate)) return result ? 1 : 0;
         return -1;
     }
 

@@ -37,9 +37,7 @@ public final class BloodOfferingFirstPerson {
     @SubscribeEvent
     public static void onRenderHand(RenderHandEvent event) {
         LocalPlayer player = Minecraft.getInstance().player;
-        if (player == null || !player.isUsingItem() || !player.getUseItem().is(MILFItems.RITUAL_KNIFE)) {
-            return;
-        }
+        if (player == null || !player.isUsingItem() || !player.getUseItem().is(MILFItems.RITUAL_KNIFE)) return;
         event.setCanceled(true);
         float ticks = player.getTicksUsingItem() + event.getPartialTick();
         float raise = 1F - Mth.square(1F - Math.min(ticks / RAISE_TICKS, 1F));
@@ -48,14 +46,11 @@ public final class BloodOfferingFirstPerson {
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
         pose.translate(0F, (raise - 1F) * 0.8F, 0F);
-        if (event.getHand() == InteractionHand.MAIN_HAND) {
-            renderKnife(event, player, ticks, side);
-        } else {
+        if (event.getHand() == InteractionHand.MAIN_HAND) renderKnife(event, player, ticks, side);
+        else {
             renderCutHand(event, player, side);
             renderVial(event, player, ticks, side);
-            if (ticks >= CUT_AT) {
-                renderBlood(event, player, ticks - CUT_AT, side * 0.045F);
-            }
+            if (ticks >= CUT_AT) renderBlood(event, player, ticks - CUT_AT, side * 0.045F);
         }
         pose.popPose();
     }
@@ -68,11 +63,8 @@ public final class BloodOfferingFirstPerson {
         pose.mulPose(Axis.YP.rotationDegrees(side * 90F));
         pose.translate(side * -0.375F, -0.75F, 0F);
         PlayerRenderer renderer = (PlayerRenderer) Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player);
-        if (side > 0F) {
-            renderer.renderLeftHand(pose, event.getMultiBufferSource(), event.getPackedLight(), player);
-        } else {
-            renderer.renderRightHand(pose, event.getMultiBufferSource(), event.getPackedLight(), player);
-        }
+        if (side > 0F) renderer.renderLeftHand(pose, event.getMultiBufferSource(), event.getPackedLight(), player);
+        else renderer.renderRightHand(pose, event.getMultiBufferSource(), event.getPackedLight(), player);
         pose.popPose();
     }
 
@@ -81,9 +73,7 @@ public final class BloodOfferingFirstPerson {
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
         pose.translate(side * 0.095F, VIAL_HEIGHT, -0.75F);
-        if (side > 0F) {
-            pose.mulPose(Axis.YP.rotationDegrees(180F));
-        }
+        if (side > 0F) pose.mulPose(Axis.YP.rotationDegrees(180F));
         pose.scale(0.25F, 0.25F, 0.25F);
         renderItem(event, player, new ItemStack(filled ? MILFItems.CRIMSON_VEIL_ELIXIR.get() : MILFItems.CRIMSON_VEIL_VIAL.get()));
         pose.popPose();

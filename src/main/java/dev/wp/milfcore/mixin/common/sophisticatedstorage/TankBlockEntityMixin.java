@@ -29,15 +29,9 @@ public abstract class TankBlockEntityMixin {
     @Unique
     private boolean milf$isEmpty() {
         TankStorageWrapper wrapper = getLocalWrapper();
-        if (!wrapper.getTankFluidHandler().getFluidInTank(0).isEmpty() || wrapper.hasContainerItems()) {
-            return false;
-        }
+        if (!wrapper.getTankFluidHandler().getFluidInTank(0).isEmpty() || wrapper.hasContainerItems()) return false;
         UpgradeHandler upgrades = wrapper.getUpgradeHandler();
-        for (int slot = 0; slot < upgrades.getSlots(); slot++) {
-            if (!upgrades.getStackInSlot(slot).isEmpty()) {
-                return false;
-            }
-        }
+        for (int slot = 0; slot < upgrades.getSlots(); slot++) if (!upgrades.getStackInSlot(slot).isEmpty()) return false;
         return true;
     }
 }

@@ -30,13 +30,9 @@ public abstract class LimitedOutputSlotModernIndustrializationMixin {
 
     @Inject(method = "isDone", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$skipSlotsThatRefusePipes(CallbackInfoReturnable<Boolean> cir) {
-        if (!(handler instanceof MIItemStorage.ItemHandler itemHandler)) {
-            return;
-        }
+        if (!(handler instanceof MIItemStorage.ItemHandler itemHandler)) return;
         List<?> stacks = ((MIStorageAccessor) ((MIItemHandlerAccessor) itemHandler).milf$storage()).milf$stacks();
-        if (slot >= 0 && slot < stacks.size() && !((AbstractConfigurableStackAccessor) stacks.get(slot)).milf$pipesInsert()) {
-            cir.setReturnValue(true);
-        }
+        if (slot >= 0 && slot < stacks.size() && !((AbstractConfigurableStackAccessor) stacks.get(slot)).milf$pipesInsert()) cir.setReturnValue(true);
     }
 
     @Inject(
@@ -50,9 +46,7 @@ public abstract class LimitedOutputSlotModernIndustrializationMixin {
 
     @Inject(method = "insert(Ljava/lang/Object;Z)Ljava/lang/Object;", at = @At("RETURN"), remap = false)
     private void milf$classifyAfterInsert(Object stack, boolean simulate, CallbackInfoReturnable<Object> cir) {
-        if (!simulate) {
-            milf$classify();
-        }
+        if (!simulate) milf$classify();
     }
 
     @Unique

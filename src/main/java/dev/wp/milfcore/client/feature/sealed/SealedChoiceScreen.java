@@ -62,15 +62,11 @@ public final class SealedChoiceScreen extends Screen {
     public void tick() {
         ticks++;
         if (chosen >= 0) {
-            if (++chosenTicks >= CHOSEN_TICKS) {
-                onClose();
-            }
+            if (++chosenTicks >= CHOSEN_TICKS) onClose();
             return;
         }
         LocalPlayer player = minecraft.player;
-        if (player == null || !player.getMainHandItem().has(MILFDataComponents.SEALED_CHOICE) && !player.getOffhandItem().has(MILFDataComponents.SEALED_CHOICE)) {
-            onClose();
-        }
+        if (player == null || !player.getMainHandItem().has(MILFDataComponents.SEALED_CHOICE) && !player.getOffhandItem().has(MILFDataComponents.SEALED_CHOICE)) onClose();
     }
 
     @Override
@@ -89,9 +85,7 @@ public final class SealedChoiceScreen extends Screen {
         }
         if (chosen < 0) {
             graphics.drawCenteredString(font, title, width / 2, height / 2 - 72, 0xFFFFFF);
-            if (hovered >= 0) {
-                graphics.renderTooltip(font, options.get(hovered), mouseX, mouseY);
-            }
+            if (hovered >= 0) graphics.renderTooltip(font, options.get(hovered), mouseX, mouseY);
         }
     }
 
@@ -110,16 +104,12 @@ public final class SealedChoiceScreen extends Screen {
             y += 30F * leave * leave;
             scale *= 1F - leave;
         }
-        if (scale <= 0.05F) {
-            return;
-        }
+        if (scale <= 0.05F) return;
 
         PoseStack poseStack = graphics.pose();
         poseStack.pushPose();
         poseStack.translate(x, y, 0F);
-        if (hover[index] > 0F) {
-            renderRays(graphics, hover[index] * (1F - leave), ticks + partialTick);
-        }
+        if (hover[index] > 0F) renderRays(graphics, hover[index] * (1F - leave), ticks + partialTick);
         poseStack.translate(0F, 0F, 150F - 150F * scale);
         poseStack.scale(scale, scale, scale);
         graphics.renderItem(options.get(index), -8, -8);
@@ -164,9 +154,7 @@ public final class SealedChoiceScreen extends Screen {
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         int option = optionAt(mouseX, mouseY);
-        if (button != 0 || chosen >= 0 || option < 0) {
-            return super.mouseClicked(mouseX, mouseY, button);
-        }
+        if (button != 0 || chosen >= 0 || option < 0) return super.mouseClicked(mouseX, mouseY, button);
         chosen = option;
         PacketDistributor.sendToServer(new SealedChosenPayload(option));
         minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_CLUSTER_BREAK, 0.8F));
@@ -184,14 +172,8 @@ public final class SealedChoiceScreen extends Screen {
     }
 
     private int optionAt(double mouseX, double mouseY) {
-        if (ticks < APPEAR_TICKS + APPEAR_DELAY * options.size() || Math.abs(mouseY - (height / 2F - 12F)) > 32) {
-            return -1;
-        }
-        for (int i = 0; i < options.size(); i++) {
-            if (Math.abs(mouseX - optionX(i)) <= 32) {
-                return i;
-            }
-        }
+        if (ticks < APPEAR_TICKS + APPEAR_DELAY * options.size() || Math.abs(mouseY - (height / 2F - 12F)) > 32) return -1;
+        for (int i = 0; i < options.size(); i++) if (Math.abs(mouseX - optionX(i)) <= 32) return i;
         return -1;
     }
 

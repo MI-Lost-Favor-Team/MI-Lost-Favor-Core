@@ -28,8 +28,6 @@ public abstract class PlayerAdvancementsMixin {
     )
     private void milf$announceTeam(PlayerList list, Component message, boolean overlay, Operation<Void> original) {
         Component announcement = TeamAdvancements.announcement(player, message);
-        if (announcement != null) {
-            original.call(list, announcement, overlay);
-        }
+        if (announcement != null) original.call(list, announcement, overlay);
     }
 }

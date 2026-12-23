@@ -47,11 +47,8 @@ public abstract class ControllerBlockEntityBaseMixin {
         int high = baseIndexes.size();
         while (low < high) {
             int mid = (low + high) >>> 1;
-            if (slot - baseIndexes.get(mid) < 0) {
-                high = mid;
-            } else {
-                low = mid + 1;
-            }
+            if (slot - baseIndexes.get(mid) < 0) high = mid;
+            else low = mid + 1;
         }
         cir.setReturnValue(low < baseIndexes.size() ? low : -1);
     }
@@ -64,19 +61,13 @@ public abstract class ControllerBlockEntityBaseMixin {
         }
         WeakReference<IItemHandlerModifiable> ref = cachedHandlers[index];
         IItemHandlerModifiable handler = ref == null ? null : ref.get();
-        if (handler != null) {
-            cir.setReturnValue(handler);
-        }
+        if (handler != null) cir.setReturnValue(handler);
     }
 
     @Inject(method = "getHandlerFromIndex", at = @At("RETURN"), remap = false)
     private void milf$markHandlerVerified(int index, CallbackInfoReturnable<IItemHandlerModifiable> cir) {
-        if (!TickScope.active() || index < 0 || index >= storageKeys.size() || cir.getReturnValue() == EmptyItemHandler.INSTANCE) {
-            return;
-        }
-        if (milf$verifiedEpoch.length < storageKeys.size()) {
-            milf$verifiedEpoch = new long[storageKeys.size()];
-        }
+        if (!TickScope.active() || index < 0 || index >= storageKeys.size() || cir.getReturnValue() == EmptyItemHandler.INSTANCE) return;
+        if (milf$verifiedEpoch.length < storageKeys.size()) milf$verifiedEpoch = new long[storageKeys.size()];
         milf$verifiedEpoch[index] = TickScope.epoch();
     }
 }
