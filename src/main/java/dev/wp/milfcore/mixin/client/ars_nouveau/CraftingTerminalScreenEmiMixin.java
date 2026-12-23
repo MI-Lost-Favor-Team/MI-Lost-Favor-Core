@@ -3,8 +3,11 @@ package dev.wp.milfcore.mixin.client.ars_nouveau;
 import com.hollingsworth.arsnouveau.client.container.CraftingTerminalScreen;
 import com.hollingsworth.arsnouveau.client.container.IAutoFillTerminal;
 import com.hollingsworth.arsnouveau.client.gui.NoShadowTextField;
+import com.hollingsworth.arsnouveau.client.container.StoredItemStack;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import dev.emi.emi.api.EmiApi;
-import dev.wp.milfcore.client.compat.ars_nouveau.LecternSearchTranslation;
+import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.search.EmiSearch;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,6 +17,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 @Restriction(
         require = {
@@ -29,6 +36,8 @@ public abstract class CraftingTerminalScreenEmiMixin {
     protected int searchType;
     @Shadow
     private String searchLast;
+    @Shadow
+    private boolean refreshItemList;
 
     @Unique
     private boolean milf$pulledFromViewer;
@@ -36,6 +45,8 @@ public abstract class CraftingTerminalScreenEmiMixin {
     private boolean milf$storedSearchPending;
     @Unique
     private String milf$lastViewer;
+    @Unique
+    private EmiSearch.CompiledQuery milf$emiQuery;
 
     @Inject(method = "containerTick", at = @At("HEAD"))
     private void milf$pullEmiSearch(CallbackInfo ci) {
@@ -49,10 +60,36 @@ public abstract class CraftingTerminalScreenEmiMixin {
         if (!this.milf$storedSearchPending && viewer.equals(this.milf$lastViewer)) return;
         this.milf$storedSearchPending = false;
         this.milf$lastViewer = viewer;
-        String translated = LecternSearchTranslation.fromEmi(viewer);
-        String adopted = translated == null ? "" : translated;
         this.milf$pulledFromViewer = true;
-        if (!adopted.trim().equals(current)) this.searchField.setValue(adopted);
+        if (!viewer.trim().equals(current)) this.searchField.setValue(viewer);
+    }
+
+    @Inject(method = "updateSearch", at = @At("HEAD"))
+    private void milf$compileEmiQuery(CallbackInfo ci) {
+        this.milf$emiQuery = null;
+        if (this.searchType != 1) return;
+        String text = this.searchField.getValue().trim();
+        if (text.isEmpty() || !this.refreshItemList && this.searchLast.equals(text)) return;
+        this.milf$emiQuery = new EmiSearch.CompiledQuery(text);
+    }
+
+    @ModifyExpressionValue(
+            method = "updateSearch",
+            at = @At(value = "INVOKE", target = "Ljava/lang/String;toLowerCase()Ljava/lang/String;", ordinal = 0)
+    )
+    private String milf$matchEverythingBeforeEmiFilter(String search) {
+        return this.milf$emiQuery == null ? search : "";
+    }
+
+    @Redirect(
+            method = "updateSearch",
+            at = @At(value = "INVOKE", target = "Ljava/util/List;iterator()Ljava/util/Iterator;")
+    )
+    private Iterator<StoredItemStack> milf$emiFilteredStacks(List<StoredItemStack> stacks) {
+        if (this.milf$emiQuery == null) return stacks.iterator();
+        List<StoredItemStack> matching = new ArrayList<>();
+        for (StoredItemStack stored : stacks) if (stored != null && stored.getStack() != null && this.milf$emiQuery.test(EmiStack.of(stored.getStack()))) matching.add(stored);
+        return matching.iterator();
     }
 
     @Redirect(
