@@ -2,6 +2,7 @@ package dev.wp.milfcore.registries;
 
 import dev.wp.milfcore.MILostFavorCore;
 import dev.wp.milfcore.common.items.artifact.ArtifactStep;
+import dev.wp.milfcore.common.items.knife.KnifeForm;
 import dev.wp.milfcore.common.items.sealed.SealedChoice;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -18,6 +19,9 @@ public class MILFDataComponents {
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<SealedChoice>> SEALED_CHOICE = COMPONENTS.registerComponentType("sealed_choice",
             builder -> builder.persistent(SealedChoice.CODEC));
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<KnifeForm>> KNIFE_FORM = COMPONENTS.registerComponentType("knife_form",
+            builder -> builder.persistent(KnifeForm.CODEC).networkSynchronized(KnifeForm.STREAM_CODEC));
 
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);

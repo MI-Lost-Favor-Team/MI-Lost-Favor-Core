@@ -7,6 +7,7 @@ import dev.wp.milfcore.common.feature.advancement.TeamAdvancements;
 import dev.wp.milfcore.common.items.artifact.ArtifactIdentificationRecipe;
 import dev.wp.milfcore.common.items.sealed.UnsealingRecipe;
 import dev.wp.milfcore.common.compat.simplyswords.SwarmBeeIndex;
+import dev.wp.milfcore.common.compat.wayward_attributes.DynamicWeaponSweep;
 import dev.wp.milfcore.common.feature.stage.TeamStages;
 import dev.wp.milfcore.networking.MILFCorePackets;
 import dev.wp.milfcore.registries.MILFBlocks;
@@ -49,6 +50,9 @@ public class MILostFavorCore {
 
         if (ModList.get().isLoaded("simplyswords")) {
             SwarmBeeIndex.register();
+        }
+        if (ModList.get().isLoaded("wayward_attributes")) {
+            DynamicWeaponSweep.register();
         }
 
         if (FMLEnvironment.dist == Dist.CLIENT) {

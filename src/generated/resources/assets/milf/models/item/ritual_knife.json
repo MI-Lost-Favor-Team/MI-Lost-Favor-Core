@@ -1,0 +1,32 @@
+{
+    "parent": "minecraft:item/handheld",
+    "overrides": [
+        {
+            "model": "milf:item/ritual_knife_arthana",
+            "predicate": {
+                "milf:knife_form": 0.0
+            }
+        },
+        {
+            "model": "milf:item/ritual_knife_athame",
+            "predicate": {
+                "milf:knife_form": 1.0
+            }
+        },
+        {
+            "model": "milf:item/ritual_knife_hallowed",
+            "predicate": {
+                "milf:knife_form": 2.0
+            }
+        },
+        {
+            "model": "milf:item/ritual_knife_defiled",
+            "predicate": {
+                "milf:knife_form": 3.0
+            }
+        }
+    ],
+    "textures": {
+        "layer0": "milf:item/ritual_knife_arthana"
+    }
+}

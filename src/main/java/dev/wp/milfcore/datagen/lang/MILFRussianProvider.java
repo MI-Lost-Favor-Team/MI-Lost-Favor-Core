@@ -46,6 +46,21 @@ public class MILFRussianProvider extends LanguageProvider {
         add("item.milf.faded_tome.needs_table", "Буквы слишком бледные. Может, их проявит стол зачарований.");
         add("milf.sealed.levels", "уровней: %s");
         add("milf.sealed.cannot_pay", "Нужно: %s");
+        add("item.milf.ritual_knife", "Ритуальный нож");
+        add("item.milf.ritual_knife.arthana", "Артана");
+        add("item.milf.ritual_knife.arthana.power", "Звери отдают ножу редкие трофеи");
+        add("item.milf.ritual_knife.athame", "Атамэ");
+        add("item.milf.ritual_knife.athame.power", "Глубже ранит нежить и тварей Края, находит скрытые травы");
+        add("item.milf.ritual_knife.hallowed", "Освящённый атамэ");
+        add("item.milf.ritual_knife.hallowed.power", "Жжёт нежить и лечит вас с каждым убийством");
+        add("item.milf.ritual_knife.defiled", "Осквернённый атамэ");
+        add("item.milf.ritual_knife.defiled.power", "Добивает раненых за каплю вашей крови");
+        add("item.milf.crimson_veil_elixir", "Эликсир Багряной Завесы");
+        add("item.milf.crimson_veil_vial", "Фиал Багряной Завесы");
+        add("item.milf.crimson_veil_vial.tooltip", "Он жаждет крови, пролитой клинком, который выбрал хозяина");
+        add("item.milf.crimson_veil_vial.usage", "Фиал в левую руку, ритуальный нож в правую, удерживайте ПКМ");
+        add("item.milf.crimson_veil_vial.undecided", "Клинок ещё никому не служит. Варево не откликается");
+        add("item.milf.crimson_veil_vial.too_weak", "В вас осталось слишком мало крови");
         addBlock(MILFBlocks.PHANTOM_PLUSH, "Плюшевый White_Phant0m");
         addConfigTranslations();
     }

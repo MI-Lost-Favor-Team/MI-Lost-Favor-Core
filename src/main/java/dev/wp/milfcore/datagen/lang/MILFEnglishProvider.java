@@ -47,6 +47,21 @@ public class MILFEnglishProvider extends LanguageProvider {
         add("item.milf.faded_tome.needs_table", "The letters are too faint. An enchanting table might bring them out.");
         add("milf.sealed.levels", "%s levels");
         add("milf.sealed.cannot_pay", "You need %s");
+        add("item.milf.ritual_knife", "Ritual Knife");
+        add("item.milf.ritual_knife.arthana", "Arthana");
+        add("item.milf.ritual_knife.arthana.power", "Beasts yield rare trophies to it");
+        add("item.milf.ritual_knife.athame", "Athame");
+        add("item.milf.ritual_knife.athame.power", "Bites deeper into undead and ender, finds hidden plants");
+        add("item.milf.ritual_knife.hallowed", "Hallowed Athame");
+        add("item.milf.ritual_knife.hallowed.power", "Burns the undead, mends you with every kill");
+        add("item.milf.ritual_knife.defiled", "Defiled Athame");
+        add("item.milf.ritual_knife.defiled.power", "Finishes the wounded for a drop of your blood");
+        add("item.milf.crimson_veil_elixir", "Crimson Veil Elixir");
+        add("item.milf.crimson_veil_vial", "Crimson Veil Vial");
+        add("item.milf.crimson_veil_vial.tooltip", "It thirsts for blood drawn by a blade that has chosen its master");
+        add("item.milf.crimson_veil_vial.usage", "Vial in the off hand, ritual knife in the main hand, hold use");
+        add("item.milf.crimson_veil_vial.undecided", "The blade serves no one yet. The brew does not stir");
+        add("item.milf.crimson_veil_vial.too_weak", "You have too little blood left");
         addBlock(MILFBlocks.PHANTOM_PLUSH, "White_Phant0m Plushie");
         addConfigTranslations();
     }

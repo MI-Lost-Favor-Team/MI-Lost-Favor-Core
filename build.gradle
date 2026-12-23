@@ -224,6 +224,7 @@ dependencies {
     localRuntime packMod("advanced-core-info")
     localRuntime packMod("advanced-loot-info")
     localRuntime packMod("ali-compat")
+    localRuntime compileOnly(packMod("pagans-blessing"))
     localRuntime compileOnly(packMod("royal-variations"))
     localRuntime compileOnly(packMod("jadens-nether-expansion"))
     localRuntime compileOnly(packMod("sophisticated-backpacks"))
@@ -237,6 +238,13 @@ dependencies {
     localRuntime packMod("kotlin-for-forge")
     localRuntime packMod("lithostitched")
     localRuntime packMod("modernfix")
+
+    localRuntime compileOnly(packMod("wayward-attributes"))
+    localRuntime packMod("better-combat-by-daedelus")
+    localRuntime packMod("playeranimator")
+    localRuntime packMod("not-enough-animations")
+    localRuntime packMod("embers-text-api")
+    localRuntime packMod("risus")
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
