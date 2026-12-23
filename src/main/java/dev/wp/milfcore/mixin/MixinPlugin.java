@@ -17,6 +17,7 @@ public class MixinPlugin extends RestrictiveMixinConfigPlugin {
         MixinCancellerRegistrar.register(new ElysiumMixinCanceller());
         MixinCancellerRegistrar.register(new CitResewnMixinCanceller());
         MixinCancellerRegistrar.register(new IrisMixinCanceller());
+        MixinCancellerRegistrar.register(new FwaMixinCanceller());
     }
 
     @Override
