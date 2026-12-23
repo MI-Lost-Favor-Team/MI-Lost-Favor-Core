@@ -20,8 +20,10 @@ public final class RoutingScanMemo {
         private byte[] extractable = new byte[0];
         private boolean complete;
         private boolean replay;
+        private int slots;
 
         public void begin(int slots) {
+            this.slots = slots;
             if (complete && recordedVersion == version && stacks.length == slots) {
                 replay = true;
                 return;
@@ -34,6 +36,10 @@ public final class RoutingScanMemo {
                 extractable = new byte[slots];
             }
             java.util.Arrays.fill(extractable, UNKNOWN);
+        }
+
+        public int slots() {
+            return slots;
         }
 
         public boolean replaying() {

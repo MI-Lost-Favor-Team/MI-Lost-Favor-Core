@@ -1,9 +1,9 @@
 package dev.wp.milfcore.mixin.common.neovitae;
 
+import com.breakinblocks.neovitae.api.routing.IFilterKey;
+import com.breakinblocks.neovitae.api.routing.IItemFilter;
 import com.breakinblocks.neovitae.common.routing.BlacklistItemFilter;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
+import dev.wp.milfcore.common.compat.neovitae.RoutingOutputRejection;
 import dev.wp.milfcore.common.compat.neovitae.RoutingScanMemo;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
@@ -14,46 +14,64 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.List;
 
 @Restriction(require = @Condition("neovitae"))
 @Mixin(value = BlacklistItemFilter.class, remap = false)
 public abstract class BlacklistItemFilterMixin {
+    @Shadow
+    protected List<IFilterKey> requestList;
+
     @Shadow
     protected IItemHandler itemHandler;
 
     @Unique
     private final RoutingScanMemo.Scan milf$scan = new RoutingScanMemo.Scan();
 
+    @Unique
+    private IItemFilter milf$output;
+
+    @Unique
+    private ItemStack milf$last;
+
     @Inject(method = "transferThroughInputFilter", at = @At("HEAD"), remap = false)
-    private void milf$beginScan(CallbackInfoReturnable<Integer> cir) {
+    private void milf$beginScan(IItemFilter outputFilter, int maxTransfer, CallbackInfoReturnable<Integer> cir) {
+        milf$output = outputFilter;
         milf$scan.begin(itemHandler.getSlots());
     }
 
     @Inject(method = "transferThroughInputFilter", at = @At("RETURN"), remap = false)
-    private void milf$finishScan(CallbackInfoReturnable<Integer> cir) {
+    private void milf$finishScan(IItemFilter outputFilter, int maxTransfer, CallbackInfoReturnable<Integer> cir) {
+        milf$output = null;
+        milf$last = null;
         milf$scan.finish(cir.getReturnValue());
     }
 
-    @WrapOperation(
+    @Redirect(
             method = "transferThroughInputFilter",
             remap = false,
             at = @At(value = "INVOKE", target = "Lnet/neoforged/neoforge/items/IItemHandler;getStackInSlot(I)Lnet/minecraft/world/item/ItemStack;")
     )
-    private ItemStack milf$cachedStack(IItemHandler handler, int slot, Operation<ItemStack> original) {
+    private ItemStack milf$cachedStack(IItemHandler handler, int slot) {
+        ItemStack stack = null;
         if (milf$scan.replaying()) {
-            ItemStack cached = milf$scan.stack(slot);
-            if (cached != null) {
-                return cached;
-            }
+            stack = milf$scan.stack(slot);
         }
-        ItemStack stack = original.call(handler, slot);
-        milf$scan.recordStack(slot, stack);
+        if (stack == null) {
+            stack = handler.getStackInSlot(slot);
+            milf$scan.recordStack(slot, stack);
+        }
+        if (RoutingOutputRejection.rejects(milf$output, stack)) {
+            stack = ItemStack.EMPTY;
+        }
+        milf$last = stack;
         return stack;
     }
 
-    @WrapOperation(
+    @Redirect(
             method = "transferThroughInputFilter",
             remap = false,
             at = @At(
@@ -62,15 +80,33 @@ public abstract class BlacklistItemFilterMixin {
                     ordinal = 0
             )
     )
-    private ItemStack milf$cachedExtract(IItemHandler handler, int slot, int amount, boolean simulate, Operation<ItemStack> original, @Local ItemStack inputStack) {
+    private ItemStack milf$cachedExtract(IItemHandler handler, int slot, int amount, boolean simulate) {
         if (milf$scan.replaying()) {
             int cached = milf$scan.extractable(slot);
             if (cached >= 0) {
-                return cached == 1 ? inputStack : ItemStack.EMPTY;
+                return cached == 1 ? milf$last : ItemStack.EMPTY;
             }
         }
-        ItemStack result = original.call(handler, slot, amount, simulate);
+        ItemStack result = handler.extractItem(slot, amount, simulate);
         milf$scan.recordExtractable(slot, !result.isEmpty());
         return result;
+    }
+
+    @Redirect(
+            method = "transferThroughInputFilter",
+            remap = false,
+            at = @At(value = "INVOKE", target = "Lnet/neoforged/neoforge/items/IItemHandler;getSlots()I")
+    )
+    private int milf$hoistedSlots(IItemHandler handler) {
+        return milf$scan.slots();
+    }
+
+    @Redirect(
+            method = "initializeFilter(Ljava/util/List;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/neoforged/neoforge/items/IItemHandler;Z)V",
+            remap = false,
+            at = @At(value = "INVOKE", target = "Lnet/neoforged/neoforge/items/IItemHandler;getSlots()I")
+    )
+    private int milf$skipScanWithoutKeys(IItemHandler handler) {
+        return requestList.isEmpty() ? 0 : handler.getSlots();
     }
 }
