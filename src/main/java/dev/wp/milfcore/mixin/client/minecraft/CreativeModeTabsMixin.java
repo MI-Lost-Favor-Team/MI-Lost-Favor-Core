@@ -3,13 +3,17 @@ package dev.wp.milfcore.mixin.client.minecraft;
 import dev.wp.milfcore.client.feature.creative.CreativeTabBuildMemo;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Restriction(require = @Condition("clientsort"))
 @Mixin(CreativeModeTabs.class)
@@ -21,6 +25,18 @@ public abstract class CreativeModeTabsMixin {
     private static void milf$skipUnchanged(CreativeModeTab.ItemDisplayParameters parameters, CallbackInfo ci) {
         if (CreativeTabBuildMemo.unchanged(parameters)) ci.cancel();
         else milf$generationAtStart = CreativeTabBuildMemo.generation();
+    }
+
+    @Shadow
+    private static CreativeModeTab.ItemDisplayParameters CACHED_PARAMETERS;
+
+    @Inject(method = "tryRebuildTabContents", at = @At("HEAD"), cancellable = true)
+    private static void milf$keepCachedParameters(FeatureFlagSet features, boolean permissions, HolderLookup.Provider registries, CallbackInfoReturnable<Boolean> cir) {
+        if (CACHED_PARAMETERS != null) return;
+        CreativeModeTab.ItemDisplayParameters parameters = new CreativeModeTab.ItemDisplayParameters(features, permissions, registries);
+        if (!CreativeTabBuildMemo.unchanged(parameters)) return;
+        CACHED_PARAMETERS = parameters;
+        cir.setReturnValue(false);
     }
 
     @Inject(method = "buildAllTabContents", at = @At("RETURN"))
