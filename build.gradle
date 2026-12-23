@@ -201,6 +201,7 @@ dependencies {
     localRuntime compileOnly(packMod("findme"))
 
     localRuntime compileOnly(packMod("lodestone"))
+    localRuntime compileOnly(packMod("forge-cit"))
     localRuntime compileOnly(packMod("immediatelyfast"))
     localRuntime compileOnly(packMod("malum"))
     localRuntime compileOnly(packMod("dreadful-curses"))
