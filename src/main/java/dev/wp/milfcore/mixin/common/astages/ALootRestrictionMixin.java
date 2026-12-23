@@ -5,7 +5,10 @@ import com.alessandro.astages.engine.server.restriction.ALootRestriction;
 import com.alessandro.astages.engine.store.Attributes;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
@@ -48,6 +51,26 @@ public abstract class ALootRestrictionMixin {
     private Set<ResourceLocation> lootTables;
 
     @Shadow
+    @Final
+    private Set<Item> restrictedItems;
+
+    @Shadow
+    @Final
+    private Set<TagKey<Item>> restrictedTags;
+
+    @Shadow
+    @Final
+    private Set<String> restrictedMods;
+
+    @Shadow
+    @Final
+    private Set<Item> ignoredItems;
+
+    @Shadow
+    @Final
+    private Set<TagKey<Item>> ignoredTags;
+
+    @Shadow
     private boolean checkBlock(ItemStack stack, ALootPayload payload) {
         throw new AssertionError();
     }
@@ -77,5 +100,33 @@ public abstract class ALootRestrictionMixin {
                 || !this.damageTypes.isEmpty() && this.checkDamageType(stack, payload)
                 || !this.lootTables.isEmpty() && this.checkLootTable(stack, payload);
         cir.setReturnValue(restricted);
+    }
+
+    @Inject(method = "isRestricted(Lnet/minecraft/world/item/ItemStack;)Z", at = @At("HEAD"), cancellable = true, remap = false)
+    private void milf$matchWithoutStreams(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        if (stack.isEmpty()) {
+            cir.setReturnValue(false);
+            return;
+        }
+        Item item = stack.getItem();
+        if (!this.ignoredItems.isEmpty() && this.ignoredItems.contains(item)) {
+            cir.setReturnValue(false);
+            return;
+        }
+        if (!this.ignoredTags.isEmpty() && milf$anyTag(this.ignoredTags, stack)) {
+            cir.setReturnValue(false);
+            return;
+        }
+        ResourceLocation registry = BuiltInRegistries.ITEM.getKey(item);
+        if (registry != null && !this.restrictedMods.isEmpty() && this.restrictedMods.contains(registry.getNamespace())) {
+            cir.setReturnValue(true);
+            return;
+        }
+        cir.setReturnValue(!this.restrictedTags.isEmpty() && milf$anyTag(this.restrictedTags, stack) || !this.restrictedItems.isEmpty() && this.restrictedItems.contains(item));
+    }
+
+    private static boolean milf$anyTag(Set<TagKey<Item>> tags, ItemStack stack) {
+        for (TagKey<Item> tag : tags) if (stack.is(tag)) return true;
+        return false;
     }
 }
