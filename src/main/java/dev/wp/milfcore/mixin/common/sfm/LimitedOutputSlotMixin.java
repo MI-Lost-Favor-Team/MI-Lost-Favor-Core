@@ -2,6 +2,7 @@ package dev.wp.milfcore.mixin.common.sfm;
 
 import ca.teamdman.sfm.common.program.IOutputResourceTracker;
 import ca.teamdman.sfm.common.program.LimitedOutputSlot;
+import dev.wp.milfcore.common.compat.sfm.BulkOutputSlot;
 import dev.wp.milfcore.common.compat.sfm.OutputSlotFilter;
 import dev.wp.milfcore.common.compat.sfm.StackMatchMemo;
 import ca.teamdman.sfm.common.resourcetype.ResourceType;
@@ -18,7 +19,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Restriction(require = @Condition("sfm"))
 @Mixin(value = LimitedOutputSlot.class, remap = false)
-public abstract class LimitedOutputSlotMixin implements OutputSlotFilter {
+public abstract class LimitedOutputSlotMixin implements OutputSlotFilter, BulkOutputSlot {
+    @Unique
+    private Object milf$bulk;
+
     @Unique
     private int milf$slots = -1;
 
@@ -51,9 +55,20 @@ public abstract class LimitedOutputSlotMixin implements OutputSlotFilter {
     private void milf$resetCaches(CallbackInfo ci) {
         milf$slots = -1;
         milf$only = null;
+        milf$bulk = null;
         milf$maxStackKey = null;
         milf$limitKey = null;
         milf$matchMemo.reset();
+    }
+
+    @Override
+    public Object milf$bulk() {
+        return milf$bulk;
+    }
+
+    @Override
+    public void milf$setBulk(Object target) {
+        milf$bulk = target;
     }
 
     @Override

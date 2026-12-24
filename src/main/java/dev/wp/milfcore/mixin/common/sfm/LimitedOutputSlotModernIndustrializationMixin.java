@@ -1,14 +1,17 @@
 package dev.wp.milfcore.mixin.common.sfm;
 
 import aztech.modern_industrialization.inventory.ConfigurableItemStack;
+import aztech.modern_industrialization.inventory.MIFluidStorage;
 import aztech.modern_industrialization.inventory.MIItemStorage;
 import ca.teamdman.sfm.common.program.LimitedOutputSlot;
+import dev.wp.milfcore.common.compat.sfm.FluidRefusals;
 import dev.wp.milfcore.common.compat.sfm.OutputSlotFilter;
 import dev.wp.milfcore.mixin.common.modern_industrialization.AbstractConfigurableStackAccessor;
 import dev.wp.milfcore.mixin.common.modern_industrialization.MIItemHandlerAccessor;
 import dev.wp.milfcore.mixin.common.modern_industrialization.MIStorageAccessor;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
+import net.neoforged.neoforge.fluids.FluidStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -44,9 +47,20 @@ public abstract class LimitedOutputSlotModernIndustrializationMixin {
         milf$classify();
     }
 
+    @Inject(method = "insert(Ljava/lang/Object;Z)Ljava/lang/Object;", at = @At("HEAD"), cancellable = true, remap = false)
+    private void milf$repeatRefusal(Object stack, boolean simulate, CallbackInfoReturnable<Object> cir) {
+        if (!(handler instanceof MIFluidStorage.FluidHandler)) return;
+        if (!simulate) FluidRefusals.forget(handler);
+        else if (stack instanceof FluidStack fluid && FluidRefusals.refused(handler, fluid)) cir.setReturnValue(fluid);
+    }
+
     @Inject(method = "insert(Ljava/lang/Object;Z)Ljava/lang/Object;", at = @At("RETURN"), remap = false)
     private void milf$classifyAfterInsert(Object stack, boolean simulate, CallbackInfoReturnable<Object> cir) {
         if (!simulate) milf$classify();
+        else if (handler instanceof MIFluidStorage.FluidHandler && stack instanceof FluidStack fluid && !fluid.isEmpty()
+                && cir.getReturnValue() instanceof FluidStack remainder && remainder.getAmount() == fluid.getAmount()) {
+            FluidRefusals.remember(handler, fluid);
+        }
     }
 
     @Unique

@@ -37,20 +37,32 @@ public abstract class ControllerBlockEntityBaseMixin {
     @Unique
     private long[] milf$verifiedEpoch = new long[0];
 
+    @Unique
+    private int milf$lastIndex;
+
     @Inject(method = "getIndexForSlot", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$binarySearchIndex(int slot, CallbackInfoReturnable<Integer> cir) {
         if (slot < 0) {
             cir.setReturnValue(-1);
             return;
         }
+        int size = baseIndexes.size();
+        for (int hint = milf$lastIndex, end = hint + 2; hint < end && hint < size; hint++) {
+            if (slot < baseIndexes.get(hint) && (hint == 0 || slot >= baseIndexes.get(hint - 1))) {
+                milf$lastIndex = hint;
+                cir.setReturnValue(hint);
+                return;
+            }
+        }
         int low = 0;
-        int high = baseIndexes.size();
+        int high = size;
         while (low < high) {
             int mid = (low + high) >>> 1;
             if (slot - baseIndexes.get(mid) < 0) high = mid;
             else low = mid + 1;
         }
-        cir.setReturnValue(low < baseIndexes.size() ? low : -1);
+        if (low < size) milf$lastIndex = low;
+        cir.setReturnValue(low < size ? low : -1);
     }
 
     @Inject(method = "getHandlerFromIndex", at = @At("HEAD"), cancellable = true, remap = false)

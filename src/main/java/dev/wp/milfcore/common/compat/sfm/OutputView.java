@@ -3,21 +3,27 @@ package dev.wp.milfcore.common.compat.sfm;
 import ca.teamdman.sfm.common.program.LimitedOutputSlot;
 
 import java.util.ArrayDeque;
+import it.unimi.dsi.fastutil.ints.IntArrayList;
+
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.NoSuchElementException;
 
 @SuppressWarnings("rawtypes")
-public final class BulkOutputView {
+public final class OutputView {
     private final ArrayDeque<LimitedOutputSlot> deque;
     private final LimitedOutputSlot[] slots;
     private final int[] nextAlive;
     private final int[] runEnd;
     private final Object[][] runTrackers;
     private final boolean filtered;
+    private final Map<Object, int[]> candidates = new IdentityHashMap<>();
 
-    public BulkOutputView(ArrayDeque<LimitedOutputSlot> deque) {
+    public OutputView(ArrayDeque<LimitedOutputSlot> deque) {
         this.deque = deque;
         this.slots = deque.toArray(new LimitedOutputSlot[0]);
         int n = slots.length;
@@ -68,6 +74,19 @@ public final class BulkOutputView {
         return root;
     }
 
+    private int[] candidates(Object item) {
+        int[] found = candidates.get(item);
+        if (found != null) return found;
+        IntArrayList list = new IntArrayList();
+        for (int i = alive(0); i < slots.length; i = alive(i + 1)) {
+            Object only = ((OutputSlotFilter) slots[i]).milf$only();
+            if (only == null || only == item) list.add(i);
+        }
+        found = list.toIntArray();
+        candidates.put(item, found);
+        return found;
+    }
+
     private static boolean containsIdentity(List<Object> list, Object value) {
         for (Object element : list) if (element == value) return true;
         return false;
@@ -81,6 +100,8 @@ public final class BulkOutputView {
         private int lastReturned = -1;
         private boolean removedLast;
         private boolean needsFirstVisit = true;
+        private int[] list;
+        private int listed;
 
         private Cursor(Object item) {
             this.item = item;
@@ -102,14 +123,31 @@ public final class BulkOutputView {
                 lastReturned = -1;
             }
             int i = alive(position);
+            boolean indexed = item != null && !needsFirstVisit;
+            if (indexed && list == null) {
+                list = candidates(item);
+                int found = Arrays.binarySearch(list, i);
+                listed = found >= 0 ? found : -found - 1;
+            }
             while (i < slots.length) {
+                if (indexed) {
+                    while (listed < list.length && list[listed] < i) listed++;
+                    if (listed == list.length) {
+                        i = slots.length;
+                        break;
+                    }
+                    if (list[listed] != i) {
+                        i = alive(list[listed]);
+                        continue;
+                    }
+                }
                 LimitedOutputSlot slot = slots[i];
                 Object bulk = ((BulkOutputSlot) slot).milf$bulk();
                 if (bulk != null && visited(bulk, slot.tracker)) {
                     i = alive(allVisited(bulk, runTrackers[i]) ? runEnd[i] : i + 1);
                     continue;
                 }
-                if (item != null && !needsFirstVisit) {
+                if (indexed) {
                     Object only = ((OutputSlotFilter) slot).milf$only();
                     if (only != null && only != item) {
                         i = alive(i + 1);

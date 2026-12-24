@@ -8,12 +8,16 @@ import ca.teamdman.sfml.ast.OutputStatement;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import dev.wp.milfcore.common.compat.sfm.FluidRefusals;
 import dev.wp.milfcore.common.compat.sfm.StackMatchMemo;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Restriction(require = @Condition("sfm"))
 @Mixin(value = OutputStatement.class, remap = false)
@@ -32,6 +36,24 @@ public abstract class OutputStatementMixin {
         boolean value = original.call(tracker, stack);
         StackMatchMemo.sharedStore(tracker, stack, value);
         return value;
+    }
+
+    @Inject(method = "tick(Lca/teamdman/sfm/common/program/ProgramContext;)V", at = @At("HEAD"), remap = false)
+    private void milf$forgetRefusals(CallbackInfo ci) {
+        FluidRefusals.clear();
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    @Redirect(
+            method = "gatherSlotsForCap",
+            remap = false,
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lca/teamdman/sfm/common/program/IOutputResourceTracker;updateRetentionObservation(Lca/teamdman/sfm/common/resourcetype/ResourceType;Ljava/lang/Object;)V"
+            )
+    )
+    private void milf$observeOnlyFiniteRetention(IOutputResourceTracker tracker, ResourceType type, Object stack) {
+        if (tracker.getResourceLimit().limit().retention().number().value() != Long.MAX_VALUE) tracker.updateRetentionObservation(type, stack);
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})

@@ -5,8 +5,9 @@ import ca.teamdman.sfm.common.program.LimitedOutputSlot;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import dev.wp.milfcore.common.compat.sfm.FilteringOutputIterator;
+import dev.wp.milfcore.common.compat.sfm.BulkOutputSlot;
 import dev.wp.milfcore.common.compat.sfm.OutputSlotFilter;
+import dev.wp.milfcore.common.compat.sfm.OutputView;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.world.item.ItemStack;
@@ -28,7 +29,7 @@ public abstract class OutputStatementFilterMixin {
     private ArrayDeque milf$preparedFor;
 
     @Unique
-    private boolean milf$anyFiltered;
+    private OutputView milf$view;
 
     @WrapOperation(
             method = "tick(Lca/teamdman/sfm/common/program/ProgramContext;)V",
@@ -46,31 +47,31 @@ public abstract class OutputStatementFilterMixin {
             @Local(ordinal = 0) LimitedInputSlot input
     ) {
         if (milf$preparedFor != outputs) milf$prepare(inputs, outputs);
-        if (!milf$anyFiltered) return original.call(outputs);
+        if (milf$view == null) return original.call(outputs);
         Object stack = input.peekStackInSlot();
-        if (!(stack instanceof ItemStack itemStack) || itemStack.isEmpty()) return original.call(outputs);
-        return new FilteringOutputIterator(original.call(outputs), itemStack.getItem());
+        return milf$view.iterator(stack instanceof ItemStack itemStack && !itemStack.isEmpty() ? itemStack.getItem() : null);
     }
 
     @Unique
     private void milf$prepare(ArrayDeque<LimitedInputSlot> inputs, ArrayDeque<LimitedOutputSlot> outputs) {
         milf$preparedFor = outputs;
-        milf$anyFiltered = false;
+        milf$view = null;
+        boolean anyFiltered = false;
+        boolean anyBulk = false;
         for (LimitedOutputSlot slot : outputs) {
-            if (((OutputSlotFilter) slot).milf$only() != null) {
-                milf$anyFiltered = true;
-                break;
+            anyFiltered |= ((OutputSlotFilter) slot).milf$only() != null;
+            anyBulk |= ((BulkOutputSlot) slot).milf$bulk() != null;
+        }
+        if (anyFiltered) {
+            Set<Object> inputHandlers = Collections.newSetFromMap(new IdentityHashMap<>());
+            for (LimitedInputSlot slot : inputs) inputHandlers.add(slot.handler);
+            anyFiltered = false;
+            for (LimitedOutputSlot slot : outputs) {
+                OutputSlotFilter filter = (OutputSlotFilter) slot;
+                if (filter.milf$only() != null && inputHandlers.contains(slot.handler)) filter.milf$setOnly(null);
+                anyFiltered |= filter.milf$only() != null;
             }
         }
-        if (!milf$anyFiltered) return;
-        Set<Object> inputHandlers = Collections.newSetFromMap(new IdentityHashMap<>());
-        for (LimitedInputSlot slot : inputs) inputHandlers.add(slot.handler);
-        boolean stillFiltered = false;
-        for (LimitedOutputSlot slot : outputs) {
-            OutputSlotFilter filter = (OutputSlotFilter) slot;
-            if (filter.milf$only() != null && inputHandlers.contains(slot.handler)) filter.milf$setOnly(null);
-            stillFiltered |= filter.milf$only() != null;
-        }
-        milf$anyFiltered = stillFiltered;
+        if (anyFiltered || anyBulk) milf$view = new OutputView(outputs);
     }
 }
