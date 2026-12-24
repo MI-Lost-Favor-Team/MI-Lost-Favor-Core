@@ -13,7 +13,7 @@ public class UnknownArtifactItem extends Item {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        if (!level.isClientSide()) UnknownArtifacts.seal(stack);
+        if (level.getServer() != null) UnknownArtifacts.unseal(level.getServer(), stack);
     }
 
     @Override

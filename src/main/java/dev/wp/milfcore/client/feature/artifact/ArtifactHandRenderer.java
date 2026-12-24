@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -30,28 +29,14 @@ import org.joml.Vector3f;
 @EventBusSubscriber(modid = MILostFavorCore.MOD_ID, value = Dist.CLIENT)
 public final class ArtifactHandRenderer {
     static final float ARTIFACT_SIZE = 0.3F;
-    private static final float OFFERED_ITEM_SIZE = 0.15F;
-    private static final float RELIC_SIZE = 0.42F;
-    private static final float ARM_SCALE = 0.62F;
-    private static final int CRACK_STAGES = 5;
-
-    private static final Vector3f MAIN_HAND = new Vector3f(0.36F, -0.4F, -0.8F);
-    private static final Vector3f OFF_HAND = new Vector3f(0.4F, -0.42F, -0.8F);
-    private static final Vector3f RAISED_HAND = new Vector3f(0.13F, -0.32F, -0.76F);
-    private static final Vector3f RAISED_ARTIFACT = new Vector3f(0F, -0.1F, -0.78F);
 
     private static final Vector3f artifactPos = new Vector3f();
-    private static final Vector3f offeredItemPos = new Vector3f();
 
     private ArtifactHandRenderer() {
     }
 
     static Vector3f artifactPos() {
         return new Vector3f(artifactPos);
-    }
-
-    static Vector3f offeredItemPos() {
-        return new Vector3f(offeredItemPos);
     }
 
     @SubscribeEvent
@@ -71,12 +56,12 @@ public final class ArtifactHandRenderer {
         float raised = raisedAmount(partialTick);
         float lowered = ArtifactClient.state() == State.IDLE ? event.getEquipProgress() * 0.6F : loweredAmount(partialTick);
 
-        Vector3f hand = handPos(MAIN_HAND, side, raised).sub(0F, lowered, 0F);
+        Vector3f hand = handPos(0.36F, -0.4F, side, raised).sub(0F, lowered, 0F);
         renderArm(event, player, hand, side);
 
         float bob = Mth.sin((player.tickCount + partialTick) * 0.09F) * 0.008F;
-        artifactPos.set(MAIN_HAND).mul(side, 1F, 1F).add(0F, ARTIFACT_SIZE / 2F + 0.03F + bob, 0F)
-                .lerp(RAISED_ARTIFACT, raised)
+        artifactPos.set(side * 0.36F, -0.22F + bob, -0.8F)
+                .lerp(new Vector3f(0F, -0.1F, -0.78F), raised)
                 .sub(0F, lowered, 0F);
         if (ArtifactClient.state() == State.SHOWING_RELIC) renderRelic(event, player);
         else renderArtifact(event, player);
@@ -90,17 +75,17 @@ public final class ArtifactHandRenderer {
         float progress = ArtifactClient.stateProgress(partialTick);
         float hidden = 1F - ArtifactClient.offhandHeight(partialTick);
 
-        Vector3f hand = handPos(OFF_HAND, side, raised).sub(0F, hidden * 0.45F + loweredAmount(partialTick), 0F);
+        Vector3f hand = handPos(0.4F, -0.42F, side, raised).sub(0F, hidden * 0.45F + loweredAmount(partialTick), 0F);
         Vector3f nearArtifact = artifactPos().add(side * 0.24F, -0.11F, 0.02F);
         ItemStack stack = event.getItemStack();
-        float size = OFFERED_ITEM_SIZE * (1F - raised);
+        float size = 0.15F * (1F - raised);
         float inserted = 0F;
         if (ArtifactClient.state() == State.FEEDING) {
             hand.lerp(nearArtifact, smoothstep(progress, 0F, 0.4F) - smoothstep(progress, 0.75F, 1F));
             if (progress < 0.7F) {
                 stack = ArtifactClient.offeredItem();
                 inserted = smoothstep(progress, 0.4F, 0.7F);
-                size *= 1F - 0.7F * inserted;
+                size *= 1F - inserted;
             }
         } else if (ArtifactClient.state() == State.REFUSING && !ArtifactClient.offeredItem().isEmpty()) {
             hand.lerp(nearArtifact, smoothstep(progress, 0F, 0.33F) - smoothstep(progress, 0.33F, 0.55F));
@@ -108,10 +93,12 @@ public final class ArtifactHandRenderer {
         }
         renderArm(event, player, hand, side);
 
-        offeredItemPos.set(hand).add(0F, 0.09F, 0F).lerp(artifactPos, inserted);
+        Vector3f offeredItemPos = new Vector3f(hand).add(0F, 0.09F, 0F).lerp(artifactPos, inserted);
         if (size > 0F && !stack.isEmpty()) {
+            float closer = 1F - 0.2F * inserted;
             PoseStack poseStack = event.getPoseStack();
             poseStack.pushPose();
+            poseStack.scale(closer, closer, closer);
             applyItemTransform(poseStack, offeredItemPos, size);
             renderItem(event, player, stack, event.getPackedLight());
             poseStack.popPose();
@@ -140,29 +127,18 @@ public final class ArtifactHandRenderer {
         poseStack.pushPose();
         applyItemTransform(poseStack, pos, size);
         poseStack.mulPose(Axis.ZP.rotationDegrees(shake * 14F));
-        renderItem(event, player, stack, LightTexture.pack(blockLight, LightTexture.sky(event.getPackedLight())));
-        if (openProgress > 0F && ArtifactMinigame.progress() > 0F) renderCracks(event);
+        int broken = openProgress > 0F ? Mth.ceil(ArtifactMinigame.progress() * 5F) : 0;
+        UnknownArtifactRenderer.render(stack, UnknownArtifactRenderer.OPEN.get(broken), poseStack, event.getMultiBufferSource(),
+                LightTexture.pack(blockLight, LightTexture.sky(event.getPackedLight())), OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
-    }
-
-    private static void renderCracks(RenderHandEvent event) {
-        int stage = Mth.ceil(ArtifactMinigame.progress() * CRACK_STAGES) - 1;
-        ResourceLocation texture = MILostFavorCore.locate("textures/misc/artifact_cracks_" + stage + ".png");
-        int color = FastColor.ARGB32.lerp(0.35F, 0xFFFFFFFF, FastColor.ARGB32.opaque(ArtifactClient.style().color));
-        Matrix4f pose = event.getPoseStack().last().pose();
-        VertexConsumer buffer = event.getMultiBufferSource().getBuffer(RenderType.text(texture));
-        buffer.addVertex(pose, -0.5F, 0.5F, 0.04F).setColor(color).setUv(0F, 0F).setLight(LightTexture.FULL_BRIGHT);
-        buffer.addVertex(pose, -0.5F, -0.5F, 0.04F).setColor(color).setUv(0F, 1F).setLight(LightTexture.FULL_BRIGHT);
-        buffer.addVertex(pose, 0.5F, -0.5F, 0.04F).setColor(color).setUv(1F, 1F).setLight(LightTexture.FULL_BRIGHT);
-        buffer.addVertex(pose, 0.5F, 0.5F, 0.04F).setColor(color).setUv(1F, 0F).setLight(LightTexture.FULL_BRIGHT);
     }
 
     private static void renderRelic(RenderHandEvent event, LocalPlayer player) {
         float partialTick = event.getPartialTick();
         float progress = ArtifactClient.stateProgress(partialTick);
         float grow = Math.min(1F, progress * 4F);
-        float size = RELIC_SIZE * (grow + 0.35F * Mth.sin(grow * Mth.PI));
-        float spin = Mth.square(Math.max(0F, 1F - progress * 1.6F)) * 540F;
+        float size = Mth.lerp(grow, 0.15F, 0.42F) + 0.15F * Mth.sin(grow * Mth.PI);
+        float spin = Mth.square(Math.max(0F, 1F - progress * 1.6F)) * 720F;
         renderRays(event, artifactPos, player.tickCount + partialTick, 1F + progress, Math.max(0F, 1F - progress * 1.4F));
 
         PoseStack poseStack = event.getPoseStack();
@@ -184,7 +160,7 @@ public final class ArtifactHandRenderer {
         poseStack.translate(center.x(), center.y(), center.z() - 0.03F);
         poseStack.mulPose(Axis.ZP.rotation(time * 0.01F));
         VertexConsumer buffer = event.getMultiBufferSource().getBuffer(RenderType.dragonRays());
-        for (int i = 0; i < style.rays * Math.min(1F, scale); i++) {
+        for (int i = 0; i < style.rays; i++) {
             float length = Mth.nextFloat(random, 0.22F, 0.42F) * (0.5F + scale);
             float halfWidth = length * Mth.nextFloat(random, 0.05F, 0.1F);
             Matrix4f pose = new Matrix4f(poseStack.last().pose()).rotateZ(Mth.TWO_PI * i / style.rays + random.nextFloat() * 0.5F);
@@ -203,7 +179,7 @@ public final class ArtifactHandRenderer {
         poseStack.mulPose(Axis.YP.rotationDegrees(side * -90F));
         poseStack.mulPose(Axis.ZP.rotationDegrees(side * 40F));
         poseStack.mulPose(Axis.XP.rotationDegrees(19F));
-        poseStack.scale(ARM_SCALE, ARM_SCALE, ARM_SCALE);
+        poseStack.scale(0.62F, 0.62F, 0.62F);
         poseStack.translate(side * 4F / 16F, -10F / 16F, 0F);
         if (side > 0F) renderer.renderRightHand(poseStack, event.getMultiBufferSource(), event.getPackedLight(), player);
         else renderer.renderLeftHand(poseStack, event.getMultiBufferSource(), event.getPackedLight(), player);
@@ -221,8 +197,8 @@ public final class ArtifactHandRenderer {
                 event.getPoseStack(), event.getMultiBufferSource(), player.level(), light, OverlayTexture.NO_OVERLAY, 0);
     }
 
-    private static Vector3f handPos(Vector3f idlePos, float side, float raised) {
-        return new Vector3f(idlePos).lerp(RAISED_HAND, raised).mul(side, 1F, 1F);
+    private static Vector3f handPos(float x, float y, float side, float raised) {
+        return new Vector3f(x, y, -0.8F).lerp(new Vector3f(0.13F, -0.32F, -0.76F), raised).mul(side, 1F, 1F);
     }
 
     private static float raisedAmount(float partialTick) {

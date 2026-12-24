@@ -27,10 +27,7 @@ import java.util.List;
 final class RequiredItemsRenderer {
     private static final int ANIMATION_TICKS = 8;
     private static final float RADIUS = 0.27F;
-    private static final float ANGLE_STEP = 42F * Mth.DEG_TO_RAD;
     private static final float CURRENT_SIZE = 0.14F;
-    private static final float NEXT_SIZE = 0.085F;
-    private static final float NAME_SCALE = 0.0042F;
 
     private static List<ItemStack> items = List.of();
     private static int lastProgress;
@@ -48,7 +45,7 @@ final class RequiredItemsRenderer {
 
     static void tick(LocalPlayer player) {
         ItemStack artifact = player.getMainHandItem();
-        ArtifactStep step = UnknownArtifacts.step(artifact);
+        ArtifactStep step = UnknownArtifacts.step(player.level(), artifact);
         if (step == null || step.done()) {
             clear();
             return;
@@ -80,8 +77,8 @@ final class RequiredItemsRenderer {
         for (int i = 0; i < items.size(); i++) {
             float position = i + move;
             float current = Math.max(0F, 1F - position);
-            float angle = position * ANGLE_STEP;
-            float size = Mth.lerp(current, NEXT_SIZE, CURRENT_SIZE) * appear;
+            float angle = position * 42F * Mth.DEG_TO_RAD;
+            float size = Mth.lerp(current, 0.085F, CURRENT_SIZE) * appear;
             if (i == 0) size *= 1F + 0.35F * ArtifactClient.shakeAmount(partialTick);
 
             poseStack.pushPose();
@@ -90,7 +87,7 @@ final class RequiredItemsRenderer {
             poseStack.popPose();
         }
         poseStack.translate(0F, RADIUS + CURRENT_SIZE, 0F);
-        renderText(poseStack, buffers, items.getFirst().getHoverName(), NAME_SCALE, 0.5F, appear * (1F - move));
+        renderText(poseStack, buffers, items.getFirst().getHoverName(), 0.0042F, 0.5F, appear * (1F - move));
         poseStack.popPose();
     }
 

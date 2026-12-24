@@ -13,14 +13,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
 public final class ArtifactIdentification {
-    private static final int FEED_COOLDOWN = 5;
-
     private ArtifactIdentification() {
     }
 
     public static void feed(ServerPlayer player) {
         ItemStack artifact = player.getMainHandItem();
-        ResourceLocation relic = UnknownArtifacts.relic(player.server, artifact);
+        ResourceLocation relic = UnknownArtifacts.relic(artifact);
         if (!UnknownArtifacts.is(artifact) || relic == null || player.getCooldowns().isOnCooldown(artifact.getItem())) return;
         if (!BuiltInRegistries.ITEM.containsKey(relic)) {
             MILostFavorCore.LOGGER.warn("Unknown artifact points to missing relic {}", relic);
@@ -38,8 +36,8 @@ public final class ArtifactIdentification {
         ItemStack offered = step.findIn(player);
         if (offered.isEmpty()) return;
         offered.consume(1, player);
-        UnknownArtifacts.setProgress(artifact, recipe, progress + 1);
-        player.getCooldowns().addCooldown(artifact.getItem(), FEED_COOLDOWN);
+        UnknownArtifacts.setProgress(artifact, progress + 1);
+        player.getCooldowns().addCooldown(artifact.getItem(), 5);
         player.level().playSound(null, player, SoundEvents.VAULT_INSERT_ITEM, SoundSource.PLAYERS, 0.7F, 0.9F + player.getRandom().nextFloat() * 0.2F);
     }
 

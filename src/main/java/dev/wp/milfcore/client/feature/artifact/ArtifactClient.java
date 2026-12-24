@@ -21,15 +21,16 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid = MILostFavorCore.MOD_ID, value = Dist.CLIENT)
 public final class ArtifactClient {
-    enum State {IDLE, FEEDING, REFUSING, RAISING, MINIGAME, OPENING, SHOWING_RELIC}
+    enum State {
+        IDLE(1), FEEDING(10), REFUSING(12), RAISING(14), MINIGAME(1), OPENING(5), SHOWING_RELIC(1);
 
-    private static final int FEED_TICKS = 10;
-    private static final int FEED_ABSORB_TICK = 7;
-    private static final int REFUSE_TICKS = 12;
-    private static final int REFUSE_SHAKE_TICK = 4;
-    private static final int RAISE_TICKS = 14;
-    private static final int OPEN_TICKS = 5;
-    private static final int OPEN_TIMEOUT = 60;
+        private final int ticks;
+
+        State(int ticks) {
+            this.ticks = ticks;
+        }
+    }
+
     private static final int SHAKE_TICKS = 10;
     private static final int FLASH_TICKS = 6;
 
@@ -74,14 +75,7 @@ public final class ArtifactClient {
     }
 
     static float stateProgress(float partialTick) {
-        int duration = switch (state) {
-            case FEEDING -> FEED_TICKS;
-            case REFUSING -> REFUSE_TICKS;
-            case RAISING -> RAISE_TICKS;
-            case OPENING -> OPEN_TICKS;
-            case SHOWING_RELIC -> style.showTicks;
-            case IDLE, MINIGAME -> 1;
-        };
+        int duration = state == State.SHOWING_RELIC ? style.showTicks : state.ticks;
         return Math.min(1F, (stateTicks + partialTick) / duration);
     }
 
@@ -145,7 +139,7 @@ public final class ArtifactClient {
             case FEEDING -> tickFeeding(player);
             case REFUSING -> tickRefusing(player);
             case RAISING -> {
-                if (stateTicks >= RAISE_TICKS) setState(player, State.MINIGAME);
+                if (stateTicks >= state.ticks) setState(player, State.MINIGAME);
             }
             case MINIGAME -> {
                 ArtifactMinigame.tick(player);
@@ -194,7 +188,7 @@ public final class ArtifactClient {
     private static void useArtifact(LocalPlayer player) {
         ItemStack artifact = player.getMainHandItem();
         ItemStack offhandItem = player.getOffhandItem();
-        ArtifactStep step = UnknownArtifacts.step(artifact);
+        ArtifactStep step = UnknownArtifacts.step(player.level(), artifact);
         keepFeeding = false;
         if (step != null && step.done()) {
             startOpening(player);
@@ -230,31 +224,31 @@ public final class ArtifactClient {
     }
 
     private static void tickFeeding(LocalPlayer player) {
-        if (stateTicks == FEED_ABSORB_TICK) {
+        if (stateTicks == 7) {
             PacketDistributor.sendToServer(ArtifactFeedPayload.INSTANCE);
             flash();
-            HandParticles.itemCrumbs(offeredItem, ArtifactHandRenderer.offeredItemPos(), ArtifactHandRenderer.artifactPos());
+            HandParticles.itemCrumbs(offeredItem, ArtifactHandRenderer.artifactPos());
             HandParticles.sparks(ArtifactHandRenderer.artifactPos(), RevealStyle.COMMON.color, 6, 0.018F);
         }
-        if (stateTicks < FEED_TICKS) return;
+        if (stateTicks < state.ticks) return;
         offeredItem = ItemStack.EMPTY;
         if (finalItem) startOpening(player);
         else setState(player, State.IDLE);
     }
 
     private static void tickRefusing(LocalPlayer player) {
-        if (stateTicks == REFUSE_SHAKE_TICK) shake(player);
-        if (stateTicks >= REFUSE_TICKS) {
+        if (stateTicks == 4) shake(player);
+        if (stateTicks >= state.ticks) {
             offeredItem = ItemStack.EMPTY;
             setState(player, State.IDLE);
         }
     }
 
     private static void tickOpening(LocalPlayer player) {
-        if (stateTicks >= OPEN_TICKS && !UnknownArtifacts.is(player.getMainHandItem())) {
+        if (stateTicks >= state.ticks && !UnknownArtifacts.is(player.getMainHandItem())) {
             setState(player, State.SHOWING_RELIC);
             playOpeningEffects(player);
-        } else if (stateTicks >= OPEN_TIMEOUT) setState(player, State.IDLE);
+        } else if (stateTicks >= 60) setState(player, State.IDLE);
     }
 
     private static void playOpeningEffects(LocalPlayer player) {

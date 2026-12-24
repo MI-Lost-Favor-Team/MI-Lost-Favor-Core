@@ -6,12 +6,7 @@ import net.minecraft.sounds.SoundEvents;
 
 final class ArtifactMinigame {
     private static final int MAX_INTERVAL = 24;
-    private static final int MIN_INTERVAL = 14;
-    private static final int EARLY_TICKS = 3;
-    private static final int LATE_TICKS = 6;
     private static final int RING_TICKS = 8;
-    private static final int PULSE_TICKS = 6;
-    private static final int AUTO_HIT_AFTER = 300;
 
     private static RevealStyle style = RevealStyle.COMMON;
     private static int hits;
@@ -39,7 +34,7 @@ final class ArtifactMinigame {
     }
 
     static float pulse(float partialTick) {
-        return beat == 0 ? 0F : Math.max(0F, 1F - (ticksSinceBeat + partialTick) / PULSE_TICKS);
+        return beat == 0 ? 0F : Math.max(0F, 1F - (ticksSinceBeat + partialTick) / 6F);
     }
 
     static void tick(LocalPlayer player) {
@@ -49,18 +44,18 @@ final class ArtifactMinigame {
         if (ticksSinceBeat < interval) return;
         beat++;
         ticksSinceBeat = 0;
-        interval = Math.max(MIN_INTERVAL, MAX_INTERVAL - 3 * hits);
+        interval = Math.max(14, MAX_INTERVAL - 3 * hits);
         player.playSound(SoundEvents.WARDEN_HEARTBEAT, 1F, 0.8F + 0.4F * progress());
         if (beat == 3 && hits == 0) player.displayClientMessage(Component.translatable("milf.artifact.strike", Component.keybind("key.attack")), true);
-        if (totalTicks >= AUTO_HIT_AFTER && lastUsedBeat < beat) {
+        if (totalTicks >= 300 && lastUsedBeat < beat) {
             lastUsedBeat = beat;
             hit(player);
         }
     }
 
     static void click(LocalPlayer player) {
-        boolean late = beat > 0 && ticksSinceBeat <= LATE_TICKS;
-        boolean early = ticksSinceBeat >= interval - EARLY_TICKS;
+        boolean late = beat > 0 && ticksSinceBeat <= 6;
+        boolean early = ticksSinceBeat >= interval - 3;
         int clickedBeat = late ? beat : beat + 1;
         if (clickedBeat <= lastUsedBeat) return;
         lastUsedBeat = clickedBeat;
@@ -71,7 +66,7 @@ final class ArtifactMinigame {
     private static void hit(LocalPlayer player) {
         hits++;
         ArtifactClient.flash();
-        HandParticles.smallShards(ArtifactHandRenderer.artifactPos());
+        HandParticles.shards(ArtifactHandRenderer.artifactPos());
         HandParticles.sparks(ArtifactHandRenderer.artifactPos(), style.color, 8, 0.03F);
         player.playSound(SoundEvents.AMETHYST_CLUSTER_BREAK, 0.9F, 0.9F + 0.4F * progress());
     }

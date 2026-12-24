@@ -3,7 +3,9 @@ package dev.wp.milfcore.datagen.models;
 import dev.wp.milfcore.MILostFavorCore;
 import dev.wp.milfcore.common.items.knife.KnifeForm;
 import dev.wp.milfcore.registries.MILFItems;
+import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -15,7 +17,22 @@ public class MILFItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
-        basicItem(MILFItems.UNKNOWN_ARTIFACT.get());
+        withExistingParent("unknown_artifact_closed", mcLoc("item/generated")).texture("layer0", modLoc("item/unknown_artifact"));
+        for (int i = 0; i <= 5; i++) {
+            withExistingParent("unknown_artifact_open_" + i, mcLoc("item/generated"))
+                    .texture("layer0", modLoc("item/unknown_artifact_window_" + i))
+                    .texture("layer1", modLoc("item/unknown_artifact_inside_" + i));
+        }
+        withExistingParent("unknown_artifact", mcLoc("builtin/entity"))
+                .guiLight(BlockModel.GuiLight.FRONT)
+                .texture("particle", modLoc("item/unknown_artifact"))
+                .transforms()
+                .transform(ItemDisplayContext.GROUND).translation(0F, 2F, 0F).scale(0.5F).end()
+                .transform(ItemDisplayContext.HEAD).rotation(0F, 180F, 0F).translation(0F, 13F, 7F).end()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).translation(0F, 3F, 1F).scale(0.55F).end()
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0F, -90F, 25F).translation(1.13F, 3.2F, 1.13F).scale(0.68F).end()
+                .transform(ItemDisplayContext.FIXED).rotation(0F, 180F, 0F).end()
+                .end();
         basicItem(MILFItems.FADED_TOME.get());
         basicItem(MILFItems.CRIMSON_VEIL_VIAL.get());
         basicItem(MILFItems.CRIMSON_VEIL_ELIXIR.get());

@@ -49,10 +49,6 @@ public final class ArtifactSeal extends SavedData {
         return tag;
     }
 
-    public byte[] close(String relic) {
-        return close(relic.getBytes(StandardCharsets.UTF_8));
-    }
-
     public byte[] close(byte[] content) {
         byte[] nonce = new byte[NONCE_LENGTH];
         RANDOM.nextBytes(nonce);

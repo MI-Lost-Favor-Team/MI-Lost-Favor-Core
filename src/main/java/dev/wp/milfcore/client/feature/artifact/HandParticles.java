@@ -40,14 +40,19 @@ final class HandParticles {
     }
 
     static void render(PoseStack poseStack, MultiBufferSource buffers, float partialTick) {
+        poseStack.pushPose();
+        poseStack.scale(0.8F, 0.8F, 0.8F);
         PARTICLES.forEach(particle -> particle.render(poseStack.last().pose(), buffers, partialTick));
+        poseStack.popPose();
     }
 
-    static void itemCrumbs(ItemStack stack, Vector3f from, Vector3f to) {
+    static void itemCrumbs(ItemStack stack, Vector3f center) {
         TextureAtlasSprite sprite = Minecraft.getInstance().getItemRenderer().getItemModelShaper().getItemModel(stack).getParticleIcon();
         ResourceLocation[] atlas = {sprite.atlasLocation()};
         for (int i = 0; i < 7; i++) {
-            HandParticle crumb = addMoving(randomDirection().mul(0.05F).add(from), to, 4 + RANDOM.nextInt(4), 0.011F, WHITE, atlas);
+            Vector3f direction = randomDirection();
+            HandParticle crumb = add(shellEdge(center, direction), direction.mul(0.012F).add(0F, 0.012F, 0F), 10 + RANDOM.nextInt(6), 0.011F, WHITE, atlas);
+            crumb.gravity = 0.004F;
             float u = RANDOM.nextInt(4) / 4F;
             float v = RANDOM.nextInt(4) / 4F;
             crumb.setUv(sprite.getU(u), sprite.getV(v), sprite.getU(u + 0.25F), sprite.getV(v + 0.25F));
@@ -56,8 +61,8 @@ final class HandParticles {
 
     static void sparks(Vector3f center, int color, int count, float speed) {
         for (int i = 0; i < count; i++) {
-            Vector3f velocity = randomDirection().mul(speed * (0.4F + RANDOM.nextFloat()));
-            HandParticle spark = add(new Vector3f(center), velocity, 12 + RANDOM.nextInt(16), 0.03F, i % 3 == 0 ? WHITE : color, GLITTER);
+            Vector3f direction = randomDirection();
+            HandParticle spark = add(shellEdge(center, direction), direction.mul(speed * (0.4F + RANDOM.nextFloat())), 12 + RANDOM.nextInt(16), 0.03F, i % 3 == 0 ? WHITE : color, GLITTER);
             spark.gravity = 0.002F;
             spark.friction = 0.93F;
         }
@@ -66,8 +71,8 @@ final class HandParticles {
     static void ring(Vector3f center, int color, int lifetime) {
         for (int i = 0; i < 16; i++) {
             float angle = Mth.TWO_PI * i / 16F;
-            Vector3f from = new Vector3f(Mth.cos(angle), Mth.sin(angle), 0F).mul(0.42F).add(center);
-            addMoving(from, center, lifetime, 0.024F, color, GLITTER);
+            Vector3f offset = new Vector3f(Mth.cos(angle), Mth.sin(angle), 0F).mul(0.42F);
+            add(new Vector3f(center).add(offset), offset.div(-lifetime), lifetime, 0.024F, color, GLITTER);
         }
     }
 
@@ -80,31 +85,31 @@ final class HandParticles {
     }
 
     static void shards(Vector3f center) {
-        for (int i = 0; i < 16; i++) shard(center, i % 4, i / 4, ArtifactHandRenderer.ARTIFACT_SIZE);
-    }
+        float size = ArtifactHandRenderer.ARTIFACT_SIZE / 4F;
+        for (int i = 0; i < 5; i++) {
+            int column = RANDOM.nextInt(4);
+            int row = RANDOM.nextInt(4);
+            if (RANDOM.nextBoolean()) column = RANDOM.nextBoolean() ? 0 : 3;
+            else row = RANDOM.nextBoolean() ? 0 : 3;
 
-    static void smallShards(Vector3f center) {
-        for (int i = 0; i < 3; i++) shard(center, RANDOM.nextInt(4), RANDOM.nextInt(4), ArtifactHandRenderer.ARTIFACT_SIZE / 2F);
-    }
-
-    private static void shard(Vector3f center, int column, int row, float artifactSize) {
-        Vector3f offset = new Vector3f(column - 1.5F, 1.5F - row, 0F).mul(artifactSize / 4F);
-        Vector3f velocity = new Vector3f(offset).mul(0.28F).add(0F, 0.028F, 0F);
-        HandParticle shard = add(offset.add(center), velocity, 20 + RANDOM.nextInt(8), artifactSize / 8F, WHITE, ARTIFACT);
-        shard.setUv(column / 4F, row / 4F, (column + 1) / 4F, (row + 1) / 4F);
-        shard.gravity = 0.005F;
-        shard.friction = 0.98F;
-        shard.spin = Mth.nextFloat(RANDOM, -0.3F, 0.3F);
-    }
-
-    private static HandParticle addMoving(Vector3f from, Vector3f to, int lifetime, float size, int color, ResourceLocation[] textures) {
-        return add(from, new Vector3f(to).sub(from).div(lifetime), lifetime, size, color, textures);
+            Vector3f offset = new Vector3f(column - 1.5F, 1.5F - row, 0F).mul(size);
+            Vector3f velocity = new Vector3f(offset).mul(0.28F).add(0F, 0.028F, 0F);
+            HandParticle shard = add(offset.add(center), velocity, 20 + RANDOM.nextInt(8), size / 2F, WHITE, ARTIFACT);
+            shard.setUv(column / 4F, row / 4F, (column + 1) / 4F, (row + 1) / 4F);
+            shard.gravity = 0.005F;
+            shard.friction = 0.98F;
+            shard.spin = Mth.nextFloat(RANDOM, -0.3F, 0.3F);
+        }
     }
 
     private static HandParticle add(Vector3f position, Vector3f velocity, int lifetime, float size, int color, ResourceLocation[] textures) {
         HandParticle particle = new HandParticle(position, velocity, lifetime, size, color, textures);
         PARTICLES.add(particle);
         return particle;
+    }
+
+    private static Vector3f shellEdge(Vector3f center, Vector3f direction) {
+        return new Vector3f(direction).mul(ArtifactHandRenderer.ARTIFACT_SIZE * Mth.nextFloat(RANDOM, 0.3F, 0.6F)).add(center);
     }
 
     private static Vector3f randomDirection() {
