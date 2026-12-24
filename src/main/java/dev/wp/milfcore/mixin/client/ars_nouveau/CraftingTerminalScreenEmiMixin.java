@@ -5,11 +5,15 @@ import com.hollingsworth.arsnouveau.client.container.IAutoFillTerminal;
 import com.hollingsworth.arsnouveau.client.gui.NoShadowTextField;
 import com.hollingsworth.arsnouveau.client.container.StoredItemStack;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import dev.wp.milfcore.client.compat.ars_nouveau.LecternEmiStacks;
 import dev.emi.emi.api.EmiApi;
-import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.runtime.EmiReloadManager;
+import dev.emi.emi.runtime.EmiTagKey;
 import dev.emi.emi.search.EmiSearch;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.ItemTags;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -47,6 +51,8 @@ public abstract class CraftingTerminalScreenEmiMixin {
     private String milf$lastViewer;
     @Unique
     private EmiSearch.CompiledQuery milf$emiQuery;
+    @Unique
+    private boolean milf$emiTagsCached;
 
     @Inject(method = "containerTick", at = @At("HEAD"))
     private void milf$pullEmiSearch(CallbackInfo ci) {
@@ -67,10 +73,29 @@ public abstract class CraftingTerminalScreenEmiMixin {
     @Inject(method = "updateSearch", at = @At("HEAD"))
     private void milf$compileEmiQuery(CallbackInfo ci) {
         this.milf$emiQuery = null;
-        if (this.searchType != 1) return;
+        if (this.searchType != 1 || !EmiReloadManager.isLoaded()) return;
         String text = this.searchField.getValue().trim();
         if (text.isEmpty() || !this.refreshItemList && this.searchLast.equals(text)) return;
+        if (!this.milf$emiTagsCached) milf$cacheEmiTags();
+        LecternEmiStacks.refresh();
         this.milf$emiQuery = new EmiSearch.CompiledQuery(text);
+    }
+
+    @Unique
+    private void milf$cacheEmiTags() {
+        Thread search = EmiSearch.searchThread;
+        if (search != null) {
+            try {
+                search.join();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }
+        EmiTagKey.fromRegistry(BuiltInRegistries.ITEM).forEach(key -> {});
+        EmiTagKey.fromRegistry(BuiltInRegistries.BLOCK).forEach(key -> {});
+        EmiTagKey.of(ItemTags.PLANKS);
+        this.milf$emiTagsCached = true;
     }
 
     @ModifyExpressionValue(
@@ -88,7 +113,7 @@ public abstract class CraftingTerminalScreenEmiMixin {
     private Iterator<StoredItemStack> milf$emiFilteredStacks(List<StoredItemStack> stacks) {
         if (this.milf$emiQuery == null) return stacks.iterator();
         List<StoredItemStack> matching = new ArrayList<>();
-        for (StoredItemStack stored : stacks) if (stored != null && stored.getStack() != null && this.milf$emiQuery.test(EmiStack.of(stored.getStack()))) matching.add(stored);
+        for (StoredItemStack stored : stacks) if (stored != null && stored.getStack() != null && this.milf$emiQuery.test(LecternEmiStacks.of(stored.getStack()))) matching.add(stored);
         return matching.iterator();
     }
 
