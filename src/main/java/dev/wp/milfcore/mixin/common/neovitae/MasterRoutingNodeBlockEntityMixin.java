@@ -4,6 +4,7 @@ import com.breakinblocks.neovitae.api.routing.RoutingChannel;
 import com.breakinblocks.neovitae.common.blockentity.routing.MasterRoutingNodeBlockEntity;
 import dev.wp.milfcore.common.compat.neovitae.RoutingPass;
 import dev.wp.milfcore.common.compat.neovitae.RoutingReach;
+import dev.wp.milfcore.common.util.TickScope;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
@@ -36,6 +37,9 @@ public abstract class MasterRoutingNodeBlockEntityMixin {
     @Unique
     private LongOpenHashSet milf$reach;
 
+    @Unique
+    private long milf$reachEpoch;
+
     @Shadow
     protected abstract List<BlockPos> getInputList(String channelId);
 
@@ -46,14 +50,18 @@ public abstract class MasterRoutingNodeBlockEntityMixin {
     private void milf$processChannel(RoutingChannel<?> channel, Level level, CallbackInfo ci) {
         ci.cancel();
         milf$inPass = true;
-        milf$reach = null;
+        long epoch = TickScope.epoch();
+        if (epoch == 0 || epoch != milf$reachEpoch) {
+            milf$reach = null;
+            milf$reachEpoch = epoch;
+        }
         try {
             RoutingPass.run((MasterRoutingNodeBlockEntity) (Object) this, channel, level, getInputList(channel.id()), getOutputList(channel.id()));
         } finally {
             milf$inPass = false;
-            milf$reach = null;
         }
     }
+
 
     @Inject(method = "isConnectedViaGraph", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$reachable(BlockPos startPos, CallbackInfoReturnable<Boolean> cir) {
