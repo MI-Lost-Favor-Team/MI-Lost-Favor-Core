@@ -195,7 +195,7 @@ dependencies {
     localRuntime compileOnly(packMod('neovitae'))
     localRuntime compileOnly(packMod('animus'))
     localRuntime compileOnly(packMod('modonomicon'))
-    localRuntime packMod('geckolib')
+    localRuntime compileOnly(packMod('geckolib'))
 
     localRuntime compileOnly(packMod("eccentric-tome-updated"))
     localRuntime compileOnly(packMod("findme"))
