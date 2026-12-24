@@ -1,35 +1,33 @@
 package dev.wp.milfcore.client.feature.knife;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.wp.milfcore.MILostFavorCore;
 import dev.wp.milfcore.common.items.knife.BloodOffering;
 import dev.wp.milfcore.registries.MILFItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
+import org.joml.Matrix4f;
 
 @EventBusSubscriber(modid = MILostFavorCore.MOD_ID, value = Dist.CLIENT)
 public final class BloodOfferingFirstPerson {
 
-    private static final float RAISE_TICKS = 6F;
-    private static final float CUT_AT = 8F;
-    private static final float VIAL_HEIGHT = -0.24F;
-    private static final float WOUND_HEIGHT = 0.02F;
-    private static final float DROP_SIZE = 0.016F;
-    private static final int DROPS = 3;
-    private static final ItemStack BLOOD = new ItemStack(Items.RED_CONCRETE);
+    // replaces red concrete, which had clotting issues
+    private static final ResourceLocation DROP = MILostFavorCore.locate("textures/misc/blood_drop.png");
 
     private BloodOfferingFirstPerson() {
     }
@@ -40,7 +38,7 @@ public final class BloodOfferingFirstPerson {
         if (player == null || !player.isUsingItem() || !player.getUseItem().is(MILFItems.RITUAL_KNIFE)) return;
         event.setCanceled(true);
         float ticks = player.getTicksUsingItem() + event.getPartialTick();
-        float raise = 1F - Mth.square(1F - Math.min(ticks / RAISE_TICKS, 1F));
+        float raise = 1F - Mth.square(1F - Math.min(ticks / 6F, 1F));
         float side = player.getMainArm() == HumanoidArm.RIGHT ? 1F : -1F;
 
         PoseStack pose = event.getPoseStack();
@@ -48,18 +46,18 @@ public final class BloodOfferingFirstPerson {
         pose.translate(0F, (raise - 1F) * 0.8F, 0F);
         if (event.getHand() == InteractionHand.MAIN_HAND) renderKnife(event, player, ticks, side);
         else {
-            renderCutHand(event, player, side);
+            renderHand(event, player, side);
             renderVial(event, player, ticks, side);
-            if (ticks >= CUT_AT) renderBlood(event, player, ticks - CUT_AT, side * 0.045F);
+            renderDrop(event, ticks, side);
         }
         pose.popPose();
     }
 
-    private static void renderCutHand(RenderHandEvent event, LocalPlayer player, float side) {
+    private static void renderHand(RenderHandEvent event, LocalPlayer player, float side) {
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
         pose.translate(side * 0.06F, 0.1F, -0.8F);
-        pose.mulPose(Axis.ZP.rotationDegrees(side * -42F));
+        pose.mulPose(Axis.ZP.rotationDegrees(side * -70F));
         pose.mulPose(Axis.YP.rotationDegrees(side * 90F));
         pose.translate(side * -0.375F, -0.75F, 0F);
         PlayerRenderer renderer = (PlayerRenderer) Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player);
@@ -69,44 +67,51 @@ public final class BloodOfferingFirstPerson {
     }
 
     private static void renderVial(RenderHandEvent event, LocalPlayer player, float ticks, float side) {
-        boolean filled = ticks >= BloodOffering.DURATION * 0.7F;
+        boolean filled = ticks >= BloodOffering.FILLED_AT;
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
-        pose.translate(side * 0.095F, VIAL_HEIGHT, -0.75F);
+        pose.translate(side * 0.17F, -0.27F, -0.75F);
         if (side > 0F) pose.mulPose(Axis.YP.rotationDegrees(180F));
         pose.scale(0.25F, 0.25F, 0.25F);
         renderItem(event, player, new ItemStack(filled ? MILFItems.CRIMSON_VEIL_ELIXIR.get() : MILFItems.CRIMSON_VEIL_VIAL.get()));
         pose.popPose();
     }
 
-    private static void renderBlood(RenderHandEvent event, LocalPlayer player, float ticks, float x) {
-        float depth = -0.66F;
-        float wound = Math.min(ticks / RAISE_TICKS, 1F);
-        renderBloodBox(event, player, x, WOUND_HEIGHT, depth, 0.015F, 0.1F * wound);
-        for (int drop = 0; drop < DROPS; drop++) {
-            float fall = ticks / 9F - (float) drop / DROPS;
-            if (fall > 0F) {
-                float progress = Mth.square(Mth.frac(fall));
-                renderBloodBox(event, player, x, Mth.lerp(progress, WOUND_HEIGHT - 0.05F, VIAL_HEIGHT + 0.08F), depth, DROP_SIZE, DROP_SIZE * 1.5F);
-            }
+    private static void renderDrop(RenderHandEvent event, float ticks, float side) {
+        if (ticks < BloodOffering.PRICK_AT || ticks >= BloodOffering.FILLED_AT) {
+            return;
         }
-    }
+        float time = (ticks - BloodOffering.PRICK_AT) % BloodOffering.DROP_INTERVAL;
+        float size = Math.min(time / 12F, 1F) * 0.07F;
+        float fall = Mth.square(Math.max(time - 12F, 0F) / 8F) * 0.14F;
 
-    private static void renderBloodBox(RenderHandEvent event, LocalPlayer player, float x, float y, float z, float width, float height) {
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
-        pose.translate(x, y, z);
-        pose.scale(width, height, 0.01F);
-        renderItem(event, player, BLOOD);
+        pose.translate(side * 0.1F, -0.01F - fall, -0.66F);
+        pose.scale(size, size, size);
+        Matrix4f matrix = pose.last().pose();
+        VertexConsumer buffer = event.getMultiBufferSource().getBuffer(RenderType.text(DROP));
+        buffer.addVertex(matrix, -0.5F, 0F, 0F).setColor(-1).setUv(0F, 0F).setLight(event.getPackedLight());
+        buffer.addVertex(matrix, -0.5F, -1F, 0F).setColor(-1).setUv(0F, 1F).setLight(event.getPackedLight());
+        buffer.addVertex(matrix, 0.5F, -1F, 0F).setColor(-1).setUv(1F, 1F).setLight(event.getPackedLight());
+        buffer.addVertex(matrix, 0.5F, 0F, 0F).setColor(-1).setUv(1F, 0F).setLight(event.getPackedLight());
         pose.popPose();
     }
 
     private static void renderKnife(RenderHandEvent event, LocalPlayer player, float ticks, float side) {
-        float sweep = Mth.sin(ticks * 0.45F) * 0.12F;
+        float x = 0.31F;
+        float y = 0.01F;
+        if (ticks < BloodOffering.PRICK_AT) {
+            x += 0.12F - Mth.square(Math.max(ticks - 6F, 0F) / 6F) * 0.12F;
+        } else {
+            float leave = Mth.clamp((ticks - BloodOffering.PRICK_AT - 1F) / 8F, 0F, 1F);
+            x += leave * 0.48F;
+            y -= leave * leave * 0.7F;
+        }
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
-        pose.translate(side * (0.15F + sweep), 0.03F - sweep * 0.4F, -0.62F);
-        pose.mulPose(Axis.ZP.rotationDegrees(side > 0F ? 115F : -25F));
+        pose.translate(side * x, y, -0.7F);
+        pose.mulPose(Axis.ZP.rotationDegrees(side > 0F ? 135F : -45F));
         pose.scale(0.42F, 0.42F, 0.42F);
         renderItem(event, player, player.getUseItem());
         pose.popPose();

@@ -23,7 +23,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -100,19 +99,15 @@ public class RitualKnifeItem extends SwordItem {
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.BRUSH;
-    }
-
-    @Override
     public int getUseDuration(ItemStack stack, LivingEntity entity) {
         return BloodOffering.DURATION;
     }
 
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remainingTicks) {
+        int bleeding = BloodOffering.DURATION - remainingTicks - BloodOffering.PRICK_AT;
         if (!BloodOffering.holdsVial(entity)) entity.stopUsingItem();
-        else if (remainingTicks % 8 == 0 && !level.isClientSide()) level.playSound(null, entity.blockPosition(), SoundEvents.POINTED_DRIPSTONE_DRIP_LAVA_INTO_CAULDRON, SoundSource.PLAYERS, 1F, 0.8F);
+        else if (bleeding > 0 && bleeding % BloodOffering.DROP_INTERVAL == 0 && !level.isClientSide()) level.playSound(null, entity.blockPosition(), SoundEvents.POINTED_DRIPSTONE_DRIP_LAVA_INTO_CAULDRON, SoundSource.PLAYERS, 1F, 0.8F);
     }
 
     @Override

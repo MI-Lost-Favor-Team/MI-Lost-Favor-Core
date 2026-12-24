@@ -15,6 +15,9 @@ import net.minecraft.world.level.Level;
 public final class BloodOffering {
 
     public static final int DURATION = 80;
+    public static final int PRICK_AT = 12;
+    public static final int DROP_INTERVAL = 20;
+    public static final int FILLED_AT = PRICK_AT + DROP_INTERVAL * 3;
     private static final float BLOOD_COST = 4F;
 
     private BloodOffering() {
