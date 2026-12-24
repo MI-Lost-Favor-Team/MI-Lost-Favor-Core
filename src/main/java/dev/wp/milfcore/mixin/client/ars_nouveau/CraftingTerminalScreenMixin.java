@@ -11,6 +11,8 @@ import com.hollingsworth.arsnouveau.client.container.StoredItemStack;
 import com.hollingsworth.arsnouveau.client.gui.NoShadowTextField;
 import com.hollingsworth.arsnouveau.client.gui.TerminalScrollSlider;
 import com.hollingsworth.arsnouveau.client.gui.buttons.StateButton;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.wp.milfcore.client.ClientConfig;
 import dev.wp.milfcore.client.compat.ars_nouveau.CreativeTabComparator;
@@ -26,10 +28,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -220,20 +220,13 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
         return (this.expanded ? 7 : 3) + this.milf$extraRows;
     }
 
-    @ModifyConstant(
-            method = "scrollTo(I)V",
-            constant = {@Constant(intValue = 7), @Constant(intValue = 3)}
+    @ModifyExpressionValue(
+            method = {"scrollTo(I)V", "updateSearch"},
+            at = {@At(value = "CONSTANT", args = "intValue=7"), @At(value = "CONSTANT", args = "intValue=3")},
+            require = 4
     )
-    private int milf$scrollRowCount(int original) {
-        return original == 7 ? 7 + this.milf$extraRows : 3 + this.milf$extraRows;
-    }
-
-    @ModifyConstant(
-            method = "updateSearch",
-            constant = {@Constant(intValue = 7), @Constant(intValue = 3)}
-    )
-    private int milf$maxScrollRows(int original) {
-        return original == 7 ? 7 + this.milf$extraRows : 3 + this.milf$extraRows;
+    private int milf$addExtraRows(int rows) {
+        return rows + this.milf$extraRows;
     }
 
     @Inject(method = "renderBg", at = @At("TAIL"))
@@ -248,12 +241,11 @@ public abstract class CraftingTerminalScreenMixin extends AbstractContainerScree
         DocClientUtils.blit(graphics, DocAssets.STORAGE_SEARCH_PAPER, this.leftPos + 102, stripTop + 3);
     }
 
-    @Inject(method = "hasClickedOutside", at = @At("RETURN"), cancellable = true)
-    private void milf$clickAbovePanel(double mouseX, double mouseY, int guiLeftIn, int guiTopIn, int mouseButton, CallbackInfoReturnable<Boolean> cir) {
-        if (cir.getReturnValue() && this.milf$extraRows > 0) {
-            int stripTop = guiTopIn - this.milf$extraRows * MILF_ROW_HEIGHT;
-            cir.setReturnValue(mouseX < guiLeftIn || mouseY < stripTop || mouseX >= guiLeftIn + this.imageWidth || mouseY >= guiTopIn + this.imageHeight);
-        }
+    @ModifyReturnValue(method = "hasClickedOutside", at = @At("RETURN"))
+    private boolean milf$clickAbovePanel(boolean outside, double mouseX, double mouseY, int guiLeftIn, int guiTopIn, int mouseButton) {
+        if (!outside || this.milf$extraRows <= 0) return outside;
+        int stripTop = guiTopIn - this.milf$extraRows * MILF_ROW_HEIGHT;
+        return mouseX < guiLeftIn || mouseY < stripTop || mouseX >= guiLeftIn + this.imageWidth || mouseY >= guiTopIn + this.imageHeight;
     }
 
     @ModifyArg(

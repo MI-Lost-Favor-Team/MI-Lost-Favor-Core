@@ -2,8 +2,7 @@ package dev.wp.milfcore.mixin.common.sfm;
 
 import ca.teamdman.sfm.common.program.LimitedInputSlot;
 import ca.teamdman.sfm.common.program.LimitedOutputSlot;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.wp.milfcore.common.compat.sfm.BulkOutputSlot;
 import dev.wp.milfcore.common.compat.sfm.OutputSlotFilter;
@@ -31,7 +30,7 @@ public abstract class OutputStatementFilterMixin {
     @Unique
     private OutputView milf$view;
 
-    @WrapOperation(
+    @ModifyExpressionValue(
             method = "tick(Lca/teamdman/sfm/common/program/ProgramContext;)V",
             remap = false,
             at = @At(
@@ -41,13 +40,13 @@ public abstract class OutputStatementFilterMixin {
             )
     )
     private Iterator<LimitedOutputSlot> milf$filterOutputs(
-            ArrayDeque<LimitedOutputSlot> outputs,
-            Operation<Iterator<LimitedOutputSlot>> original,
+            Iterator<LimitedOutputSlot> original,
+            @Local(ordinal = 1) ArrayDeque<LimitedOutputSlot> outputs,
             @Local(ordinal = 0) ArrayDeque<LimitedInputSlot> inputs,
             @Local(ordinal = 0) LimitedInputSlot input
     ) {
         if (milf$preparedFor != outputs) milf$prepare(inputs, outputs);
-        if (milf$view == null) return original.call(outputs);
+        if (milf$view == null) return original;
         Object stack = input.peekStackInSlot();
         return milf$view.iterator(stack instanceof ItemStack itemStack && !itemStack.isEmpty() ? itemStack.getItem() : null);
     }

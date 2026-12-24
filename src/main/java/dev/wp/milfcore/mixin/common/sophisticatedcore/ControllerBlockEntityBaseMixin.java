@@ -1,5 +1,7 @@
 package dev.wp.milfcore.mixin.common.sophisticatedcore;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.wp.milfcore.common.util.TickScope;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
@@ -40,18 +42,13 @@ public abstract class ControllerBlockEntityBaseMixin {
     @Unique
     private int milf$lastIndex;
 
-    @Inject(method = "getIndexForSlot", at = @At("HEAD"), cancellable = true, remap = false)
-    private void milf$binarySearchIndex(int slot, CallbackInfoReturnable<Integer> cir) {
-        if (slot < 0) {
-            cir.setReturnValue(-1);
-            return;
-        }
+    @ModifyExpressionValue(method = "getIndexForSlot", at = @At(value = "CONSTANT", args = "intValue=0"), remap = false)
+    private int milf$startAtOwningIndex(int start, int slot) {
         int size = baseIndexes.size();
         for (int hint = milf$lastIndex, end = hint + 2; hint < end && hint < size; hint++) {
             if (slot < baseIndexes.get(hint) && (hint == 0 || slot >= baseIndexes.get(hint - 1))) {
                 milf$lastIndex = hint;
-                cir.setReturnValue(hint);
-                return;
+                return hint;
             }
         }
         int low = 0;
@@ -62,7 +59,7 @@ public abstract class ControllerBlockEntityBaseMixin {
             else low = mid + 1;
         }
         if (low < size) milf$lastIndex = low;
-        cir.setReturnValue(low < size ? low : -1);
+        return low;
     }
 
     @Inject(method = "getHandlerFromIndex", at = @At("HEAD"), cancellable = true, remap = false)
@@ -76,10 +73,11 @@ public abstract class ControllerBlockEntityBaseMixin {
         if (handler != null) cir.setReturnValue(handler);
     }
 
-    @Inject(method = "getHandlerFromIndex", at = @At("RETURN"), remap = false)
-    private void milf$markHandlerVerified(int index, CallbackInfoReturnable<IItemHandlerModifiable> cir) {
-        if (!TickScope.active() || index < 0 || index >= storageKeys.size() || cir.getReturnValue() == EmptyItemHandler.INSTANCE) return;
+    @ModifyReturnValue(method = "getHandlerFromIndex", at = @At("RETURN"), remap = false)
+    private IItemHandlerModifiable milf$markHandlerVerified(IItemHandlerModifiable handler, int index) {
+        if (!TickScope.active() || index < 0 || index >= storageKeys.size() || handler == EmptyItemHandler.INSTANCE) return handler;
         if (milf$verifiedEpoch.length < storageKeys.size()) milf$verifiedEpoch = new long[storageKeys.size()];
         milf$verifiedEpoch[index] = TickScope.epoch();
+        return handler;
     }
 }

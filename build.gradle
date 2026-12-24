@@ -204,6 +204,7 @@ dependencies {
     localRuntime compileOnly(packMod("forge-cit"))
     compileOnly(packMod("clientsort"))
     localRuntime packMod("starbunclemania")
+    localRuntime compileOnly(packMod("hexerei"))
     localRuntime compileOnly(packMod("fwa"))
     localRuntime compileOnly(packMod("immediatelyfast"))
     localRuntime compileOnly(packMod("malum"))

@@ -1,7 +1,6 @@
 package dev.wp.milfcore.mixin.common.minecraft;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.resources.ResourceKey;
@@ -18,7 +17,7 @@ public abstract class RandomizableContainerBlockEntityMixin {
     @Shadow
     public abstract ResourceKey<LootTable> getLootTable();
 
-    @WrapOperation(
+    @WrapWithCondition(
             method = {"isEmpty", "getItem", "removeItem", "removeItemNoUpdate", "setItem"},
             at = @At(
                     value = "INVOKE",
@@ -26,7 +25,7 @@ public abstract class RandomizableContainerBlockEntityMixin {
             ),
             require = 5
     )
-    private void milf$unpackOnlyWithLootTable(RandomizableContainerBlockEntity container, Player player, Operation<Void> original) {
-        if (getLootTable() != null) original.call(container, player);
+    private boolean milf$unpackOnlyWithLootTable(RandomizableContainerBlockEntity container, Player player) {
+        return getLootTable() != null;
     }
 }

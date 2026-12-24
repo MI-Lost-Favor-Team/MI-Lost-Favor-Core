@@ -5,6 +5,9 @@ import com.hollingsworth.arsnouveau.client.container.IAutoFillTerminal;
 import com.hollingsworth.arsnouveau.client.gui.NoShadowTextField;
 import com.hollingsworth.arsnouveau.client.container.StoredItemStack;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReceiver;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.wp.milfcore.client.compat.ars_nouveau.LecternEmiStacks;
 import dev.emi.emi.api.EmiApi;
 import dev.emi.emi.runtime.EmiReloadManager;
@@ -19,11 +22,9 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 @Restriction(
@@ -106,27 +107,27 @@ public abstract class CraftingTerminalScreenEmiMixin {
         return this.milf$emiQuery == null ? search : "";
     }
 
-    @Redirect(
+    @ModifyReceiver(
             method = "updateSearch",
             at = @At(value = "INVOKE", target = "Ljava/util/List;iterator()Ljava/util/Iterator;")
     )
-    private Iterator<StoredItemStack> milf$emiFilteredStacks(List<StoredItemStack> stacks) {
-        if (this.milf$emiQuery == null) return stacks.iterator();
+    private List<StoredItemStack> milf$emiFilteredStacks(List<StoredItemStack> stacks) {
+        if (this.milf$emiQuery == null) return stacks;
         List<StoredItemStack> matching = new ArrayList<>();
         for (StoredItemStack stored : stacks) if (stored != null && stored.getStack() != null && this.milf$emiQuery.test(LecternEmiStacks.of(stored.getStack()))) matching.add(stored);
-        return matching.iterator();
+        return matching;
     }
 
-    @Redirect(
+    @WrapOperation(
             method = "updateSearch",
             at = @At(
                     value = "INVOKE",
                     target = "Lcom/hollingsworth/arsnouveau/client/container/IAutoFillTerminal;sync(Ljava/lang/String;)V"
             )
     )
-    private void milf$skipViewerEcho(String searchString) {
+    private void milf$skipViewerEcho(String searchString, Operation<Void> original) {
         if (!this.milf$pulledFromViewer) {
-            IAutoFillTerminal.sync(searchString);
+            original.call(searchString);
             this.milf$lastViewer = EmiApi.getSearchText();
             return;
         }

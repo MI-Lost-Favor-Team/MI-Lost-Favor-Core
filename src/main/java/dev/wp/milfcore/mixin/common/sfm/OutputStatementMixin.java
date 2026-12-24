@@ -3,8 +3,10 @@ package dev.wp.milfcore.mixin.common.sfm;
 import ca.teamdman.sfm.common.program.IOutputResourceTracker;
 import ca.teamdman.sfm.common.program.LimitedInputSlot;
 import ca.teamdman.sfm.common.program.LimitedOutputSlot;
+import ca.teamdman.sfm.common.program.ProgramContext;
 import ca.teamdman.sfm.common.resourcetype.ResourceType;
 import ca.teamdman.sfml.ast.OutputStatement;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -16,7 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Restriction(require = @Condition("sfm"))
@@ -44,7 +45,7 @@ public abstract class OutputStatementMixin {
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
-    @Redirect(
+    @WrapWithCondition(
             method = "gatherSlotsForCap",
             remap = false,
             at = @At(
@@ -52,8 +53,8 @@ public abstract class OutputStatementMixin {
                     target = "Lca/teamdman/sfm/common/program/IOutputResourceTracker;updateRetentionObservation(Lca/teamdman/sfm/common/resourcetype/ResourceType;Ljava/lang/Object;)V"
             )
     )
-    private void milf$observeOnlyFiniteRetention(IOutputResourceTracker tracker, ResourceType type, Object stack) {
-        if (tracker.getResourceLimit().limit().retention().number().value() != Long.MAX_VALUE) tracker.updateRetentionObservation(type, stack);
+    private boolean milf$observeOnlyFiniteRetention(IOutputResourceTracker tracker, ResourceType type, Object stack) {
+        return tracker.getResourceLimit().limit().retention().number().value() != Long.MAX_VALUE;
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
@@ -62,7 +63,8 @@ public abstract class OutputStatementMixin {
             remap = false,
             at = @At(
                     value = "INVOKE",
-                    target = "Lca/teamdman/sfm/common/program/LimitedOutputSlot;insert(Ljava/lang/Object;Z)Ljava/lang/Object;"
+                    target = "Lca/teamdman/sfm/common/program/LimitedOutputSlot;insert(Ljava/lang/Object;Z)Ljava/lang/Object;",
+                    ordinal = 0
             )
     )
     private static Object milf$simulateWhatWillMove(
@@ -70,7 +72,8 @@ public abstract class OutputStatementMixin {
             Object stack,
             boolean simulate,
             Operation<Object> original,
-            @Local(argsOnly = true) LimitedInputSlot source,
+            ProgramContext context,
+            LimitedInputSlot source,
             @Local(ordinal = 0) long amountAvailableToMove
     ) {
         if (!simulate || !(stack instanceof ItemStack sourceStack) || sourceStack.getCount() <= 1) return original.call(slot, stack, simulate);

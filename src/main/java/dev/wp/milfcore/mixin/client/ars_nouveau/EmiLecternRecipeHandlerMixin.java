@@ -2,6 +2,8 @@ package dev.wp.milfcore.mixin.client.ars_nouveau;
 
 import com.hollingsworth.arsnouveau.client.container.StoredItemStack;
 import com.hollingsworth.arsnouveau.client.emi.EmiLecternRecipeHandler;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.handler.EmiCraftContext;
 import dev.emi.emi.api.recipe.handler.StandardRecipeHandler;
@@ -18,7 +20,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.ArrayList;
@@ -34,19 +35,19 @@ import java.util.Set;
 )
 @Mixin(EmiLecternRecipeHandler.class)
 public abstract class EmiLecternRecipeHandlerMixin {
-    @Redirect(
+    @WrapOperation(
             method = "getInputSources",
             at = @At(value = "INVOKE", target = "Lcom/hollingsworth/arsnouveau/client/container/StoredItemStack;getActualStack()Lnet/minecraft/world/item/ItemStack;")
     )
-    private ItemStack milf$storedAmount(StoredItemStack stored) {
+    private ItemStack milf$storedAmount(StoredItemStack stored, Operation<ItemStack> original) {
         return stored.getStack().copyWithCount((int) Math.min(stored.getQuantity(), Integer.MAX_VALUE / 2));
     }
 
-    @Redirect(
+    @WrapOperation(
             method = "getInputSources",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/SimpleContainer;setItem(ILnet/minecraft/world/item/ItemStack;)V", ordinal = 0)
     )
-    private void milf$keepStoredAmount(SimpleContainer container, int index, ItemStack stack) {
+    private void milf$keepStoredAmount(SimpleContainer container, int index, ItemStack stack, Operation<Void> original) {
         container.getItems().set(index, stack);
     }
 

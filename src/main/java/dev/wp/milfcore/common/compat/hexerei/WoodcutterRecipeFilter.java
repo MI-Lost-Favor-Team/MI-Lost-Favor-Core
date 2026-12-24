@@ -6,7 +6,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 
 import java.util.ArrayList;
@@ -21,21 +20,13 @@ public final class WoodcutterRecipeFilter {
             ItemTags.WOODEN_TRAPDOORS, ItemTags.WOODEN_BUTTONS, ItemTags.WOODEN_FENCES, ItemTags.FENCE_GATES, ItemTags.WOODEN_PRESSURE_PLATES
     );
 
-    private static Collection<RecipeHolder<?>> relevant;
-
     private WoodcutterRecipeFilter() {
     }
 
-    public static void reset() {
-        relevant = null;
-    }
-
-    public static Collection<RecipeHolder<?>> relevant(RecipeManager manager, RegistryAccess access) {
-        if (!enabled) return manager.getRecipes();
-        Collection<RecipeHolder<?>> cached = relevant;
-        if (cached != null) return cached;
+    public static Collection<RecipeHolder<?>> relevant(Collection<RecipeHolder<?>> recipes, RegistryAccess access) {
+        if (!enabled) return recipes;
         List<RecipeHolder<?>> out = new ArrayList<>();
-        for (RecipeHolder<?> holder : manager.getRecipes()) {
+        for (RecipeHolder<?> holder : recipes) {
             if (holder.value().getType() != RecipeType.CRAFTING) continue;
             ItemStack output = holder.value().getResultItem(access);
             for (TagKey<Item> tag : TAGS) {
@@ -45,7 +36,6 @@ public final class WoodcutterRecipeFilter {
                 }
             }
         }
-        relevant = out;
         return out;
     }
 }

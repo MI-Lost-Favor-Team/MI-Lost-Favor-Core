@@ -4,6 +4,9 @@
   "plugin": "dev.wp.milfcore.mixin.MixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  },
   "client": [],
   "mixins": [],
   "injectors": {

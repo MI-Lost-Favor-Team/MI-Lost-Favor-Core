@@ -4,6 +4,8 @@ import aztech.modern_industrialization.inventory.ConfigurableItemStack;
 import aztech.modern_industrialization.inventory.MIFluidStorage;
 import aztech.modern_industrialization.inventory.MIItemStorage;
 import ca.teamdman.sfm.common.program.LimitedOutputSlot;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.wp.milfcore.common.compat.sfm.FluidRefusals;
 import dev.wp.milfcore.common.compat.sfm.OutputSlotFilter;
 import dev.wp.milfcore.mixin.common.modern_industrialization.AbstractConfigurableStackAccessor;
@@ -31,11 +33,15 @@ public abstract class LimitedOutputSlotModernIndustrializationMixin {
     @Shadow
     public int slot;
 
-    @Inject(method = "isDone", at = @At("HEAD"), cancellable = true, remap = false)
-    private void milf$skipSlotsThatRefusePipes(CallbackInfoReturnable<Boolean> cir) {
-        if (!(handler instanceof MIItemStorage.ItemHandler itemHandler)) return;
+    @ModifyExpressionValue(
+            method = "isDone",
+            remap = false,
+            at = @At(value = "INVOKE", target = "Lca/teamdman/sfm/common/resourcetype/ResourceType;getSlots(Ljava/lang/Object;)I")
+    )
+    private int milf$skipSlotsThatRefusePipes(int slots) {
+        if (!(handler instanceof MIItemStorage.ItemHandler itemHandler)) return slots;
         List<?> stacks = ((MIStorageAccessor) ((MIItemHandlerAccessor) itemHandler).milf$storage()).milf$stacks();
-        if (slot >= 0 && slot < stacks.size() && !((AbstractConfigurableStackAccessor) stacks.get(slot)).milf$pipesInsert()) cir.setReturnValue(true);
+        return slot >= 0 && slot < stacks.size() && !((AbstractConfigurableStackAccessor) stacks.get(slot)).milf$pipesInsert() ? 0 : slots;
     }
 
     @Inject(
@@ -54,13 +60,14 @@ public abstract class LimitedOutputSlotModernIndustrializationMixin {
         else if (stack instanceof FluidStack fluid && FluidRefusals.refused(handler, fluid)) cir.setReturnValue(fluid);
     }
 
-    @Inject(method = "insert(Ljava/lang/Object;Z)Ljava/lang/Object;", at = @At("RETURN"), remap = false)
-    private void milf$classifyAfterInsert(Object stack, boolean simulate, CallbackInfoReturnable<Object> cir) {
+    @ModifyReturnValue(method = "insert(Ljava/lang/Object;Z)Ljava/lang/Object;", at = @At("RETURN"), remap = false)
+    private Object milf$classifyAfterInsert(Object result, Object stack, boolean simulate) {
         if (!simulate) milf$classify();
         else if (handler instanceof MIFluidStorage.FluidHandler && stack instanceof FluidStack fluid && !fluid.isEmpty()
-                && cir.getReturnValue() instanceof FluidStack remainder && remainder.getAmount() == fluid.getAmount()) {
+                && result instanceof FluidStack remainder && remainder.getAmount() == fluid.getAmount()) {
             FluidRefusals.remember(handler, fluid);
         }
+        return result;
     }
 
     @Unique

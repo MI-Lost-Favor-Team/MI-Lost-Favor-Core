@@ -1,13 +1,12 @@
 package dev.wp.milfcore.mixin.client.citresewn;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import schm.shsupercm.citresewn.cit.CITCache;
 import schm.shsupercm.citresewn.defaults.cit.types.TypeArmor;
 import schm.shsupercm.citresewn.defaults.cit.types.TypeElytra;
@@ -57,8 +56,8 @@ public abstract class ItemStackCacheMixin implements TypeItem.CITCacheItem, Type
         return cache;
     }
 
-    @Inject(method = "hasFoil", at = @At("HEAD"), cancellable = true)
-    private void milf$disableDefaultGlint(CallbackInfoReturnable<Boolean> cir) {
-        if (TypeEnchantment.CONTAINER.shouldNotApplyDefaultGlint()) cir.setReturnValue(false);
+    @ModifyReturnValue(method = "hasFoil", at = @At("RETURN"))
+    private boolean milf$disableDefaultGlint(boolean foil) {
+        return foil && !TypeEnchantment.CONTAINER.shouldNotApplyDefaultGlint();
     }
 }

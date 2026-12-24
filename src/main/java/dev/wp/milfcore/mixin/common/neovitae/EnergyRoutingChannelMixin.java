@@ -3,7 +3,6 @@ package dev.wp.milfcore.mixin.common.neovitae;
 import com.breakinblocks.neovitae.common.routing.EnergyRoutingChannel;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import dev.wp.milfcore.common.compat.neovitae.NodeCapabilityHolder;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
@@ -33,7 +32,7 @@ public abstract class EnergyRoutingChannelMixin {
             BlockPos pos,
             Object side,
             Operation<Object> original,
-            @Local(argsOnly = true) BlockEntity node
+            BlockEntity node
     ) {
         if (!(node instanceof NodeCapabilityHolder holder)) return original.call(level, capability, pos, side);
         return holder.milf$capabilities().find(level, capability, pos, (Direction) side);
@@ -54,7 +53,7 @@ public abstract class EnergyRoutingChannelMixin {
             BlockPos pos,
             Object side,
             Operation<Object> original,
-            @Local(argsOnly = true) BlockEntity node
+            BlockEntity node
     ) {
         if (!(node instanceof NodeCapabilityHolder holder)) return original.call(level, capability, pos, side);
         return holder.milf$capabilities().find(level, capability, pos, (Direction) side);

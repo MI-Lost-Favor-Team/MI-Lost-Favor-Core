@@ -3,6 +3,7 @@ package dev.wp.milfcore.mixin.common.neovitae;
 import com.breakinblocks.neovitae.api.routing.IFilterKey;
 import com.breakinblocks.neovitae.api.routing.IItemFilter;
 import com.breakinblocks.neovitae.common.routing.BlacklistItemFilter;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.wp.milfcore.common.compat.neovitae.RoutingOutputRejection;
 import dev.wp.milfcore.common.compat.neovitae.RoutingScanMemo;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
@@ -43,11 +44,12 @@ public abstract class BlacklistItemFilterMixin {
         milf$scan.begin(itemHandler.getSlots());
     }
 
-    @Inject(method = "transferThroughInputFilter", at = @At("RETURN"), remap = false)
-    private void milf$finishScan(IItemFilter outputFilter, int maxTransfer, CallbackInfoReturnable<Integer> cir) {
+    @ModifyReturnValue(method = "transferThroughInputFilter", at = @At("RETURN"), remap = false)
+    private int milf$finishScan(int transferred) {
         milf$output = null;
         milf$last = null;
-        milf$scan.finish(cir.getReturnValue());
+        milf$scan.finish(transferred);
+        return transferred;
     }
 
     @Redirect(
