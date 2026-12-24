@@ -26,6 +26,13 @@ repositories {
     }
 
     maven {
+        url = 'https://modmaven.dev'
+        content {
+            includeGroup 'de.mari_023'
+        }
+    }
+
+    maven {
         url = 'https://maven.fallenbreath.me/releases'
     }
 
@@ -195,7 +202,7 @@ dependencies {
     localRuntime compileOnly(packMod('neovitae'))
     localRuntime compileOnly(packMod('animus'))
     localRuntime compileOnly(packMod('modonomicon'))
-    localRuntime packMod('geckolib')
+    localRuntime compileOnly(packMod('geckolib'))
 
     localRuntime compileOnly(packMod("eccentric-tome-updated"))
     localRuntime compileOnly(packMod("findme"))
@@ -235,6 +242,14 @@ dependencies {
     localRuntime compileOnly(packMod("reliquified-artifacts"))
     localRuntime compileOnly(packMod("ars-elemental"))
     localRuntime compileOnly(packMod("ars-additions"))
+    localRuntime compileOnly(packMod("applied-energistics-2"))
+    localRuntime packMod("applied-energistics-2-wireless-terminals")
+    compileOnly("de.mari_023:ae2wtlib_api:19.6.1") { transitive = false }
+
+    // MI-Lost-Favor-Additions is compiled against its sibling checkout until a release with the hooks is in the pack
+    localRuntime compileOnly(files(providers.gradleProperty('additions_jar').getOrElse("${rootDir}/../MI-Lost-Favor-Additions/build/libs/milf_additions-0.8.0.jar")))
+    localRuntime packMod("large-ore-deposits")
+    localRuntime packMod("forgeendertech")
     localRuntime packMod("fzzy-config")
     localRuntime packMod("simply-tooltips")
     localRuntime packMod("resourceful-lib")
