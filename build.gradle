@@ -204,7 +204,6 @@ dependencies {
     localRuntime compileOnly(packMod("findme"))
 
     localRuntime compileOnly(packMod("lodestone"))
-    localRuntime compileOnly(packMod("forge-cit"))
     compileOnly(packMod("clientsort"))
     localRuntime packMod("starbunclemania")
     localRuntime compileOnly(packMod("hexerei"))
