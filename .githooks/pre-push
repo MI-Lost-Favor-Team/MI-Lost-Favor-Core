@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+export_dir=
+trap '[ -z "$export_dir" ] || rm -rf "$export_dir"' EXIT
+
+matches_worktree() {
+    git diff --quiet "$1" -- && [ -z "$(git ls-files --others --exclude-standard)" ]
+}
+
+check() {
+    if matches_worktree "$1"; then
+        ./gradlew spotlessCheck -q --console=plain
+        return
+    fi
+    local args=() status=0
+    export_dir=$(mktemp -d) || return 1
+    git archive "$1" | tar -x -C "$export_dir" || return 1
+    local lock="$root/../../MI-Lost-Favor/src/pakku-lock.json"
+    [ ! -f "$lock" ] || args+=("-Ppakku_lock=$(realpath "$lock")")
+    (cd "$export_dir" && ./gradlew spotlessCheck -q --console=plain "${args[@]}") || status=$?
+    rm -rf "$export_dir"
+    export_dir=
+    return "$status"
+}
+
+while read -r local_ref local_sha _ _; do
+    [[ ! $local_sha =~ ^0+$ ]] || continue
+    commit=$(git rev-parse --verify --quiet "$local_sha^{commit}") || continue
+    git cat-file -e "$commit:gradle/formatting.gradle" 2>/dev/null || continue
+    if ! check "$commit" </dev/null >&2; then
+        echo "Push rejected: spotlessCheck failed for $local_ref. Run ./gradlew spotlessApply, commit the result and push again." >&2
+        exit 1
+    fi
+done

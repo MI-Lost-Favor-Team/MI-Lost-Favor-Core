@@ -14,7 +14,10 @@ import com.sun.source.util.JavacTask
 import com.sun.source.util.SourcePositions
 import com.sun.source.util.TreeScanner
 import com.sun.source.util.Trees
+import groovy.transform.CompileStatic
+import org.gradle.process.ExecSpec
 
+import javax.inject.Inject
 import javax.tools.Diagnostic
 import javax.tools.DiagnosticCollector
 import javax.tools.JavaFileObject
@@ -22,6 +25,8 @@ import javax.tools.SimpleJavaFileObject
 import javax.tools.ToolProvider
 
 spotless {
+    lineEndings = 'UNIX'
+
     java {
         target 'src/main/java/**/*.java'
 
@@ -43,6 +48,60 @@ spotless {
         leadingTabsToSpaces(4)
         trimTrailingWhitespace()
         endWithNewline()
+    }
+}
+
+var installGitHooks = tasks.register('installGitHooks', InstallGitHooks) {
+    group = 'build setup'
+    description = 'Points core.hooksPath at .githooks, unless the clone already has hooks of its own.'
+    root = layout.projectDirectory
+    onlyIf { it.root.get().file('.git').asFile.exists() }
+}
+tasks.named('compileJava') { dependsOn installGitHooks }
+neoForge.ideSyncTask installGitHooks
+
+@CompileStatic
+abstract class InstallGitHooks extends DefaultTask {
+    @Internal
+    abstract DirectoryProperty getRoot()
+
+    @Inject
+    abstract ExecOperations getExec()
+
+    @TaskAction
+    void install() {
+        var configured = git('config', '--get', 'core.hooksPath')
+        if (configured == '.githooks') {
+            return
+        }
+        var hooks = git('rev-parse', '--git-path', 'hooks')
+        if (hooks == null) {
+            logger.warn('Git is not available, the pre-push formatting check is not installed.')
+            return
+        }
+        var own = root.get().asFile.toPath().resolve(hooks).toFile().listFiles()?.any { File it -> !it.name.endsWith('.sample') }
+        if (configured || own) {
+            logger.warn("This clone has its own Git hooks in ${hooks}, call .githooks/pre-push from there to check formatting before a push.")
+            return
+        }
+        git('config', '--local', 'core.hooksPath', '.githooks')
+        logger.lifecycle('Installed the pre-push formatting check.')
+    }
+
+    private String git(String... arguments) {
+        var output = new ByteArrayOutputStream()
+        try {
+            var result = exec.exec { ExecSpec spec ->
+                spec.workingDir = root.get().asFile
+                spec.commandLine(['git'] + arguments.toList())
+                spec.standardOutput = output
+                spec.errorOutput = new ByteArrayOutputStream()
+                spec.ignoreExitValue = true
+            }
+            return result.exitValue == 0 ? output.toString().trim() : null
+        } catch (Exception ignored) {
+            return null
+        }
     }
 }
 
