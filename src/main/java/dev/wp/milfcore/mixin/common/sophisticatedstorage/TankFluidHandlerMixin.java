@@ -27,30 +27,47 @@ public abstract class TankFluidHandlerMixin implements RememberedFluid {
     @Final
     private ContentsFilteredFluidHandler lockedHandler;
 
-    @Unique
-    private static final String MILF$TAG = "lockedFluid";
+    @Shadow
+    @Final
+    private Runnable persist;
 
     @Unique
     private FluidStack milf$remembered = FluidStack.EMPTY;
+
+    @Unique
+    private boolean milf$rememberUnlocked;
 
     @Override
     public FluidStack milf$remembered() {
         return milf$remembered;
     }
 
-    @Inject(method = "onContentsChanged", at = @At("TAIL"), remap = false)
-    private void milf$remember(CallbackInfo ci) {
-        if (!contents.isEmpty()) milf$remembered = contents.copy();
-        else if (!lockedHandler.isLocked().getAsBoolean()) milf$remembered = FluidStack.EMPTY;
+    @Override
+    public void milf$remember(FluidStack fluid) {
+        if (!contents.isEmpty() || FluidStack.matches(milf$remembered, fluid)) return;
+        milf$remembered = fluid.copy();
+        persist.run();
+    }
+
+    @Override
+    public void milf$rememberUnlocked() {
+        milf$rememberUnlocked = true;
+    }
+
+    @Inject(method = "onContentsChanged", at = @At("HEAD"), remap = false)
+    private void milf$trackContents(CallbackInfo ci) {
+        if (!contents.isEmpty()) {
+            if (!FluidStack.isSameFluidSameComponents(milf$remembered, contents)) milf$remembered = contents.copy();
+        } else if (!milf$rememberUnlocked && !lockedHandler.isLocked().getAsBoolean()) milf$remembered = FluidStack.EMPTY;
     }
 
     @Inject(method = "save", at = @At("RETURN"), remap = false)
     private void milf$save(HolderLookup.Provider registries, CallbackInfoReturnable<CompoundTag> cir) {
-        if (contents.isEmpty() && !milf$remembered.isEmpty()) cir.getReturnValue().put(MILF$TAG, milf$remembered.save(registries));
+        if (contents.isEmpty() && !milf$remembered.isEmpty()) cir.getReturnValue().put(TAG, milf$remembered.save(registries));
     }
 
     @Inject(method = "load", at = @At("RETURN"), remap = false)
     private void milf$load(HolderLookup.Provider registries, CompoundTag tag, CallbackInfo ci) {
-        milf$remembered = contents.isEmpty() ? FluidStack.parseOptional(registries, tag.getCompound(MILF$TAG)) : contents.copy();
+        milf$remembered = contents.isEmpty() ? FluidStack.parseOptional(registries, tag.getCompound(TAG)) : contents.copy();
     }
 }
