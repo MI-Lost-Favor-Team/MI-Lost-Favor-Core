@@ -4,6 +4,8 @@ import dev.wp.milfcore.MILostFavorCore;
 import dev.wp.milfcore.datagen.curios.MILFCuriosProvider;
 import dev.wp.milfcore.datagen.lang.MILFAnimusEnglishProvider;
 import dev.wp.milfcore.datagen.lang.MILFEnglishProvider;
+import dev.wp.milfcore.datagen.lang.MILFReliquifiedArtifactsEnglishProvider;
+import dev.wp.milfcore.datagen.lang.MILFReliquifiedArtifactsRussianProvider;
 import dev.wp.milfcore.datagen.lang.MILFRussianProvider;
 import dev.wp.milfcore.datagen.loot.MILFBlockLoot;
 import dev.wp.milfcore.datagen.models.MILFBlockStateProvider;
@@ -38,6 +40,8 @@ public class MILFDatagen {
         generator.addProvider(event.includeClient(), new MILFEnglishProvider(packOutput));
         generator.addProvider(event.includeClient(), new MILFRussianProvider(packOutput));
         generator.addProvider(event.includeClient(), new MILFAnimusEnglishProvider(packOutput));
+        generator.addProvider(event.includeClient(), new MILFReliquifiedArtifactsEnglishProvider(packOutput));
+        generator.addProvider(event.includeClient(), new MILFReliquifiedArtifactsRussianProvider(packOutput));
 
         generator.addProvider(event.includeServer(), new LootTableProvider(packOutput, Set.of(),
                 List.of(new LootTableProvider.SubProviderEntry(MILFBlockLoot::new, LootContextParamSets.BLOCK)), lookupProvider));

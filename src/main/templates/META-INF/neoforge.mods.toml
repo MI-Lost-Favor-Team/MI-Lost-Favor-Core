@@ -113,3 +113,10 @@ config="${mod_id}.mixins.json"
     versionRange = "[5.2,)"
     ordering = "AFTER"
     side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId = "reliquified_artifacts"
+    type = "optional"
+    versionRange = "[1.0.13,)"
+    ordering = "AFTER"
+    side = "BOTH"
