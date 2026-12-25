@@ -1,7 +1,7 @@
 package dev.wp.milfcore.mixin.client.apotheosis;
 
-import dev.wp.milfcore.client.ClientConfig;
 import dev.shadowsoffire.apotheosis.socket.gem.storage.GemCaseScreen;
+import dev.wp.milfcore.client.ClientConfig;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.client.gui.screens.Screen;

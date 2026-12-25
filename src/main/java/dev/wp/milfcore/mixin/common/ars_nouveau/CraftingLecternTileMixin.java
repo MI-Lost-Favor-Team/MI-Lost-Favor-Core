@@ -50,7 +50,7 @@ public abstract class CraftingLecternTileMixin {
             at = @At(value = "INVOKE", target = "Lcom/hollingsworth/arsnouveau/common/block/tile/CraftingLecternTile;pullStack(Lcom/hollingsworth/arsnouveau/client/container/StoredItemStack;ILjava/lang/String;)Lcom/hollingsworth/arsnouveau/client/container/StoredItemStack;")
     )
     private StoredItemStack milf$keptStaysFromStorage(CraftingLecternTile lectern, StoredItemStack used, int max, String tab,
-                                                     Operation<StoredItemStack> original, @Local(ordinal = 2) ItemStack remainder) {
+            Operation<StoredItemStack> original, @Local(ordinal = 2) ItemStack remainder) {
         return ItemStack.isSameItemSameComponents(used.getStack(), remainder) ? null : original.call(lectern, used, max, tab);
     }
 

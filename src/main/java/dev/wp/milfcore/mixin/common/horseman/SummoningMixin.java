@@ -29,7 +29,7 @@ public abstract class SummoningMixin {
         if (stored != null) self.unbindHorse(level, stored);
         ci.cancel();
     }
-    
+
     @Inject(method = "onHorseLoaded", at = @At("RETURN"), remap = false)
     private void milf$restoreBindingOnJoin(ServerLevel level, AbstractHorse horse, CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValue() || !horse.isAlive()) return;

@@ -1,12 +1,11 @@
 package dev.wp.milfcore.mixin.client.sophisticatedstorage;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import dev.wp.milfcore.client.compat.sophisticatedstorage.BarrelCountText;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.client.gui.Font;
-import net.minecraft.network.chat.Component;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.network.chat.Component;
 import net.p3pp3rf1y.sophisticatedstorage.client.render.LimitedBarrelRenderer;
 import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Mixin;

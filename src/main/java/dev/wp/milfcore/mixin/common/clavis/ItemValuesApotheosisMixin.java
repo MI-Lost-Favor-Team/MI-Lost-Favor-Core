@@ -1,12 +1,12 @@
 package dev.wp.milfcore.mixin.common.clavis;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import dev.wp.milfcore.common.CommonConfig;
 import dev.shadowsoffire.apotheosis.affix.AffixHelper;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import dev.shadowsoffire.apotheosis.socket.gem.GemItem;
 import dev.shadowsoffire.apotheosis.socket.gem.Purity;
 import dev.shadowsoffire.placebo.reload.DynamicHolder;
+import dev.wp.milfcore.common.CommonConfig;
 import it.hurts.shatterbyte.clavis.common.data.ItemValues;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;

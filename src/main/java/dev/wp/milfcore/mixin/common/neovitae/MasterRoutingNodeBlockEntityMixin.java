@@ -62,7 +62,6 @@ public abstract class MasterRoutingNodeBlockEntityMixin {
         }
     }
 
-
     @Inject(method = "isConnectedViaGraph", at = @At("HEAD"), cancellable = true, remap = false)
     private void milf$reachable(BlockPos startPos, CallbackInfoReturnable<Boolean> cir) {
         if (!milf$inPass) return;

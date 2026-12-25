@@ -76,7 +76,9 @@ public final class LecternCrafting {
         ItemStack[] remainders = new ItemStack[grid.getContainerSize()];
         Arrays.fill(remainders, ItemStack.EMPTY);
         if (!(menu.getSlot(menu.getResultSlotIndex()).container instanceof ResultContainer result) || result.getRecipeUsed() == null
-                || !(result.getRecipeUsed().value() instanceof CraftingRecipe recipe)) return remainders;
+                || !(result.getRecipeUsed().value() instanceof CraftingRecipe recipe)) {
+            return remainders;
+        }
         CraftingInput.Positioned positioned = grid.asPositionedCraftInput();
         CraftingInput input = positioned.input();
         List<ItemStack> remaining = recipe.getRemainingItems(input);

@@ -1,10 +1,9 @@
 package dev.wp.milfcore.common.compat.sfm;
 
 import ca.teamdman.sfm.common.program.LimitedOutputSlot;
-
-import java.util.ArrayDeque;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.IdentityHashMap;

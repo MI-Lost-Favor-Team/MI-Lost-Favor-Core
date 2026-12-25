@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class FindMeModClientMixin {
     @Inject(method = "lambda$init$2", at = @At("HEAD"), cancellable = true)
     private static void milf$requireHoveredStack(Minecraft mc, int keyCode, int scanCode, int action, int modifiers,
-                                                 CallbackInfoReturnable<EventResult> cir) {
+            CallbackInfoReturnable<EventResult> cir) {
         boolean hovering = mc.level != null
                 && !FindMeModClient.lastRenderedStack.isEmpty()
                 && mc.level.getGameTime() - FindMeModClient.lastTooltipTime < 3;

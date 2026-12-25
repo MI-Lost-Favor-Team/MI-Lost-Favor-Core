@@ -47,9 +47,7 @@ public abstract class ALootManagerMixin {
     }
 
     private static boolean milf$find(AManager<ALootRestriction, Void, ItemStack> manager, AStageHolder stages, AStageType type, ItemStack stack, ALootPayload payload) {
-        for (ALootRestriction restriction : manager.getRegistry()) {
-            if (restriction.isRestricted(stack, payload) && !AStagesUtils.hasStage(stages, type, restriction.getStage())) return true;
-        }
+        for (ALootRestriction restriction : manager.getRegistry()) if (restriction.isRestricted(stack, payload) && !AStagesUtils.hasStage(stages, type, restriction.getStage())) return true;
         return false;
     }
 }

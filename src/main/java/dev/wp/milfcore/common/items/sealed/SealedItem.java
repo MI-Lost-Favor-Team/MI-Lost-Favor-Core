@@ -50,8 +50,8 @@ public abstract class SealedItem extends Item {
         tooltip.add(Component.translatable(getDescriptionId() + ".tooltip").withStyle(ChatFormatting.GRAY));
         if (choice.paid()) tooltip.add(Component.translatable(getDescriptionId() + ".paid").withStyle(ChatFormatting.GREEN));
         else if (context.level() != null) {
-            UnsealingRecipe.find(context.level().getRecipeManager(), unsealingTarget(stack)).ifPresent(recipe ->
-                    tooltip.add(Component.translatable(getDescriptionId() + ".cost", recipe.describeCost()).withStyle(ChatFormatting.GRAY)));
+            UnsealingRecipe.find(context.level().getRecipeManager(), unsealingTarget(stack))
+                    .ifPresent(recipe -> tooltip.add(Component.translatable(getDescriptionId() + ".cost", recipe.describeCost()).withStyle(ChatFormatting.GRAY)));
         }
     }
 }

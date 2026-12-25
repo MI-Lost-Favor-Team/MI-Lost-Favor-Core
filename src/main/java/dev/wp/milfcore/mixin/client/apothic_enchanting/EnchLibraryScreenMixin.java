@@ -1,7 +1,7 @@
 package dev.wp.milfcore.mixin.client.apothic_enchanting;
 
-import dev.wp.milfcore.client.ClientConfig;
 import dev.shadowsoffire.apothic_enchanting.library.EnchLibraryScreen;
+import dev.wp.milfcore.client.ClientConfig;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.client.gui.screens.Screen;

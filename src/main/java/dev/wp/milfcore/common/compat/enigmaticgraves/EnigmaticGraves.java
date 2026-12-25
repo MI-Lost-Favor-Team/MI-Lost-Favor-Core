@@ -61,20 +61,17 @@ public final class EnigmaticGraves {
         return new Vec3(respawn.getPosX(), respawn.getPosY() - 1.0, respawn.getPosZ());
     }
 
-
     private static void applyStones(ServerPlayer player, DamageSource source) {
         Multimap<Player, ItemLike> possessions = CursedRing.POSSESSIONS;
         boolean blessed = possessions.containsEntry(player, EnigmaticItems.BLESS_STONE);
         boolean cursed = possessions.containsEntry(player, EnigmaticItems.CURSED_STONE);
         if (!blessed && !cursed) return;
-        CuriosApi.getCuriosInventory(player).ifPresent(handler ->
-                NeoForge.EVENT_BUS.post(new DropRulesEvent(player, handler, source, 0, false)));
+        CuriosApi.getCuriosInventory(player).ifPresent(handler -> NeoForge.EVENT_BUS.post(new DropRulesEvent(player, handler, source, 0, false)));
         removeAll(possessions, player, EnigmaticItems.BLESS_STONE);
         removeAll(possessions, player, EnigmaticItems.CURSED_STONE);
     }
 
     private static void removeAll(Multimap<Player, ItemLike> possessions, Player player, ItemLike item) {
-        while (possessions.remove(player, item)) {
-        }
+        while (possessions.remove(player, item)) {}
     }
 }

@@ -7,6 +7,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -16,15 +18,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-
-import java.util.List;
 
 @Restriction(require = @Condition("enigmaticlegacyplus"))
 @Mixin(value = LivingOde.class, remap = false)
@@ -53,9 +53,12 @@ public abstract class LivingOdeMixin {
         LivingOde.addBlackList(stack, target);
     }
 
-    @Unique private static final int MILF$CLICKS_REQUIRED = 3;
-    @Unique private static final long MILF$WINDOW_TICKS = 60L;
-    @Unique private static final Map<UUID, long[]> MILF$PROGRESS = new HashMap<>(); // [count, lastTick]
+    @Unique
+    private static final int MILF$CLICKS_REQUIRED = 3;
+    @Unique
+    private static final long MILF$WINDOW_TICKS = 60L;
+    @Unique
+    private static final Map<UUID, long[]> MILF$PROGRESS = new HashMap<>(); // [count, lastTick]
 
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
@@ -85,7 +88,7 @@ public abstract class LivingOdeMixin {
         } else {
             player.displayClientMessage(
                     Component.translatable("message.milf.ode_to_living.reset_warning",
-                                    MILF$CLICKS_REQUIRED - p[0], p[0], MILF$CLICKS_REQUIRED)
+                            MILF$CLICKS_REQUIRED - p[0], p[0], MILF$CLICKS_REQUIRED)
                             .withStyle(ChatFormatting.RED), true);
         }
         return InteractionResultHolder.success(stack);

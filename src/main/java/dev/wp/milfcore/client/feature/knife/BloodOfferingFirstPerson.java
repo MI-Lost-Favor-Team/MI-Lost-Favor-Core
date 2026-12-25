@@ -78,9 +78,7 @@ public final class BloodOfferingFirstPerson {
     }
 
     private static void renderDrop(RenderHandEvent event, float ticks, float side) {
-        if (ticks < BloodOffering.PRICK_AT || ticks >= BloodOffering.FILLED_AT) {
-            return;
-        }
+        if (ticks < BloodOffering.PRICK_AT || ticks >= BloodOffering.FILLED_AT) return;
         float time = (ticks - BloodOffering.PRICK_AT) % BloodOffering.DROP_INTERVAL;
         float size = Math.min(time / 12F, 1F) * 0.07F;
         float fall = Mth.square(Math.max(time - 12F, 0F) / 8F) * 0.14F;
@@ -101,9 +99,8 @@ public final class BloodOfferingFirstPerson {
     private static void renderKnife(RenderHandEvent event, LocalPlayer player, float ticks, float side) {
         float x = 0.31F;
         float y = 0.01F;
-        if (ticks < BloodOffering.PRICK_AT) {
-            x += 0.12F - Mth.square(Math.max(ticks - 6F, 0F) / 6F) * 0.12F;
-        } else {
+        if (ticks < BloodOffering.PRICK_AT) x += 0.12F - Mth.square(Math.max(ticks - 6F, 0F) / 6F) * 0.12F;
+        else {
             float leave = Mth.clamp((ticks - BloodOffering.PRICK_AT - 1F) / 8F, 0F, 1F);
             x += leave * 0.48F;
             y -= leave * leave * 0.7F;

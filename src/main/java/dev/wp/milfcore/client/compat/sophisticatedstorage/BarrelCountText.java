@@ -1,10 +1,10 @@
 package dev.wp.milfcore.client.compat.sophisticatedstorage;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.locale.Language;
 import net.p3pp3rf1y.sophisticatedcore.util.CountAbbreviator;
 
 import java.util.HashMap;
