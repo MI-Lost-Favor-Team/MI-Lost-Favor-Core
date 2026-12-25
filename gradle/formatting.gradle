@@ -1,0 +1,220 @@
+import com.sun.source.tree.BlockTree
+import com.sun.source.tree.ClassTree
+import com.sun.source.tree.CompilationUnitTree
+import com.sun.source.tree.EmptyStatementTree
+import com.sun.source.tree.EnhancedForLoopTree
+import com.sun.source.tree.ForLoopTree
+import com.sun.source.tree.IfTree
+import com.sun.source.tree.LabeledStatementTree
+import com.sun.source.tree.StatementTree
+import com.sun.source.tree.Tree
+import com.sun.source.tree.VariableTree
+import com.sun.source.tree.WhileLoopTree
+import com.sun.source.util.JavacTask
+import com.sun.source.util.SourcePositions
+import com.sun.source.util.TreeScanner
+import com.sun.source.util.Trees
+
+import javax.tools.Diagnostic
+import javax.tools.DiagnosticCollector
+import javax.tools.JavaFileObject
+import javax.tools.SimpleJavaFileObject
+import javax.tools.ToolProvider
+
+spotless {
+    java {
+        target 'src/main/java/**/*.java'
+
+        toggleOffOn()
+        removeUnusedImports('cleanthat-javaparser-unnecessaryimport')
+        forbidWildcardImports()
+        importOrder('', 'javax|java', '\\#')
+        custom('oneLineBodies') { OneLineBodies.format(it) }
+        bumpThisNumberIfACustomStepChanges(1)
+        eclipse().configFile("${rootDir}/gradle/eclipse-formatter.properties")
+        custom('oneLineElse') { OneLineBodies.format(it) }
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+
+    format('misc') {
+        target '*.gradle', 'gradle/*.gradle', '.gitignore', '.github/**/*.yml', 'src/main/templates/**/*'
+
+        leadingTabsToSpaces(4)
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
+
+class OneLineBodies extends TreeScanner<Void, Boolean> {
+    private final String text
+    private final CompilationUnitTree unit
+    private final SourcePositions positions
+    private final List<Map> edits = []
+
+    private OneLineBodies(String text) {
+        this.text = text
+        var source = new SimpleJavaFileObject(URI.create('string:///Source.java'), JavaFileObject.Kind.SOURCE) {
+            @Override
+            CharSequence getCharContent(boolean ignoreEncodingErrors) {
+                return text
+            }
+        }
+        var diagnostics = new DiagnosticCollector<JavaFileObject>()
+        var task = (JavacTask) ToolProvider.systemJavaCompiler.getTask(null, null, diagnostics, ['-proc:none'], null, [source])
+        unit = task.parse().first()
+        var error = diagnostics.diagnostics.find { it.kind == Diagnostic.Kind.ERROR }
+        if (error != null) {
+            throw new IllegalArgumentException("line ${error.lineNumber}: ${error.getMessage(null)}")
+        }
+        positions = Trees.instance(task).sourcePositions
+    }
+
+    static String format(String text) {
+        for (int pass = 0; pass < 50; pass++) {
+            var scanner = new OneLineBodies(text)
+            scanner.scan(scanner.unit, false)
+            if (scanner.edits.isEmpty()) {
+                return text
+            }
+            text = scanner.apply()
+        }
+        throw new IllegalStateException('one-line bodies do not settle')
+    }
+
+    private String apply() {
+        var result = new StringBuilder(text)
+        int limit = text.length()
+        edits.sort { -it.end }.each { edit ->
+            if (edit.end <= limit) {
+                result.replace(edit.start, edit.end, edit.text)
+                limit = edit.start
+            }
+        }
+        return result.toString()
+    }
+
+    @Override
+    Void visitIf(IfTree tree, Boolean elseFollows) {
+        var otherwise = tree.elseStatement
+        scan((Tree) tree.condition, false)
+        body(tree, tree.thenStatement, start(tree), elseFollows || otherwise != null)
+        if (otherwise != null) {
+            separateElse(tree)
+            if (otherwise instanceof IfTree) {
+                scan(otherwise, elseFollows)
+            } else {
+                body(tree, otherwise, elseKeyword(tree), elseFollows)
+            }
+        }
+        return null
+    }
+
+    @Override
+    Void visitForLoop(ForLoopTree tree, Boolean elseFollows) {
+        scan(tree.initializer, false)
+        scan((Tree) tree.condition, false)
+        scan(tree.update, false)
+        body(tree, tree.statement, start(tree), elseFollows)
+        return null
+    }
+
+    @Override
+    Void visitEnhancedForLoop(EnhancedForLoopTree tree, Boolean elseFollows) {
+        scan((Tree) tree.expression, false)
+        body(tree, tree.statement, start(tree), elseFollows)
+        return null
+    }
+
+    @Override
+    Void visitWhileLoop(WhileLoopTree tree, Boolean elseFollows) {
+        scan((Tree) tree.condition, false)
+        body(tree, tree.statement, start(tree), elseFollows)
+        return null
+    }
+
+    @Override
+    Void visitBlock(BlockTree tree, Boolean elseFollows) {
+        return super.visitBlock(tree, false)
+    }
+
+    @Override
+    Void visitClass(ClassTree tree, Boolean elseFollows) {
+        return super.visitClass(tree, false)
+    }
+
+    private void body(StatementTree owner, StatementTree body, int header, boolean elseFollows) {
+        scan(body, elseFollows)
+        if (body instanceof EmptyStatementTree) {
+            return
+        }
+        int bodyStart = start(body)
+        int bodyEnd = end(body)
+        int headerEnd = text.substring(0, bodyStart).stripTrailing().length()
+        boolean oneLineHeader = !text.substring(header, headerEnd).contains('\n')
+        if (!(body instanceof BlockTree)) {
+            if (!oneLineHeader || text.substring(bodyStart, bodyEnd).contains('\n')) {
+                edit(bodyStart, bodyEnd, "{\n${text.substring(bodyStart, bodyEnd)}\n}")
+            } else if (blank(headerEnd, bodyStart)) {
+                edit(headerEnd, bodyStart, ' ')
+            }
+            return
+        }
+        if (!oneLineHeader || body.statements.size() != 1) {
+            return
+        }
+        var only = body.statements[0]
+        if (only instanceof VariableTree || only instanceof ClassTree || only instanceof BlockTree || elseFollows && endsWithOpenIf(only)) {
+            return
+        }
+        var statement = text.substring(start(only), end(only))
+        if (!statement.contains('\n') && blank(bodyStart + 1, start(only)) && blank(end(only), bodyEnd - 1) && blank(headerEnd, bodyStart)) {
+            edit(headerEnd, bodyEnd, ' ' + statement)
+        }
+    }
+
+    private void separateElse(IfTree tree) {
+        int thenEnd = end(tree.thenStatement)
+        int keyword = elseKeyword(tree)
+        if (blank(thenEnd, keyword)) {
+            edit(thenEnd, keyword, tree.thenStatement instanceof BlockTree ? ' ' : '\n' + indent(start(tree)))
+        }
+    }
+
+    private int elseKeyword(IfTree tree) {
+        return text.substring(0, start(tree.elseStatement)).lastIndexOf('else')
+    }
+
+    private String indent(int position) {
+        int line = text.lastIndexOf('\n', position - 1) + 1
+        int first = line
+        while (text.charAt(first) == ' ' as char) first++
+        return text.substring(line, first)
+    }
+
+    private static boolean endsWithOpenIf(Tree tree) {
+        return switch (tree) {
+            case IfTree -> tree.elseStatement == null || endsWithOpenIf(tree.elseStatement)
+            case ForLoopTree, EnhancedForLoopTree, WhileLoopTree, LabeledStatementTree -> endsWithOpenIf(tree.statement)
+            default -> false
+        }
+    }
+
+    private void edit(int start, int end, String replacement) {
+        if (text.substring(start, end) != replacement) {
+            edits << [start: start, end: end, text: replacement]
+        }
+    }
+
+    private boolean blank(int start, int end) {
+        return text.substring(start, end).isBlank()
+    }
+
+    private int start(Tree tree) {
+        return (int) positions.getStartPosition(unit, tree)
+    }
+
+    private int end(Tree tree) {
+        return (int) positions.getEndPosition(unit, tree)
+    }
+}
