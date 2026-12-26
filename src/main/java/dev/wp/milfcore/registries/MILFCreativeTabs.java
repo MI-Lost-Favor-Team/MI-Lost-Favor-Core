@@ -1,7 +1,6 @@
 package dev.wp.milfcore.registries;
 
 import dev.wp.milfcore.MILostFavorCore;
-import dev.wp.milfcore.common.items.sealed.SealedItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -18,9 +17,7 @@ public class MILFCreativeTabs {
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.milf.main"))
                     .icon(() -> new ItemStack(MILFBlocks.PHANTOM_PLUSH.get()))
-                    .displayItems((parameters, output) -> MILFItems.ITEMS.getEntries().stream()
-                            .filter(item -> !(item.get() instanceof SealedItem))
-                            .forEach(item -> output.accept(item.get())))
+                    .displayItems((parameters, output) -> MILFItems.ITEMS.getEntries().forEach(item -> output.accept(item.get())))
                     .build());
 
     public static void register(IEventBus eventBus) {

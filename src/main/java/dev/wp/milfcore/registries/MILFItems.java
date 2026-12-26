@@ -4,11 +4,10 @@ import dev.wp.milfcore.MILostFavorCore;
 import dev.wp.milfcore.common.items.artifact.UnknownArtifactItem;
 import dev.wp.milfcore.common.items.knife.KnifeForm;
 import dev.wp.milfcore.common.items.knife.RitualKnifeItem;
-import dev.wp.milfcore.common.items.sealed.FadedTomeItem;
-import dev.wp.milfcore.common.items.sealed.SealedGearItem;
 import dev.wp.milfcore.common.items.veil.CrimsonVeilElixirItem;
 import dev.wp.milfcore.common.items.veil.CrimsonVeilVialItem;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -23,10 +22,6 @@ public class MILFItems {
 
     public static final DeferredItem<Item> UNKNOWN_ARTIFACT = ITEMS.register("unknown_artifact", () -> new UnknownArtifactItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
-    public static final DeferredItem<Item> SEALED_GEAR = ITEMS.register("sealed_gear", () -> new SealedGearItem(new Item.Properties().stacksTo(1)));
-
-    public static final DeferredItem<Item> FADED_TOME = ITEMS.register("faded_tome", () -> new FadedTomeItem(new Item.Properties().stacksTo(1)));
-
     public static final DeferredItem<Item> RITUAL_KNIFE = ITEMS.register("ritual_knife", () -> new RitualKnifeItem(new Item.Properties()
             .rarity(Rarity.UNCOMMON)
             .attributes(KnifeForm.ARTHANA.attributes())
@@ -40,6 +35,9 @@ public class MILFItems {
             .food(new FoodProperties.Builder().nutrition(1).alwaysEdible().build())));
 
     public static void register(IEventBus eventBus) {
+        ITEMS.addAlias(MILostFavorCore.locate("sealed_gear"), ResourceLocation.fromNamespaceAndPath("apothic_spoils", "sealed_gear"));
+        ITEMS.addAlias(MILostFavorCore.locate("faded_tome"), ResourceLocation.fromNamespaceAndPath("apothic_spoils", "faded_scroll"));
+        ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("apothic_spoils", "faded_tome"), ResourceLocation.fromNamespaceAndPath("apothic_spoils", "faded_scroll"));
         ITEMS.register(eventBus);
     }
 }

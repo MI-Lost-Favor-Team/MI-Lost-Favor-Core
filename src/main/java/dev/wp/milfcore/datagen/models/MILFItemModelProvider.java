@@ -33,12 +33,8 @@ public class MILFItemModelProvider extends ItemModelProvider {
                 .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0F, -90F, 25F).translation(1.13F, 3.2F, 1.13F).scale(0.68F).end()
                 .transform(ItemDisplayContext.FIXED).rotation(0F, 180F, 0F).end()
                 .end();
-        basicItem(MILFItems.FADED_TOME.get());
         basicItem(MILFItems.CRIMSON_VEIL_VIAL.get());
         basicItem(MILFItems.CRIMSON_VEIL_ELIXIR.get());
-        withExistingParent("sealed_gear_mythic", mcLoc("item/generated")).texture("layer0", modLoc("item/sealed_gear_mythic"));
-        withExistingParent("sealed_gear", mcLoc("item/generated")).texture("layer0", modLoc("item/sealed_gear_epic"))
-                .override().predicate(modLoc("mythic"), 1F).model(getExistingFile(modLoc("item/sealed_gear_mythic"))).end();
         ItemModelBuilder knife = withExistingParent("ritual_knife", mcLoc("item/handheld")).texture("layer0", modLoc("item/ritual_knife_arthana"));
         for (KnifeForm form : KnifeForm.values()) {
             String path = "ritual_knife_" + form.getSerializedName();

@@ -1,15 +1,8 @@
 package dev.wp.milfcore.common;
 
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
-
-import java.util.List;
 
 public final class CommonConfig {
     public static final ModConfigSpec.DoubleValue RARITY_UNCOMMON;
@@ -22,8 +15,6 @@ public final class CommonConfig {
     public static final ModConfigSpec.DoubleValue PURITY_NORMAL;
     public static final ModConfigSpec.DoubleValue PURITY_FLAWLESS;
     public static final ModConfigSpec.DoubleValue PURITY_PERFECT;
-
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> TOME_ENCHANTMENT_BLACKLIST;
 
     private static final ModConfigSpec SPEC;
 
@@ -48,25 +39,10 @@ public final class CommonConfig {
         PURITY_PERFECT = builder.defineInRange("perfect", 50.0, 0.0, 10000.0);
         builder.pop(2);
 
-        builder.comment("Faded tomes, which replace enchanted books found in loot.").push("faded_tomes");
-        TOME_ENCHANTMENT_BLACKLIST = builder.comment("Enchantments that a faded tome never offers. Ids (minecraft:mending) or tags (#minecraft:treasure).")
-                .defineListAllowEmpty("enchantment_blacklist", List.of(), () -> "minecraft:mending", CommonConfig::isIdOrTag);
-        builder.pop();
-
         SPEC = builder.build();
     }
 
     private CommonConfig() {
-    }
-
-    private static boolean isIdOrTag(Object value) {
-        return value instanceof String id && ResourceLocation.tryParse(id.startsWith("#") ? id.substring(1) : id) != null;
-    }
-
-    public static boolean isBlacklistedFromTomes(Holder<Enchantment> enchantment) {
-        return TOME_ENCHANTMENT_BLACKLIST.get().stream().anyMatch(entry -> entry.startsWith("#")
-                ? enchantment.is(TagKey.create(Registries.ENCHANTMENT, ResourceLocation.parse(entry.substring(1))))
-                : enchantment.is(ResourceLocation.parse(entry)));
     }
 
     public static double rarityMultiplier(String rarity) {
