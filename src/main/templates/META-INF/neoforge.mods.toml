@@ -8,7 +8,6 @@ version="${mod_version}"
 displayName="${mod_name}"
 logoFile="assets/milf/core_icon.png"
 authors="White_Phant0m"
-credits="Some textures are from or based on unused-textures by Malcolm Riley (https://github.com/malcolmriley/unused-textures), CC BY 4.0"
 
 description='''
 Core tweaks for the MI:Lost Favor pack.

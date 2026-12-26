@@ -25,7 +25,6 @@ public class MILFRussianProvider extends LanguageProvider {
         add("tooltip.milf.ode_to_living_reset", "§8Используйте крадучись, чтобы очистить список защищённых.");
         add("message.milf.ode_to_living.reset_done", "Чёрный список сброшен.");
         add("message.milf.ode_to_living.reset_warning", "ВНИМАНИЕ: нажмите ПКМ крадучись ещё %1$s раз(а), чтобы сбросить чёрный список (%2$s/%3$s)");
-        add("milf.artifact.strike", "Бей по сфере в такт её пульсу [%s]");
         add("item.milf.ritual_knife", "Ритуальный нож");
         add("item.milf.ritual_knife.arthana", "Артана");
         add("item.milf.ritual_knife.arthana.power", "Звери отдают ножу редкие трофеи");

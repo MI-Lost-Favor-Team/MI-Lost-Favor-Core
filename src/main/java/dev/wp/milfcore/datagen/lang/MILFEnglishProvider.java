@@ -26,7 +26,6 @@ public class MILFEnglishProvider extends LanguageProvider {
         add("message.milf.ode_to_living.reset_done", "Blacklist reset.");
         add("message.milf.ode_to_living.reset_warning", "WARNING: sneak + right click %1$s more time(s) to reset the blacklist (%2$s/%3$s)");
         add("itemGroup.milf.main", "MI:Lost Favor");
-        add("milf.artifact.strike", "Strike the sphere in time with its pulse [%s]");
         add("item.milf.ritual_knife", "Ritual Knife");
         add("item.milf.ritual_knife.arthana", "Arthana");
         add("item.milf.ritual_knife.arthana.power", "Beasts yield rare trophies to it");

@@ -1,7 +1,6 @@
 package dev.wp.milfcore.registries;
 
 import dev.wp.milfcore.MILostFavorCore;
-import dev.wp.milfcore.common.items.artifact.UnknownArtifactItem;
 import dev.wp.milfcore.common.items.knife.KnifeForm;
 import dev.wp.milfcore.common.items.knife.RitualKnifeItem;
 import dev.wp.milfcore.common.items.veil.CrimsonVeilElixirItem;
@@ -20,8 +19,6 @@ public class MILFItems {
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MILostFavorCore.NAMESPACE);
 
-    public static final DeferredItem<Item> UNKNOWN_ARTIFACT = ITEMS.register("unknown_artifact", () -> new UnknownArtifactItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
-
     public static final DeferredItem<Item> RITUAL_KNIFE = ITEMS.register("ritual_knife", () -> new RitualKnifeItem(new Item.Properties()
             .rarity(Rarity.UNCOMMON)
             .attributes(KnifeForm.ARTHANA.attributes())
@@ -38,6 +35,8 @@ public class MILFItems {
         ITEMS.addAlias(MILostFavorCore.locate("sealed_gear"), ResourceLocation.fromNamespaceAndPath("apothic_spoils", "sealed_gear"));
         ITEMS.addAlias(MILostFavorCore.locate("faded_tome"), ResourceLocation.fromNamespaceAndPath("apothic_spoils", "faded_scroll"));
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("apothic_spoils", "faded_tome"), ResourceLocation.fromNamespaceAndPath("apothic_spoils", "faded_scroll"));
+        ITEMS.addAlias(MILostFavorCore.locate("unknown_artifact"), ResourceLocation.fromNamespaceAndPath("dormant_treasures", "dormant_treasure"));
+        ITEMS.addAlias(MILostFavorCore.locate("artifact_dust"), ResourceLocation.fromNamespaceAndPath("dormant_treasures", "treasure_dust"));
         ITEMS.register(eventBus);
     }
 }

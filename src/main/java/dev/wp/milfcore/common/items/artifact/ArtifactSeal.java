@@ -5,7 +5,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
-import org.apache.commons.lang3.ArrayUtils;
 import org.jetbrains.annotations.Nullable;
 
 import javax.crypto.Cipher;
@@ -49,34 +48,14 @@ public final class ArtifactSeal extends SavedData {
         return tag;
     }
 
-    public byte[] close(byte[] content) {
-        byte[] nonce = new byte[NONCE_LENGTH];
-        RANDOM.nextBytes(nonce);
-        try {
-            return ArrayUtils.addAll(nonce, cipher(Cipher.ENCRYPT_MODE, nonce).doFinal(content));
-        } catch (GeneralSecurityException e) {
-            throw new IllegalStateException(e);
-        }
-    }
-
     @Nullable
     public String open(byte[] sealed) {
-        byte[] relic = openBytes(sealed);
-        return relic == null ? null : new String(relic, StandardCharsets.UTF_8);
-    }
-
-    @Nullable
-    public byte[] openBytes(byte[] sealed) {
         try {
-            return cipher(Cipher.DECRYPT_MODE, sealed).doFinal(sealed, NONCE_LENGTH, sealed.length - NONCE_LENGTH);
+            Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+            cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key, "AES"), new GCMParameterSpec(128, sealed, 0, NONCE_LENGTH));
+            return new String(cipher.doFinal(sealed, NONCE_LENGTH, sealed.length - NONCE_LENGTH), StandardCharsets.UTF_8);
         } catch (GeneralSecurityException | IllegalArgumentException e) {
             return null;
         }
-    }
-
-    private Cipher cipher(int mode, byte[] nonce) throws GeneralSecurityException {
-        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-        cipher.init(mode, new SecretKeySpec(key, "AES"), new GCMParameterSpec(128, nonce, 0, NONCE_LENGTH));
-        return cipher;
     }
 }

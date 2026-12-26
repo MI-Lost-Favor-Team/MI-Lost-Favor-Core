@@ -7,7 +7,6 @@ import dev.wp.milfcore.common.compat.simplyswords.SwarmBeeIndex;
 import dev.wp.milfcore.common.compat.wayward_attributes.DynamicWeaponSweep;
 import dev.wp.milfcore.common.feature.advancement.TeamAdvancements;
 import dev.wp.milfcore.common.feature.stage.TeamStages;
-import dev.wp.milfcore.common.items.artifact.ArtifactIdentificationRecipe;
 import dev.wp.milfcore.networking.MILFCorePackets;
 import dev.wp.milfcore.registries.MILFBlocks;
 import dev.wp.milfcore.registries.MILFCreativeTabs;
@@ -36,7 +35,6 @@ public class MILostFavorCore {
         MILFItems.register(modEventBus);
         MILFDataComponents.register(modEventBus);
         MILFCreativeTabs.register(modEventBus);
-        ArtifactIdentificationRecipe.register(modEventBus);
         CommonConfig.register(modContainer);
 
         if (ModList.get().isLoaded("embersteamsandclaims")) {
